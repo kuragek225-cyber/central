@@ -66,6 +66,11 @@ a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .warn{margin:12px 0 0;padding:6px 10px;border-left:2px solid var(--warn);font-size:.78rem;line-height:1.6;color:var(--warn)}
 .warn b{font-family:var(--f-mono);font-weight:500;letter-spacing:.08em;margin-right:6px}
 
+/* Error notice */
+.notice{padding:16px;border:1px solid var(--warn);background:var(--panel);font-size:.85rem;line-height:1.7}
+.notice b{display:block;color:var(--warn);margin-bottom:6px}
+.notice code{font-family:var(--f-mono);font-size:.78rem;color:var(--sub);word-break:break-all}
+
 /* Footer */
 .site-footer{border-top:1px solid var(--line);padding:28px 0 36px;text-align:center}
 .site-footer .logo{font-size:1rem}
@@ -124,16 +129,8 @@ a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 </footer>
 
 <script>
-/* ---- 試作用の仮データ ----
-   次の段階で JSON ファイル(data/works.json)に移します。
-   en / lead / warning は作者が用意する内容です。空のままなら仮の文言が出ます。
-   warning は注意がある作品だけ書きます(空なら表示しません)。 */
-const works = [
-  { no:"NO.001", title:"誰が為にシリーズ", en:"", tags:["現代","マフィア","異能力"], lead:"", warning:"(注意内容のサンプル表示です)", image:"" },
-  { no:"NO.002", title:"軍人シリーズ", en:"", tags:["中世ヨーロッパ風","異能力","軍隊"], lead:"", warning:"", image:"" },
-  { no:"NO.003", title:"ケルベロスシリーズ", en:"", tags:["現代","刑務所","異能力"], lead:"", warning:"", image:"" }
-];
-
+/* 作品の情報は data/works.json に書きます。
+   このファイルは、読み込んで画面に並べる役目だけです。 */
 const list = document.getElementById("cards");
 
 function el(tag, cls, text){
@@ -143,44 +140,82 @@ function el(tag, cls, text){
   return e;
 }
 
-works.forEach(function(w, i){
-  const li = el("li");
-  const a = el("a", "card");
-  a.href = "#";   /* 作品ページができたらリンク先を設定します */
-
-  const thumb = el("div", "thumb");
-  if (w.image) {
-    const img = el("img");
-    img.src = w.image; img.alt = "";
-    thumb.appendChild(img);
-  } else {
-    thumb.appendChild(el("b", "", "NO IMAGE"));
-    thumb.appendChild(el("span", "", "SERIES FILE / " + String(i + 1).padStart(3, "0")));
-  }
-
-  const body = el("div");
-  body.appendChild(el("p", "no", w.no));
-  body.appendChild(el("h3", "", w.title));
-  body.appendChild(w.en ? el("p", "en", w.en) : el("p", "en ph", "(英訳・読みが入ります)"));
-
-  const tags = el("ul", "tags");
-  w.tags.forEach(function(t){ tags.appendChild(el("li", "", t)); });
-  body.appendChild(tags);
-
-  body.appendChild(w.lead ? el("p", "lead", w.lead) : el("p", "lead ph", "(短い紹介文が入ります)"));
-
-  if (w.warning) {
-    const warn = el("p", "warn");
-    warn.appendChild(el("b", "", "WARNING"));
-    warn.appendChild(document.createTextNode(w.warning));
-    body.appendChild(warn);
-  }
-
-  a.appendChild(thumb);
-  a.appendChild(body);
-  li.appendChild(a);
+function showError(detail){
+  list.textContent = "";
+  const li = el("li", "notice");
+  li.appendChild(el("b", "", "作品データを読み込めませんでした"));
+  li.appendChild(el("div", "", "対象ファイル: data/works.json"));
+  li.appendChild(el("code", "", detail));
   list.appendChild(li);
-});
+}
+
+function check(data){
+  if (!data || !Array.isArray(data.works)) {
+    throw new Error('"works" の一覧が見つかりません');
+  }
+  data.works.forEach(function(w, i){
+    const n = (i + 1) + "件目の作品: ";
+    if (!w.no) throw new Error(n + '"no" (管理番号) がありません');
+    if (!w.title) throw new Error(n + '"title" (作品名) がありません');
+    if (!Array.isArray(w.tags)) throw new Error(n + '"tags" は ["現代", "異能力"] のように [ ] で書いてください');
+  });
+}
+
+function render(works){
+  list.textContent = "";
+  works.forEach(function(w, i){
+    const li = el("li");
+    const a = el("a", "card");
+    a.href = "#";   /* 作品ページができたらリンク先を設定します */
+
+    const thumb = el("div", "thumb");
+    if (w.image) {
+      const img = el("img");
+      img.src = w.image; img.alt = "";
+      thumb.appendChild(img);
+    } else {
+      thumb.appendChild(el("b", "", "NO IMAGE"));
+      thumb.appendChild(el("span", "", "SERIES FILE / " + String(i + 1).padStart(3, "0")));
+    }
+
+    const body = el("div");
+    body.appendChild(el("p", "no", w.no));
+    body.appendChild(el("h3", "", w.title));
+    body.appendChild(w.en ? el("p", "en", w.en) : el("p", "en ph", "(英訳・読みが入ります)"));
+
+    const tags = el("ul", "tags");
+    w.tags.forEach(function(t){ tags.appendChild(el("li", "", t)); });
+    body.appendChild(tags);
+
+    body.appendChild(w.lead ? el("p", "lead", w.lead) : el("p", "lead ph", "(短い紹介文が入ります)"));
+
+    if (w.warning) {
+      const warn = el("p", "warn");
+      warn.appendChild(el("b", "", "WARNING"));
+      warn.appendChild(document.createTextNode(w.warning));
+      body.appendChild(warn);
+    }
+
+    a.appendChild(thumb);
+    a.appendChild(body);
+    li.appendChild(a);
+    list.appendChild(li);
+  });
+}
+
+fetch("data/works.json")
+  .then(function(res){
+    if (!res.ok) throw new Error("ファイルが見つかりません。data フォルダと works.json の名前・場所を確認してください");
+    return res.text();
+  })
+  .then(function(text){
+    let data;
+    try { data = JSON.parse(text); }
+    catch (e) { throw new Error("書き方の間違いがあります: " + e.message); }
+    check(data);
+    render(data.works);
+  })
+  .catch(function(e){ showError(e.message); });
 </script>
 </body>
 </html>
