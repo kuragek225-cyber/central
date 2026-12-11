@@ -45,6 +45,7 @@
 </footer>
 
 <script src="js/markdown.js"></script>
+<script src="js/lightbox.js"></script>
 <script>
 /* 人物の一覧は   data/(作品ID)/characters.json
    人物の詳しい情報は data/(作品ID)/characters/(人物ID).json に書きます。 */
@@ -435,7 +436,41 @@ function render(w, list, idx, details){
         kv.appendChild(el("code", "kv-path", src));
       };
       img.src = src;
+      img.className = "zoomable";           /* 押すとライトボックスが開く */
+      img.tabIndex = 0;
+      img.setAttribute("role", "button");
+      img.addEventListener("click", function(){ openFromMain(img); });
+      img.addEventListener("keydown", function(e){
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openFromMain(img); }
+      });
       kv.appendChild(img);
+    }
+
+    /* ライトボックスで移動できるのは「いま選んでいる分類のギャラリーの中だけ」。
+       分類の画像を表示しているときはその分類の全部、メイン画像のときはその1枚だけ */
+    function openFromMain(opener){
+      const g = res.groups.find(function(x){ return x.category === selCat; });
+      const at = g ? g.items.findIndex(function(it){ return it.file === current; }) : -1;
+      let list, start;
+      if (g && at >= 0) {
+        list = g.items.map(function(it){ return { file: it.file, thumb: it.thumb, alt: c.name + " " + g.category }; });
+        start = at;
+      } else {
+        list = [{ file: current, alt: c.name }];
+        start = 0;
+      }
+      openLightbox({
+        items: list,
+        index: start,
+        opener: opener,
+        onClose: function(i){
+          if (g && at >= 0) {   /* 最後に見ていた画像を、メイン画像に反映する */
+            current = list[i].file;
+            showImage(current, list[i].alt);
+            fill();
+          }
+        }
+      });
     }
     showImage(current, c.name);
 
