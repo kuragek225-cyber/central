@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CHARACTER PROFILE — CENTRAL</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Noto+Sans+JP:wght@400;500;700&family=Playfair+Display:wght@500;600&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="./">CENTRAL</a>
+    <nav aria-label="メインメニュー">
+      <ul class="nav">
+        <li><a href="./#universe"><span class="en">UNIVERSE</span><span class="ja">収録世界</span></a></li>
+        <li><a href="#"><span class="en">LOG</span><span class="ja">更新記録</span></a></li>
+        <li><a href="#"><span class="en">ABOUT</span><span class="ja">サイト案内</span></a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <nav class="crumb" aria-label="パンくずリスト">
+      <a href="./">CENTRAL</a><span>＞</span>
+      <a href="./#universe">UNIVERSE INDEX</a><span>＞</span>
+      <a id="crumb-work" href="./#universe">…</a><span>＞</span>
+      <a id="crumb-list" href="./#universe">CHARACTER FILES</a><span>＞</span>
+      <span id="crumb-name" aria-current="page">…</span>
+    </nav>
+  </div>
+  <div id="app"></div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <a class="logo" href="./">CENTRAL</a>
+    <p>© 2026 Appleπ</p>
+  </div>
+</footer>
+
+<script>
+/* 人物の一覧は   data/(作品ID)/characters.json
+   人物の詳しい情報は data/(作品ID)/characters/(人物ID).json に書きます。 */
+const app = document.getElementById("app");
+const params = new URLSearchParams(location.search);
+const workId = params.get("id");
+const charId = params.get("c");
+
+function el(tag, cls, text){
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text !== undefined) e.textContent = text;
+  return e;
+}
+
+function showError(detail){
+  app.textContent = "";
+  const wrap = el("div", "wrap");
+  const box = el("div", "notice");
+  box.style.marginTop = "24px";
+  box.appendChild(el("b", "", "人物ページを表示できませんでした"));
+  box.appendChild(el("code", "", detail));
+  const back = el("a", "", "UNIVERSE INDEX に戻る");
+  back.href = "./#universe";
+  back.style.display = "block";
+  back.style.marginTop = "10px";
+  box.appendChild(back);
+  wrap.appendChild(box);
+  app.appendChild(wrap);
+}
+
+async function getJSON(path){
+  const res = await fetch(path);
+  if (!res.ok) throw new Error(path + " が見つかりません。名前と場所を確認してください");
+  const text = await res.text();
+  try { return JSON.parse(text); }
+  catch (e) { throw new Error(path + " に書き方の間違いがあります: " + e.message); }
+}
+
+/* 詳細データは、まだ無い場合もあるので「無ければ null」で返す */
+async function getDetails(path){
+  const res = await fetch(path);
+  if (res.status === 404) return null;
+  if (!res.ok) throw new Error(path + " を読み込めませんでした");
+  const text = await res.text();
+  try { return JSON.parse(text); }
+  catch (e) { throw new Error(path + " に書き方の間違いがあります: " + e.message); }
+}
+
+/* ARCHIVE LABEL 風の見出し */
+function archHead(tag, en, ja){
+  const h = el("div", "arc-head");
+  h.appendChild(el("p", "tag", tag));
+  h.appendChild(el("h2", "", en));
+  h.appendChild(el("p", "ja", ja));
+  return h;
+}
+
+function items(list){
+  return (Array.isArray(list) ? list : []).filter(function(x){ return !x.hidden; });
+}
+
+function labelBlock(it){
+  const frag = document.createDocumentFragment();
+  if (it.en) frag.appendChild(el("span", "l-en", it.en));
+  frag.appendChild(el("span", "l-ja", it.ja || ""));
+  return frag;
+}
+
+function identification(list, fileNo){
+  const sec = el("section", "arc");
+  sec.appendChild(archHead("SEC.01 / FILE " + fileNo, "IDENTIFICATION", "基本情報"));
+  const ul = el("ul", "id-grid");
+  list.forEach(function(it){
+    const li = el("li", "id-card");
+    li.appendChild(labelBlock(it));
+    li.appendChild(el("p", "v", it.value || "—"));
+    ul.appendChild(li);
+  });
+  sec.appendChild(ul);
+  return sec;
+}
+
+function organization(list, fileNo){
+  const sec = el("section", "arc");
+  sec.appendChild(archHead("SEC.02 / FILE " + fileNo, "ORGANIZATION", "所属・立場"));
+  const dl = el("dl", "info");
+  list.forEach(function(it){
+    const row = el("div");
+    const dt = el("dt");
+    dt.appendChild(labelBlock(it));
+    row.appendChild(dt);
+    row.appendChild(el("dd", "", it.value || "—"));
+    dl.appendChild(row);
+  });
+  sec.appendChild(dl);
+  return sec;
+}
+
+function pageNav(w, list, idx){
+  const nav = el("nav", "pnav");
+  nav.setAttribute("aria-label", "人物の前後移動");
+  function link(i, cls, arrowFirst){
+    const c = list[i];
+    const box = c ? el("a", "pn " + cls) : el("div", "pn off " + cls);
+    if (c) box.href = "character.html?id=" + encodeURIComponent(w.id) + "&c=" + encodeURIComponent(c.id);
+    const word = el("span", "pn-word", cls === "prev" ? "PREV" : "NEXT");
+    const arrow = el("span", "", cls === "prev" ? "←" : "→");
+    if (cls === "prev") { box.appendChild(arrow); box.appendChild(word); if (c) box.appendChild(el("span", "pn-name", c.name)); }
+    else { if (c) box.appendChild(el("span", "pn-name", c.name)); box.appendChild(word); box.appendChild(arrow); }
+    return box;
+  }
+  nav.appendChild(link(idx - 1, "prev"));
+  const index = el("a", "pn idx", "INDEX");
+  index.href = "character-files.html?id=" + encodeURIComponent(w.id);
+  nav.appendChild(index);
+  nav.appendChild(link(idx + 1, "next"));
+  return nav;
+}
+
+function render(w, list, idx, details){
+  const c = list[idx];
+  const fileNo = c.no || "";
+  document.title = c.name + " — " + w.title + " — CENTRAL";
+  const cw = document.getElementById("crumb-work");
+  cw.textContent = w.title;
+  cw.href = "work.html?id=" + encodeURIComponent(w.id);
+  document.getElementById("crumb-list").href = "character-files.html?id=" + encodeURIComponent(w.id);
+  document.getElementById("crumb-name").textContent = c.name;
+
+  app.textContent = "";
+  const sec = el("div", "prof");
+  const wrap = el("div", "wrap");
+
+  /* 名前・管理番号 */
+  const head = el("div", "prof-head");
+  head.appendChild(el("p", "c-no", "CHARACTER FILE / " + fileNo));
+  head.appendChild(el("h1", "", c.name));
+  wrap.appendChild(head);
+
+  /* INTRODUCTION AREA(左:簡易情報 / 右:メイン画像) */
+  const intro = el("div", "prof-intro");
+  const info = el("div");
+  if (c.affiliation) { const p = el("p", "mini"); p.appendChild(el("span", "", "AFFILIATION")); p.appendChild(document.createTextNode(c.affiliation)); info.appendChild(p); }
+  if (c.position)    { const p = el("p", "mini"); p.appendChild(el("span", "", "POSITION"));    p.appendChild(document.createTextNode(c.position));    info.appendChild(p); }
+  if (c.lead) info.appendChild(el("p", "c-lead", c.lead));
+  intro.appendChild(info);
+
+  const kv = el("div", "keyvisual");
+  if (c.image) {
+    const img = el("img"); img.src = c.image; img.alt = c.name;
+    kv.appendChild(img);
+  } else {
+    const ph = el("div", "kv-ph");
+    ph.appendChild(el("b", "", "NO IMAGE"));
+    ph.appendChild(el("span", "", "CHARACTER FILE / " + fileNo));
+    ph.appendChild(el("span", "", "VISUAL DATA UNAVAILABLE"));
+    kv.appendChild(ph);
+  }
+  intro.appendChild(kv);
+  wrap.appendChild(intro);
+
+  /* プロフィール情報 */
+  if (details && details.common) {
+    const idList = items(details.common.identification);
+    const orgList = items(details.common.organization);
+    if (idList.length) wrap.appendChild(identification(idList, fileNo));
+    if (orgList.length) wrap.appendChild(organization(orgList, fileNo));
+  } else {
+    wrap.appendChild(el("p", "ph", "(詳細データがまだありません: data/" + w.id + "/characters/" + c.id + ".json)"));
+  }
+
+  wrap.appendChild(pageNav(w, list, idx));
+  sec.appendChild(wrap);
+  app.appendChild(sec);
+}
+
+(async function(){
+  try {
+    if (!workId || !charId) throw new Error("作品または人物が指定されていません。人物一覧から開いてください");
+    const works = await getJSON("data/works.json");
+    if (!works || !Array.isArray(works.works)) throw new Error('data/works.json に "works" の一覧が見つかりません');
+    const w = works.works.find(function(x){ return x.id === workId; });
+    if (!w) throw new Error('ID「' + workId + '」の作品が見つかりません');
+    const data = await getJSON("data/" + workId + "/characters.json");
+    if (!data || !Array.isArray(data.characters)) throw new Error('"characters" の一覧が見つかりません');
+    const idx = data.characters.findIndex(function(x){ return x.id === charId; });
+    if (idx === -1) throw new Error('ID「' + charId + '」の人物が見つかりません');
+    const details = await getDetails("data/" + workId + "/characters/" + charId + ".json");
+    render(w, data.characters, idx, details);
+  } catch (e) {
+    showError(e.message);
+  }
+})();
+</script>
+</body>
+</html>
