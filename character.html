@@ -44,6 +44,7 @@
   </div>
 </footer>
 
+<script src="js/markdown.js"></script>
 <script>
 /* 人物の一覧は   data/(作品ID)/characters.json
    人物の詳しい情報は data/(作品ID)/characters/(人物ID).json に書きます。 */
@@ -130,6 +131,7 @@ function resolve(commonList, overrideList){
     const target = out.find(function(x){ return x.key && x.key === ov.key; });
     if (target) {
       if (ov.value !== undefined) { target.value = ov.value; target.src = "TIMELINE"; }
+      if (ov.file !== undefined) { target.file = ov.file; target.src = "TIMELINE"; }
       if (ov.hidden !== undefined) target.hidden = ov.hidden;
       if (Array.isArray(ov.rows)) target.rows = mergeRows(target.rows, ov.rows);
     } else {
@@ -380,6 +382,79 @@ function render(w, list, idx, details){
   /* PROFILE INFORMATION(選んだ時系列に合わせて作り直す部分) */
   const profile = el("div");
   wrap.appendChild(profile);
+  const docsBox = el("div");
+  wrap.appendChild(docsBox);
+
+  /* ---- LONG-FORM DOCUMENTS(長文資料:ブロックアコーディオン) ---- */
+  let docToken = 0;
+  const mdCache = {};
+  function loadMd(path){
+    if (!mdCache[path]) {
+      mdCache[path] = fetch(path).then(function(res){
+        if (res.status === 404) return null;
+        if (!res.ok) throw new Error(path + " を読み込めませんでした");
+        return res.text();
+      });
+    }
+    return mdCache[path];
+  }
+
+  function docBlock(n, it, res, showSrc){
+    const key = "doc:" + n + ":" + (it.key || "");
+    const d = el("details", "doc");
+    if (openState[key]) d.open = true;
+    const sum = el("summary", "doc-sum");
+    sum.appendChild(el("span", "num", String(n + 1).padStart(2, "0")));
+    const name = el("span");
+    if (it.en) name.appendChild(el("span", "l-en", it.en));
+    name.appendChild(el("span", "l-ja", it.ja || ""));
+    sum.appendChild(name);
+    const chev = el("span", "chev");
+    chev.setAttribute("aria-hidden", "true");
+    sum.appendChild(chev);
+    d.appendChild(sum);
+
+    const body = el("div", "doc-body");
+    if (res.error || res.text === null) {
+      const box = el("div", "notice");
+      box.style.marginTop = "14px";
+      box.appendChild(el("b", "", "長文ファイルを読み込めませんでした"));
+      box.appendChild(el("code", "", res.error || (res.path + " が見つかりません。名前と場所を確認してください")));
+      body.appendChild(box);
+    } else {
+      const tag = srcTag(it, showSrc);
+      if (tag) body.appendChild(tag);
+      body.appendChild(renderMarkdown(res.text));
+    }
+    d.appendChild(body);
+    d.addEventListener("toggle", function(){ openState[key] = d.open; });
+    return d;
+  }
+
+  async function renderDocs(list){
+    const token = ++docToken;
+    const base = "data/" + w.id + "/characters/" + c.id + "/";
+    const loaded = await Promise.all(list.map(function(it){
+      if (!it.file) return Promise.resolve(null);   /* file が無い項目は「内容なし」として出さない */
+      const path = base + it.file;
+      return loadMd(path).then(
+        function(text){ return { it: it, text: text, path: path }; },
+        function(e){ return { it: it, error: e.message, path: path }; }
+      );
+    }));
+    if (token !== docToken) return;
+    const blocks = loaded.filter(function(x){
+      return x && (x.error || x.text === null || x.text.trim() !== "");   /* 中身が空のファイルも出さない */
+    });
+    docsBox.textContent = "";
+    if (blocks.length === 0) return;
+    const sec = el("section", "docs");
+    sec.appendChild(archHead("DOC / FILE " + fileNo, "LONG-FORM DOCUMENTS", "長文資料"));
+    const wrapList = el("div");
+    blocks.forEach(function(x, n){ wrapList.appendChild(docBlock(n, x.it, x, hasTL)); });
+    sec.appendChild(wrapList);
+    docsBox.appendChild(sec);
+  }
 
   function showTimeline(tl){
     const ov = (tl && tl.override) ? tl.override : {};
@@ -400,7 +475,9 @@ function render(w, list, idx, details){
     if (c.lead) info.appendChild(el("p", "c-lead", c.lead));
 
     profile.textContent = "";
+    let docList = [];
     if (details && details.common) {
+      docList = resolve(common.documents, ov.documents);
       if (idList.length) profile.appendChild(identification(idList, fileNo, hasTL));
       if (orgList.length) profile.appendChild(organization(orgList, fileNo, hasTL));
       const perList = resolve(common.personal, ov.personal);
@@ -410,6 +487,7 @@ function render(w, list, idx, details){
     } else {
       profile.appendChild(el("p", "ph", "(詳細データがまだありません: data/" + w.id + "/characters/" + c.id + ".json)"));
     }
+    renderDocs(docList);
   }
 
   if (hasTL) {
