@@ -1,6 +1,7 @@
 {
   "works": [
     {
+      "id": "tagatame",
       "no": "NO.001",
       "title": "誰が為にシリーズ",
       "en": "tagatame series",
@@ -12,22 +13,28 @@
       "special": []
     },
     {
+      "id": "military",
       "no": "NO.002",
       "title": "軍人シリーズ",
       "en": "military series",
       "tags": ["中世ヨーロッパ風", "異能力", "軍隊"],
       "lead": "",
       "warning": "",
-      "image": ""
+      "image": "",
+      "available": [],
+      "special": []
     },
     {
+      "id": "cerberus",
       "no": "NO.003",
       "title": "ケルベロスシリーズ",
       "en": "cerberus series",
       "tags": ["現代", "刑務所", "異能力"],
       "lead": "",
       "warning": "",
-      "image": ""
+      "image": "",
+      "available": [],
+      "special": []
     }
   ]
 }
