@@ -153,8 +153,12 @@ function labelBlock(it){
   return frag;
 }
 
+/* COMMON / TIMELINE の小さなラベルを出すか(false = 出さない)。
+   また出したくなったときは true にします */
+const SHOW_SOURCE_LABEL = false;
+
 function srcTag(it, show){
-  if (!show) return null;
+  if (!show || !SHOW_SOURCE_LABEL) return null;
   return el("span", it.src === "TIMELINE" ? "src tl" : "src", it.src);
 }
 
