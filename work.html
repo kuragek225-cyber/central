@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CENTRAL — Creative Database</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Noto+Sans+JP:wght@400;500;700&family=Playfair+Display:wght@500;600&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="./">CENTRAL</a>
+    <nav aria-label="メインメニュー">
+      <ul class="nav">
+        <li><a href="./#universe"><span class="en">UNIVERSE</span><span class="ja">収録世界</span></a></li>
+        <li><a href="#"><span class="en">LOG</span><span class="ja">更新記録</span></a></li>
+        <li><a href="#"><span class="en">ABOUT</span><span class="ja">サイト案内</span></a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <nav class="crumb" aria-label="パンくずリスト">
+      <a href="./">CENTRAL</a><span>＞</span>
+      <a href="./#universe">UNIVERSE INDEX</a><span>＞</span>
+      <span id="crumb-title" aria-current="page">…</span>
+    </nav>
+  </div>
+  <div id="app"></div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <a class="logo" href="./">CENTRAL</a>
+    <p>© 2026 Appleπ</p>
+  </div>
+</footer>
+
+<script>
+/* 作品の情報は data/works.json に書きます。
+   アドレスの ?id=○○ で、どの作品を表示するかを切り替えます。 */
+const app = document.getElementById("app");
+
+/* 全作品共通の資料(COMMON FILES) */
+const COMMON = [
+  { key:"overview",        en:"OVERVIEW",        ja:"作品概要" },
+  { key:"world-setting",   en:"WORLD SETTING",   ja:"世界観・基本設定" },
+  { key:"character-files", en:"CHARACTER FILES", ja:"人物資料" },
+  { key:"terminology",     en:"TERMINOLOGY",     ja:"専門用語・用語集" }
+];
+
+function el(tag, cls, text){
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text !== undefined) e.textContent = text;
+  return e;
+}
+
+function showError(detail){
+  app.textContent = "";
+  const wrap = el("div", "wrap");
+  const box = el("div", "notice");
+  box.style.marginTop = "24px";
+  box.appendChild(el("b", "", "作品ページを表示できませんでした"));
+  box.appendChild(el("code", "", detail));
+  const back = el("a", "", "UNIVERSE INDEX に戻る");
+  back.href = "./#universe";
+  back.style.display = "block";
+  back.style.marginTop = "10px";
+  box.appendChild(back);
+  wrap.appendChild(box);
+  app.appendChild(wrap);
+}
+
+function check(data){
+  if (!data || !Array.isArray(data.works)) throw new Error('"works" の一覧が見つかりません');
+}
+
+function fileCard(num, f, workId, enabled){
+  const card = enabled ? el("a", "file") : el("div", "file off");
+  if (enabled) card.href = f.key + ".html?id=" + encodeURIComponent(workId);
+  card.appendChild(el("span", "num", String(num).padStart(2, "0")));
+  const name = el("span");
+  name.appendChild(el("span", "f-en", f.en));
+  name.appendChild(el("span", "f-ja", f.ja));
+  card.appendChild(name);
+  card.appendChild(enabled ? el("span", "go", "→") : el("span", "state", "PREPARING"));
+  const li = el("li");
+  li.appendChild(card);
+  return li;
+}
+
+function section(en, ja, items){
+  const sec = el("section", "file-section");
+  const head = el("div", "index-head");
+  head.appendChild(el("h2", "", en));
+  head.appendChild(el("p", "", ja));
+  sec.appendChild(head);
+  const ul = el("ul", "file-list");
+  items.forEach(function(li){ ul.appendChild(li); });
+  sec.appendChild(ul);
+  return sec;
+}
+
+function render(w){
+  document.title = w.title + " — CENTRAL";
+  document.getElementById("crumb-title").textContent = w.title;
+  app.textContent = "";
+
+  /* 作品情報(上部) */
+  const top = el("section", "work-top");
+  const tw = el("div", "wrap");
+  tw.appendChild(el("p", "no", w.no));
+  tw.appendChild(el("h1", "", w.title));
+  if (w.en) tw.appendChild(el("p", "en", w.en));
+  const tags = el("ul", "tags");
+  w.tags.forEach(function(t){ tags.appendChild(el("li", "", t)); });
+  tw.appendChild(tags);
+  const lead = w.leadPage || w.lead;   /* leadPage があれば作品ページ用の別文を使う */
+  tw.appendChild(lead ? el("p", "lead", lead) : el("p", "lead ph", "(短い紹介文が入ります)"));
+  top.appendChild(tw);
+  app.appendChild(top);
+
+  /* 資料メニュー */
+  const files = el("div", "files");
+  const fw = el("div", "wrap");
+  const ready = w.available || [];
+  fw.appendChild(section("COMMON FILES", "共通資料",
+    COMMON.map(function(f, i){ return fileCard(i + 1, f, w.id, ready.indexOf(f.key) !== -1); })));
+
+  const special = w.special || [];
+  if (special.length > 0) {   /* 1つもなければ見出しごと出しません */
+    fw.appendChild(section("SPECIAL FILES", "作品別資料",
+      special.map(function(f, i){ return fileCard(COMMON.length + i + 1, f, w.id, true); })));
+  }
+  files.appendChild(fw);
+  app.appendChild(files);
+}
+
+const id = new URLSearchParams(location.search).get("id");
+
+fetch("data/works.json")
+  .then(function(res){
+    if (!res.ok) throw new Error("data/works.json が見つかりません");
+    return res.text();
+  })
+  .then(function(text){
+    let data;
+    try { data = JSON.parse(text); }
+    catch (e) { throw new Error("data/works.json に書き方の間違いがあります: " + e.message); }
+    check(data);
+    if (!id) throw new Error("作品が指定されていません。トップページのカードから開いてください");
+    const w = data.works.find(function(x){ return x.id === id; });
+    if (!w) throw new Error('ID「' + id + '」の作品が見つかりません');
+    render(w);
+  })
+  .catch(function(e){ showError(e.message); });
+</script>
+</body>
+</html>
