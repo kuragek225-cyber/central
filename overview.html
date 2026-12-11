@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OVERVIEW — CENTRAL</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Noto+Sans+JP:wght@400;500;700&family=Playfair+Display:wght@500;600&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="./">CENTRAL</a>
+    <nav aria-label="メインメニュー">
+      <ul class="nav">
+        <li><a href="./#universe"><span class="en">UNIVERSE</span><span class="ja">収録世界</span></a></li>
+        <li><a href="#"><span class="en">LOG</span><span class="ja">更新記録</span></a></li>
+        <li><a href="#"><span class="en">ABOUT</span><span class="ja">サイト案内</span></a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <nav class="crumb" aria-label="パンくずリスト">
+      <a href="./">CENTRAL</a><span>＞</span>
+      <a href="./#universe">UNIVERSE INDEX</a><span>＞</span>
+      <a id="crumb-work" href="./#universe">…</a><span>＞</span>
+      <span aria-current="page">OVERVIEW</span>
+    </nav>
+  </div>
+  <div id="app"></div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <a class="logo" href="./">CENTRAL</a>
+    <p>© 2026 Appleπ</p>
+  </div>
+</footer>
+
+<script>
+/* 作品ごとのデータは data/(作品ID)/ フォルダに置きます。
+   overview.json … 基本情報・関連情報・キービジュアルの指定
+   synopsis.md   … あらすじ(長文) */
+const app = document.getElementById("app");
+const id = new URLSearchParams(location.search).get("id");
+
+function el(tag, cls, text){
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text !== undefined) e.textContent = text;
+  return e;
+}
+
+/* ---- 簡易Markdown(段落・改行・## 見出し・- 箇条書き・**太字**) ---- */
+function inline(parent, text){
+  text.split(/\*\*(.+?)\*\*/).forEach(function(t, i){
+    if (!t) return;
+    if (i % 2) parent.appendChild(el("strong", "", t));
+    else parent.appendChild(document.createTextNode(t));
+  });
+}
+function markdown(text){
+  const box = el("div", "prose");
+  text.replace(/\r\n/g, "\n").split(/\n{2,}/).forEach(function(block){
+    block = block.trim();
+    if (!block) return;
+    const lines = block.split("\n");
+    if (/^##\s/.test(block)) {
+      box.appendChild(el("h3", "", block.replace(/^##\s+/, "")));
+    } else if (lines.every(function(l){ return /^-\s/.test(l); })) {
+      const ul = el("ul");
+      lines.forEach(function(l){ const li = el("li"); inline(li, l.replace(/^-\s+/, "")); ul.appendChild(li); });
+      box.appendChild(ul);
+    } else {
+      const p = el("p");
+      lines.forEach(function(l, i){ if (i) p.appendChild(el("br")); inline(p, l); });
+      box.appendChild(p);
+    }
+  });
+  return box;
+}
+
+function showError(detail){
+  app.textContent = "";
+  const wrap = el("div", "wrap");
+  const box = el("div", "notice");
+  box.style.marginTop = "24px";
+  box.appendChild(el("b", "", "OVERVIEW を表示できませんでした"));
+  box.appendChild(el("code", "", detail));
+  const back = el("a", "", "UNIVERSE INDEX に戻る");
+  back.href = "./#universe";
+  back.style.display = "block";
+  back.style.marginTop = "10px";
+  box.appendChild(back);
+  wrap.appendChild(box);
+  app.appendChild(wrap);
+}
+
+async function getJSON(path){
+  const res = await fetch(path);
+  if (!res.ok) throw new Error(path + " が見つかりません。名前と場所を確認してください");
+  const text = await res.text();
+  try { return JSON.parse(text); }
+  catch (e) { throw new Error(path + " に書き方の間違いがあります: " + e.message); }
+}
+
+function render(w, ov, synopsis){
+  document.title = "OVERVIEW — " + w.title + " — CENTRAL";
+  const crumb = document.getElementById("crumb-work");
+  crumb.textContent = w.title;
+  crumb.href = "work.html?id=" + encodeURIComponent(w.id);
+
+  app.textContent = "";
+  const sec = el("div", "ov");
+  const wrap = el("div", "wrap");
+
+  /* タイトル */
+  const head = el("div", "index-head");
+  head.appendChild(el("h2", "", "OVERVIEW"));
+  head.appendChild(el("p", "", "作品概要"));
+  wrap.appendChild(head);
+
+  /* キービジュアル */
+  const kv = el("div", "keyvisual");
+  if (ov.image) {
+    const img = el("img");
+    img.src = ov.image; img.alt = w.title + " キービジュアル";
+    kv.appendChild(img);
+  } else {
+    const ph = el("div", "kv-ph");
+    ph.appendChild(el("b", "", "NO IMAGE"));
+    ph.appendChild(el("span", "", "SERIES FILE / " + w.no.replace(/\D/g, "")));
+    ph.appendChild(el("span", "", "VISUAL DATA UNAVAILABLE"));
+    kv.appendChild(ph);
+  }
+  wrap.appendChild(kv);
+
+  /* SYNOPSIS */
+  if (synopsis) {
+    const s = el("section", "ov-sec");
+    const h = el("div", "index-head sm");
+    h.appendChild(el("h3", "", "SYNOPSIS"));
+    h.appendChild(el("p", "", "あらすじ"));
+    s.appendChild(h);
+    s.appendChild(markdown(synopsis));
+    wrap.appendChild(s);
+  }
+
+  /* BASIC INFORMATION */
+  if (Array.isArray(ov.basic) && ov.basic.length > 0) {
+    const s = el("section", "ov-sec");
+    const h = el("div", "index-head sm");
+    h.appendChild(el("h3", "", "BASIC INFORMATION"));
+    h.appendChild(el("p", "", "基本情報"));
+    s.appendChild(h);
+    const dl = el("dl", "info");
+    ov.basic.forEach(function(b){
+      const row = el("div");
+      const dt = el("dt");
+      if (b.en) dt.appendChild(el("span", "l-en", b.en));
+      dt.appendChild(el("span", "l-ja", b.ja || ""));
+      row.appendChild(dt);
+      row.appendChild(el("dd", "", b.value || ""));
+      dl.appendChild(row);
+    });
+    s.appendChild(dl);
+    wrap.appendChild(s);
+  }
+
+  /* RELATED INFORMATION(ある作品だけ) */
+  if (Array.isArray(ov.related) && ov.related.length > 0) {
+    const s = el("section", "ov-sec");
+    const h = el("div", "index-head sm");
+    h.appendChild(el("h3", "", "RELATED INFORMATION"));
+    h.appendChild(el("p", "", "関連情報"));
+    s.appendChild(h);
+    const ul = el("ul", "rel-list");
+    ov.related.forEach(function(r){
+      const li = el("li", "rel");
+      if (r.title) li.appendChild(el("h3", "", r.title));
+      if (r.text) li.appendChild(el("p", "", r.text));
+      ul.appendChild(li);
+    });
+    s.appendChild(ul);
+    wrap.appendChild(s);
+  }
+
+  const back = el("a", "backlink", "← " + w.title + " の資料一覧へ");
+  back.href = "work.html?id=" + encodeURIComponent(w.id);
+  wrap.appendChild(back);
+
+  sec.appendChild(wrap);
+  app.appendChild(sec);
+}
+
+(async function(){
+  try {
+    if (!id) throw new Error("作品が指定されていません。作品ページから開いてください");
+    const works = await getJSON("data/works.json");
+    if (!works || !Array.isArray(works.works)) throw new Error('data/works.json に "works" の一覧が見つかりません');
+    const w = works.works.find(function(x){ return x.id === id; });
+    if (!w) throw new Error('ID「' + id + '」の作品が見つかりません');
+    const ov = await getJSON("data/" + id + "/overview.json");
+    let synopsis = "";
+    const res = await fetch("data/" + id + "/synopsis.md");
+    if (res.ok) synopsis = await res.text();
+    render(w, ov, synopsis);
+  } catch (e) {
+    showError(e.message);
+  }
+})();
+</script>
+</body>
+</html>
