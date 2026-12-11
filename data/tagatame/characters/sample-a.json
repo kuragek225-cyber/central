@@ -13,5 +13,25 @@
       { "key": "position",    "en": "POSITION",    "ja": "役職・立場", "value": "(仮)役職" },
       { "key": "occupation",  "en": "OCCUPATION",  "ja": "職業",      "value": "(仮)職業" }
     ]
-  }
+  },
+  "timelines": [
+    {
+      "id": "present",
+      "label": "現在"
+    },
+    {
+      "id": "past",
+      "label": "過去",
+      "override": {
+        "identification": [
+          { "key": "age", "value": "(仮)過去の年齢" },
+          { "key": "weight", "hidden": true }
+        ],
+        "organization": [
+          { "key": "position", "value": "(仮)過去の役職" },
+          { "key": "note", "en": "NOTE", "ja": "備考", "value": "(仮)この時系列だけの項目" }
+        ]
+      }
+    }
+  ]
 }
