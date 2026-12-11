@@ -146,6 +146,32 @@ function resolve(commonList, overrideList){
   return out.filter(function(x){ return !x.hidden; });
 }
 
+/* 画像の最終的な内容を作る。
+   メイン画像:専用があれば専用、なければ共通。
+   ギャラリー:分類ごとに、専用画像がある分類は「置き換え」、
+   ない分類は共通画像をそのまま使う。inherit に書いた分類だけ「共通→専用」の順で両方を出す */
+function resolveImages(commonImg, ovImg){
+  commonImg = commonImg || {};
+  ovImg = ovImg || {};
+  const main = ovImg.main || commonImg.main || "";
+  function norm(list){
+    return (Array.isArray(list) ? list : []).filter(function(g){ return g && g.file; })
+      .map(function(g){ return Object.assign({}, g, { category: g.category || "GALLERY" }); });
+  }
+  const com = norm(commonImg.gallery);
+  const spec = norm(ovImg.gallery);
+  const inherit = Array.isArray(ovImg.inherit) ? ovImg.inherit : [];
+  const cats = [];
+  com.concat(spec).forEach(function(g){ if (cats.indexOf(g.category) === -1) cats.push(g.category); });
+  const groups = cats.map(function(cat){
+    const cm = com.filter(function(g){ return g.category === cat; });
+    const sp = spec.filter(function(g){ return g.category === cat; });
+    const items = sp.length ? (inherit.indexOf(cat) !== -1 ? cm.concat(sp) : sp) : cm;
+    return { category: cat, items: items };
+  }).filter(function(g){ return g.items.length > 0; });
+  return { main: main, groups: groups };
+}
+
 function labelBlock(it){
   const frag = document.createDocumentFragment();
   if (it.en) frag.appendChild(el("span", "l-en", it.en));
@@ -354,18 +380,8 @@ function render(w, list, idx, details){
   const info = el("div");
   intro.appendChild(info);
 
-  const kv = el("div", "keyvisual");
-  if (c.image) {
-    const img = el("img"); img.src = c.image; img.alt = c.name;
-    kv.appendChild(img);
-  } else {
-    const ph = el("div", "kv-ph");
-    ph.appendChild(el("b", "", "NO IMAGE"));
-    ph.appendChild(el("span", "", "CHARACTER FILE / " + fileNo));
-    ph.appendChild(el("span", "", "VISUAL DATA UNAVAILABLE"));
-    kv.appendChild(ph);
-  }
-  intro.appendChild(kv);
+  const imgBox = el("div", "pi-image");
+  intro.appendChild(imgBox);
   wrap.appendChild(intro);
 
   const timelines = (details && Array.isArray(details.timelines)) ? details.timelines : [];
@@ -388,6 +404,92 @@ function render(w, list, idx, details){
   wrap.appendChild(profile);
   const docsBox = el("div");
   wrap.appendChild(docsBox);
+
+  /* ---- 画像(メイン画像・分類・サムネイル) ---- */
+  let selCat = "MAIN";
+  function placeholder(text){
+    const ph = el("div", "kv-ph");
+    ph.appendChild(el("b", "", text || "NO IMAGE"));
+    ph.appendChild(el("span", "", "CHARACTER FILE / " + fileNo));
+    ph.appendChild(el("span", "", "VISUAL DATA UNAVAILABLE"));
+    return ph;
+  }
+
+  function renderImages(res){
+    const mainSrc = res.main || c.image || "";
+    let current = mainSrc;
+    if (selCat !== "MAIN" && !res.groups.some(function(g){ return g.category === selCat; })) selCat = "MAIN";
+
+    imgBox.textContent = "";
+    const kv = el("div", "keyvisual");
+    imgBox.appendChild(kv);
+
+    function showImage(src, alt){
+      kv.textContent = "";
+      if (!src) { kv.appendChild(placeholder()); return; }
+      const img = el("img");
+      img.alt = alt || c.name;
+      img.onerror = function(){
+        kv.textContent = "";
+        kv.appendChild(placeholder("IMAGE NOT FOUND"));
+        kv.appendChild(el("code", "kv-path", src));
+      };
+      img.src = src;
+      kv.appendChild(img);
+    }
+    showImage(current, c.name);
+
+    if (res.groups.length === 0) return;   /* ギャラリーが空なら、分類とサムネイルの欄は出さない */
+
+    const tabs = el("div", "gtabs");
+    tabs.setAttribute("role", "tablist");
+    tabs.setAttribute("aria-label", "Gallery category");
+    const strip = el("div", "gstrip");
+    imgBox.appendChild(tabs);
+    imgBox.appendChild(strip);
+
+    const names = ["MAIN"].concat(res.groups.map(function(g){ return g.category; }));
+    const btns = names.map(function(name){
+      const b = el("button", "gtab", name);
+      b.type = "button";
+      b.setAttribute("role", "tab");
+      b.addEventListener("click", function(){
+        selCat = name;
+        if (name === "MAIN") { current = mainSrc; showImage(current, c.name); }
+        fill();
+      });
+      tabs.appendChild(b);
+      return b;
+    });
+
+    function fill(){
+      btns.forEach(function(b, i){ b.setAttribute("aria-selected", names[i] === selCat ? "true" : "false"); });
+      strip.textContent = "";
+      const g = res.groups.find(function(x){ return x.category === selCat; });
+      strip.hidden = !g;
+      if (!g) return;
+      g.items.forEach(function(it, n){
+        const t = el("button", "gthumb");
+        t.type = "button";
+        t.setAttribute("aria-label", g.category + " " + (n + 1));
+        const im = el("img");
+        im.src = it.thumb || it.file;   /* thumb があれば小さい画像を使う */
+        im.alt = "";
+        im.loading = "lazy";
+        im.decoding = "async";
+        t.appendChild(im);
+        if (it.file === current) t.classList.add("on");
+        t.addEventListener("click", function(){
+          current = it.file;
+          showImage(current, c.name + " " + g.category);
+          strip.querySelectorAll(".gthumb").forEach(function(x){ x.classList.remove("on"); });
+          t.classList.add("on");
+        });
+        strip.appendChild(t);
+      });
+    }
+    fill();
+  }
 
   /* ---- LONG-FORM DOCUMENTS(長文資料:ブロックアコーディオン) ---- */
   let docToken = 0;
@@ -465,6 +567,7 @@ function render(w, list, idx, details){
     const common = (details && details.common) ? details.common : {};
     const idList = resolve(common.identification, ov.identification);
     const orgList = resolve(common.organization, ov.organization);
+    renderImages(resolveImages(common.images, ov.images));
 
     /* 左側の簡易情報:所属・役職は、選んだ時系列の内容を優先する */
     function pick(list, key, fallback){
