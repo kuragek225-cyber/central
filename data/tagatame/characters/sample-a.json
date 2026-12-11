@@ -12,6 +12,35 @@
       { "key": "affiliation", "en": "AFFILIATION", "ja": "所属",      "value": "(仮)所属" },
       { "key": "position",    "en": "POSITION",    "ja": "役職・立場", "value": "(仮)役職" },
       { "key": "occupation",  "en": "OCCUPATION",  "ja": "職業",      "value": "(仮)職業" }
+    ],
+    "personal": [
+      { "key": "first_person",  "type": "card", "en": "FIRST PERSON",  "ja": "一人称", "value": "(仮)" },
+      { "key": "second_person", "type": "card", "en": "SECOND PERSON", "ja": "二人称", "value": "(仮)" },
+      { "key": "blood_type",    "type": "card", "en": "BLOOD TYPE",    "ja": "血液型", "value": "(仮)" },
+      { "key": "likes",         "type": "card", "en": "LIKES",         "ja": "好きなもの", "value": "(仮)" },
+      { "key": "voice",    "type": "text", "en": "VOICE / SPEECH", "ja": "口調",     "value": "(仮)口調の説明が入ります。" },
+      { "key": "dislikes", "type": "text", "en": "DISLIKES",       "ja": "嫌いなもの", "value": "(仮)嫌いなものが入ります。" },
+      {
+        "key": "relationships",
+        "type": "relations",
+        "en": "RELATIONSHIPS",
+        "ja": "関係性",
+        "rows": [
+          { "key": "sample-b", "target": "(仮)キャラクターB", "value": "(仮)Bに対する思いが入ります。" },
+          { "key": "sample-c", "target": "(仮)キャラクターC", "value": "(仮)Cに対する思いが入ります。" }
+        ]
+      }
+    ],
+    "special": [
+      { "key": "ability_name", "type": "title", "en": "ABILITY NAME", "ja": "能力名", "value": "(仮)能力名" },
+      { "key": "ability_type", "type": "card",  "en": "TYPE",  "ja": "分類・系統", "value": "(仮)" },
+      { "key": "ability_range","type": "card",  "en": "RANGE", "ja": "有効範囲",   "value": "(仮)" },
+      { "key": "overview",    "type": "text", "en": "OVERVIEW",    "ja": "概要",       "value": "(仮)概要が入ります。" },
+      { "key": "effect",      "type": "text", "en": "EFFECT",      "ja": "効果",       "value": "(仮)効果が入ります。" },
+      { "key": "condition",   "type": "text", "en": "CONDITION",   "ja": "発動条件",   "value": "(仮)発動条件が入ります。" },
+      { "key": "limitation",  "type": "text", "en": "LIMITATION",  "ja": "制約・弱点", "value": "(仮)制約・弱点が入ります。" },
+      { "key": "application", "type": "text", "en": "APPLICATION", "ja": "応用・使用方法", "value": "(仮)応用が入ります。" },
+      { "key": "other",       "type": "text", "en": "OTHER",       "ja": "その他",     "value": "(仮)その他が入ります。" }
     ]
   },
   "timelines": [
@@ -25,11 +54,23 @@
       "override": {
         "identification": [
           { "key": "age", "value": "(仮)過去の年齢" },
-          { "key": "weight", "hidden": true }
+          { "key": "weight", "value": "(仮)過去の体重" }
         ],
         "organization": [
           { "key": "position", "value": "(仮)過去の役職" },
           { "key": "note", "en": "NOTE", "ja": "備考", "value": "(仮)この時系列だけの項目" }
+        ],
+        "personal": [
+          { "key": "first_person", "value": "(仮)過去の一人称" },
+          {
+            "key": "relationships",
+            "rows": [
+              { "key": "sample-b", "value": "(仮)過去のBに対する思い" }
+            ]
+          }
+        ],
+        "special": [
+          { "key": "effect", "value": "(仮)過去の効果が入ります。" }
         ]
       }
     }
