@@ -102,19 +102,44 @@ function archHead(tag, en, ja){
   return h;
 }
 
-/* 共通(COMMON)の項目に、時系列ごとの上書き(OVERRIDE)を重ねて、最終的な項目の一覧を作る */
+/* 共通(COMMON)の項目に、時系列ごとの上書き(OVERRIDE)を重ねて、最終的な項目の一覧を作る。
+   関係性のように rows(行の一覧)を持つ項目は、行ごとに上書きする。 */
+function mergeRows(commonRows, overrideRows){
+  const out = (Array.isArray(commonRows) ? commonRows : []).map(function(r){
+    return Object.assign({}, r, { src: "COMMON" });
+  });
+  (Array.isArray(overrideRows) ? overrideRows : []).forEach(function(ov){
+    const t = out.find(function(x){ return x.key && x.key === ov.key; });
+    if (t) {
+      if (ov.value !== undefined) { t.value = ov.value; t.src = "TIMELINE"; }
+      if (ov.hidden !== undefined) t.hidden = ov.hidden;
+    } else {
+      out.push(Object.assign({}, ov, { src: "TIMELINE" }));
+    }
+  });
+  return out.filter(function(x){ return !x.hidden; });
+}
+
 function resolve(commonList, overrideList){
   const out = (Array.isArray(commonList) ? commonList : []).map(function(it){
-    return Object.assign({}, it, { src: "COMMON" });
+    const copy = Object.assign({}, it, { src: "COMMON" });
+    if (Array.isArray(it.rows)) copy.rows = it.rows.slice();
+    return copy;
   });
   (Array.isArray(overrideList) ? overrideList : []).forEach(function(ov){
     const target = out.find(function(x){ return x.key && x.key === ov.key; });
     if (target) {
       if (ov.value !== undefined) { target.value = ov.value; target.src = "TIMELINE"; }
       if (ov.hidden !== undefined) target.hidden = ov.hidden;
+      if (Array.isArray(ov.rows)) target.rows = mergeRows(target.rows, ov.rows);
     } else {
-      out.push(Object.assign({}, ov, { src: "TIMELINE" }));   /* 共通にない項目は、その時系列だけに追加 */
+      const added = Object.assign({}, ov, { src: "TIMELINE" });
+      if (Array.isArray(ov.rows)) added.rows = mergeRows([], ov.rows);
+      out.push(added);   /* 共通にない項目は、その時系列だけに追加 */
     }
+  });
+  out.forEach(function(it){
+    if (Array.isArray(it.rows)) it.rows = it.rows.filter(function(r){ return !r.hidden; });
   });
   return out.filter(function(x){ return !x.hidden; });
 }
@@ -131,18 +156,110 @@ function srcTag(it, show){
   return el("span", it.src === "TIMELINE" ? "src tl" : "src", it.src);
 }
 
+/* ---- 表示の部品(カード・テーブル・文章ブロック・能力名・関係性・グループ見出し) ---- */
+function cardItem(it, showSrc){
+  const li = el("li", "id-card");
+  li.appendChild(labelBlock(it));
+  li.appendChild(el("p", "v", it.value || "—"));
+  const tag = srcTag(it, showSrc);
+  if (tag) li.appendChild(tag);
+  return li;
+}
+
+function tableRow(it, showSrc){
+  const row = el("div");
+  const dt = el("dt");
+  dt.appendChild(labelBlock(it));
+  row.appendChild(dt);
+  const dd = el("dd", "", it.value || "—");
+  const tag = srcTag(it, showSrc);
+  if (tag) dd.appendChild(tag);
+  row.appendChild(dd);
+  return row;
+}
+
+function textItem(it, showSrc){
+  const box = el("div", "text-block");
+  const lab = el("div", "tb-label");
+  lab.appendChild(labelBlock(it));
+  box.appendChild(lab);
+  box.appendChild(el("p", "tb-body", it.value || "—"));
+  const tag = srcTag(it, showSrc);
+  if (tag) box.appendChild(tag);
+  return box;
+}
+
+function titleItem(it, showSrc){
+  const box = el("div", "title-block");
+  const lab = el("div", "tb-label");
+  lab.appendChild(labelBlock(it));
+  box.appendChild(lab);
+  box.appendChild(el("p", "tb-title", it.value || "—"));
+  const tag = srcTag(it, showSrc);
+  if (tag) box.appendChild(tag);
+  return box;
+}
+
+function relItem(it, showSrc){
+  const box = el("div", "text-block");
+  const lab = el("div", "tb-label");
+  lab.appendChild(labelBlock(it));
+  box.appendChild(lab);
+  const ul = el("ul", "rel-rows");
+  (it.rows || []).forEach(function(r){
+    const li = el("li", "rel-row");
+    li.appendChild(el("span", "rr-target", (r.target || "") + " に対して"));
+    const v = el("span", "rr-value", r.value || "—");
+    const tag = srcTag(r, showSrc);
+    if (tag) v.appendChild(tag);
+    li.appendChild(v);
+    ul.appendChild(li);
+  });
+  box.appendChild(ul);
+  return box;
+}
+
+function groupHead(it){
+  const g = el("div", "grp");
+  if (it.en) g.appendChild(el("span", "l-en", it.en));
+  g.appendChild(el("span", "l-ja", it.ja || ""));
+  return g;
+}
+
+/* 項目の並びを、type ごとの表示にする(card / table / text / title / relations / group)。
+   card と table は、続けて並んでいるものを1つのまとまりにする */
+function renderItems(list, showSrc){
+  const box = el("div", "rec");
+  let i = 0;
+  function typeOf(k){ return list[k].type || "text"; }
+  while (i < list.length) {
+    const t = typeOf(i);
+    if (t === "card") {
+      const ul = el("ul", "id-grid");
+      while (i < list.length && typeOf(i) === "card") { ul.appendChild(cardItem(list[i], showSrc)); i++; }
+      box.appendChild(ul);
+    } else if (t === "table") {
+      const dl = el("dl", "info");
+      while (i < list.length && typeOf(i) === "table") { dl.appendChild(tableRow(list[i], showSrc)); i++; }
+      box.appendChild(dl);
+    } else if (t === "group") {
+      box.appendChild(groupHead(list[i])); i++;
+    } else if (t === "title") {
+      box.appendChild(titleItem(list[i], showSrc)); i++;
+    } else if (t === "relations") {
+      box.appendChild(relItem(list[i], showSrc)); i++;
+    } else {
+      box.appendChild(textItem(list[i], showSrc)); i++;
+    }
+  }
+  return box;
+}
+
 function identification(list, fileNo, showSrc){
   const sec = el("section", "arc");
   sec.appendChild(archHead("SEC.01 / FILE " + fileNo, "IDENTIFICATION", "基本情報"));
   const ul = el("ul", "id-grid");
-  list.forEach(function(it){
-    const li = el("li", "id-card");
-    li.appendChild(labelBlock(it));
-    li.appendChild(el("p", "v", it.value || "—"));
-    const tag = srcTag(it, showSrc);
-    if (tag) li.appendChild(tag);
-    ul.appendChild(li);
-  });
+  list.forEach(function(it){ ul.appendChild(cardItem(it, showSrc)); });
   sec.appendChild(ul);
   return sec;
 }
@@ -151,19 +268,31 @@ function organization(list, fileNo, showSrc){
   const sec = el("section", "arc");
   sec.appendChild(archHead("SEC.02 / FILE " + fileNo, "ORGANIZATION", "所属・立場"));
   const dl = el("dl", "info");
-  list.forEach(function(it){
-    const row = el("div");
-    const dt = el("dt");
-    dt.appendChild(labelBlock(it));
-    row.appendChild(dt);
-    const dd = el("dd", "", it.value || "—");
-    const tag = srcTag(it, showSrc);
-    if (tag) dd.appendChild(tag);
-    row.appendChild(dd);
-    dl.appendChild(row);
-  });
+  list.forEach(function(it){ dl.appendChild(tableRow(it, showSrc)); });
   sec.appendChild(dl);
   return sec;
+}
+
+/* 折りたたみ式のカテゴリ(最初は閉じる。複数を同時に開ける。時系列を切り替えても開閉は保つ) */
+const openState = {};
+function fold(key, tag, en, ja, body){
+  const d = el("details", "arc fold");
+  if (openState[key]) d.open = true;
+  const sum = el("summary", "arc-head fold-sum");
+  const txt = el("div");
+  txt.appendChild(el("p", "tag", tag));
+  txt.appendChild(el("h2", "", en));
+  txt.appendChild(el("p", "ja", ja));
+  sum.appendChild(txt);
+  const chev = el("span", "chev");
+  chev.setAttribute("aria-hidden", "true");
+  sum.appendChild(chev);
+  d.appendChild(sum);
+  const inner = el("div", "fold-body");
+  inner.appendChild(body);
+  d.appendChild(inner);
+  d.addEventListener("toggle", function(){ openState[key] = d.open; });
+  return d;
 }
 
 function pageNav(w, list, idx){
@@ -274,6 +403,10 @@ function render(w, list, idx, details){
     if (details && details.common) {
       if (idList.length) profile.appendChild(identification(idList, fileNo, hasTL));
       if (orgList.length) profile.appendChild(organization(orgList, fileNo, hasTL));
+      const perList = resolve(common.personal, ov.personal);
+      const spList = resolve(common.special, ov.special);
+      if (perList.length) profile.appendChild(fold("personal", "SEC.03 / FILE " + fileNo, "PERSONAL RECORD", "個人記録", renderItems(perList, hasTL)));
+      if (spList.length) profile.appendChild(fold("special", "SEC.04 / FILE " + fileNo, "SPECIAL RECORD", "特殊情報", renderItems(spList, hasTL)));
     } else {
       profile.appendChild(el("p", "ph", "(詳細データがまだありません: data/" + w.id + "/characters/" + c.id + ".json)"));
     }
