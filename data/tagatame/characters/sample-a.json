@@ -41,6 +41,13 @@
       { "key": "limitation",  "type": "text", "en": "LIMITATION",  "ja": "制約・弱点", "value": "(仮)制約・弱点が入ります。" },
       { "key": "application", "type": "text", "en": "APPLICATION", "ja": "応用・使用方法", "value": "(仮)応用が入ります。" },
       { "key": "other",       "type": "text", "en": "OTHER",       "ja": "その他",     "value": "(仮)その他が入ります。" }
+    ],
+    "documents": [
+      { "key": "personality",   "en": "PERSONALITY",   "ja": "性格と人物像",       "file": "personality.md" },
+      { "key": "background",    "en": "BACKGROUND",    "ja": "過去と生い立ち",     "file": "background.md" },
+      { "key": "relationships", "en": "RELATIONSHIPS", "ja": "人物関係" },
+      { "key": "episodes",      "en": "EPISODES",      "ja": "エピソードと逸話",   "file": "episodes.md" },
+      { "key": "other",         "en": "OTHER",         "ja": "その他" }
     ]
   },
   "timelines": [
@@ -71,6 +78,9 @@
         ],
         "special": [
           { "key": "effect", "value": "(仮)過去の効果が入ります。" }
+        ],
+        "documents": [
+          { "key": "personality", "file": "personality-past.md" }
         ]
       }
     }
