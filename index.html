@@ -1,40 +1,147 @@
-{
-  "works": [
-    {
-      "id": "tagatame",
-      "no": "NO.001",
-      "title": "誰が為にシリーズ",
-      "en": "tagatame series",
-      "tags": ["現代", "マフィア", "異能力"],
-      "lead": "",
-      "warning": "",
-      "image": "",
-      "available": [],
-      "special": []
-    },
-    {
-      "id": "military",
-      "no": "NO.002",
-      "title": "軍人シリーズ",
-      "en": "military series",
-      "tags": ["中世ヨーロッパ風", "異能力", "軍隊"],
-      "lead": "",
-      "warning": "",
-      "image": "",
-      "available": [],
-      "special": []
-    },
-    {
-      "id": "cerberus",
-      "no": "NO.003",
-      "title": "ケルベロスシリーズ",
-      "en": "cerberus series",
-      "tags": ["現代", "刑務所", "異能力"],
-      "lead": "",
-      "warning": "",
-      "image": "",
-      "available": [],
-      "special": []
-    }
-  ]
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CENTRAL — Creative Database</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Noto+Sans+JP:wght@400;500;700&family=Playfair+Display:wght@500;600&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="./">CENTRAL</a>
+    <nav aria-label="メインメニュー">
+      <ul class="nav">
+        <li><a href="#universe"><span class="en">UNIVERSE</span><span class="ja">収録世界</span></a></li>
+        <li><a href="#"><span class="en">LOG</span><span class="ja">更新記録</span></a></li>
+        <li><a href="#"><span class="en">ABOUT</span><span class="ja">サイト案内</span></a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <p class="status">ARCHIVE STATUS : ACTIVE</p>
+      <h1>CENTRAL</h1>
+      <p class="sub-en">CREATIVE DATABASE</p>
+      <p class="sub-ja">創作資料データベース</p>
+      <p class="intro ph">(ここにサイトの短い紹介文が入ります。作者が決めた文章に差し替えます)</p>
+    </div>
+  </section>
+
+  <section class="index" id="universe">
+    <div class="wrap">
+      <div class="index-head">
+        <h2>UNIVERSE INDEX</h2>
+        <p>収録世界</p>
+      </div>
+      <ul class="cards" id="cards"></ul>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <a class="logo" href="./">CENTRAL</a>
+    <p>© 2026 Appleπ</p>
+  </div>
+</footer>
+
+<script>
+/* 作品の情報は data/works.json に書きます。
+   このファイルは、読み込んで画面に並べる役目だけです。 */
+const list = document.getElementById("cards");
+
+function el(tag, cls, text){
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text !== undefined) e.textContent = text;
+  return e;
 }
+
+function showError(detail){
+  list.textContent = "";
+  const li = el("li", "notice");
+  li.appendChild(el("b", "", "作品データを読み込めませんでした"));
+  li.appendChild(el("div", "", "対象ファイル: data/works.json"));
+  li.appendChild(el("code", "", detail));
+  list.appendChild(li);
+}
+
+function check(data){
+  if (!data || !Array.isArray(data.works)) {
+    throw new Error('"works" の一覧が見つかりません');
+  }
+  data.works.forEach(function(w, i){
+    const n = (i + 1) + "件目の作品: ";
+    if (!w.id) throw new Error(n + '"id" (半角英数字の作品ID) がありません');
+    if (!w.no) throw new Error(n + '"no" (管理番号) がありません');
+    if (!w.title) throw new Error(n + '"title" (作品名) がありません');
+    if (!Array.isArray(w.tags)) throw new Error(n + '"tags" は ["現代", "異能力"] のように [ ] で書いてください');
+  });
+}
+
+function render(works){
+  list.textContent = "";
+  works.forEach(function(w, i){
+    const li = el("li");
+    const a = el("a", "card");
+    a.href = "work.html?id=" + encodeURIComponent(w.id);
+
+    const thumb = el("div", "thumb");
+    if (w.image) {
+      const img = el("img");
+      img.src = w.image; img.alt = "";
+      thumb.appendChild(img);
+    } else {
+      thumb.appendChild(el("b", "", "NO IMAGE"));
+      thumb.appendChild(el("span", "", "SERIES FILE / " + String(i + 1).padStart(3, "0")));
+    }
+
+    const body = el("div");
+    body.appendChild(el("p", "no", w.no));
+    body.appendChild(el("h3", "", w.title));
+    body.appendChild(w.en ? el("p", "en", w.en) : el("p", "en ph", "(英訳・読みが入ります)"));
+
+    const tags = el("ul", "tags");
+    w.tags.forEach(function(t){ tags.appendChild(el("li", "", t)); });
+    body.appendChild(tags);
+
+    body.appendChild(w.lead ? el("p", "lead", w.lead) : el("p", "lead ph", "(短い紹介文が入ります)"));
+
+    if (w.warning) {
+      const warn = el("p", "warn");
+      warn.appendChild(el("b", "", "WARNING"));
+      warn.appendChild(document.createTextNode(w.warning));
+      body.appendChild(warn);
+    }
+
+    a.appendChild(thumb);
+    a.appendChild(body);
+    li.appendChild(a);
+    list.appendChild(li);
+  });
+}
+
+fetch("data/works.json")
+  .then(function(res){
+    if (!res.ok) throw new Error("ファイルが見つかりません。data フォルダと works.json の名前・場所を確認してください");
+    return res.text();
+  })
+  .then(function(text){
+    let data;
+    try { data = JSON.parse(text); }
+    catch (e) { throw new Error("書き方の間違いがあります: " + e.message); }
+    check(data);
+    render(data.works);
+  })
+  .catch(function(e){ showError(e.message); });
+</script>
+</body>
+</html>
