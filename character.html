@@ -102,8 +102,21 @@ function archHead(tag, en, ja){
   return h;
 }
 
-function items(list){
-  return (Array.isArray(list) ? list : []).filter(function(x){ return !x.hidden; });
+/* 共通(COMMON)の項目に、時系列ごとの上書き(OVERRIDE)を重ねて、最終的な項目の一覧を作る */
+function resolve(commonList, overrideList){
+  const out = (Array.isArray(commonList) ? commonList : []).map(function(it){
+    return Object.assign({}, it, { src: "COMMON" });
+  });
+  (Array.isArray(overrideList) ? overrideList : []).forEach(function(ov){
+    const target = out.find(function(x){ return x.key && x.key === ov.key; });
+    if (target) {
+      if (ov.value !== undefined) { target.value = ov.value; target.src = "TIMELINE"; }
+      if (ov.hidden !== undefined) target.hidden = ov.hidden;
+    } else {
+      out.push(Object.assign({}, ov, { src: "TIMELINE" }));   /* 共通にない項目は、その時系列だけに追加 */
+    }
+  });
+  return out.filter(function(x){ return !x.hidden; });
 }
 
 function labelBlock(it){
@@ -113,7 +126,12 @@ function labelBlock(it){
   return frag;
 }
 
-function identification(list, fileNo){
+function srcTag(it, show){
+  if (!show) return null;
+  return el("span", it.src === "TIMELINE" ? "src tl" : "src", it.src);
+}
+
+function identification(list, fileNo, showSrc){
   const sec = el("section", "arc");
   sec.appendChild(archHead("SEC.01 / FILE " + fileNo, "IDENTIFICATION", "基本情報"));
   const ul = el("ul", "id-grid");
@@ -121,13 +139,15 @@ function identification(list, fileNo){
     const li = el("li", "id-card");
     li.appendChild(labelBlock(it));
     li.appendChild(el("p", "v", it.value || "—"));
+    const tag = srcTag(it, showSrc);
+    if (tag) li.appendChild(tag);
     ul.appendChild(li);
   });
   sec.appendChild(ul);
   return sec;
 }
 
-function organization(list, fileNo){
+function organization(list, fileNo, showSrc){
   const sec = el("section", "arc");
   sec.appendChild(archHead("SEC.02 / FILE " + fileNo, "ORGANIZATION", "所属・立場"));
   const dl = el("dl", "info");
@@ -136,7 +156,10 @@ function organization(list, fileNo){
     const dt = el("dt");
     dt.appendChild(labelBlock(it));
     row.appendChild(dt);
-    row.appendChild(el("dd", "", it.value || "—"));
+    const dd = el("dd", "", it.value || "—");
+    const tag = srcTag(it, showSrc);
+    if (tag) dd.appendChild(tag);
+    row.appendChild(dd);
     dl.appendChild(row);
   });
   sec.appendChild(dl);
@@ -146,7 +169,7 @@ function organization(list, fileNo){
 function pageNav(w, list, idx){
   const nav = el("nav", "pnav");
   nav.setAttribute("aria-label", "人物の前後移動");
-  function link(i, cls, arrowFirst){
+  function link(i, cls){
     const c = list[i];
     const box = c ? el("a", "pn " + cls) : el("div", "pn off " + cls);
     if (c) box.href = "character.html?id=" + encodeURIComponent(w.id) + "&c=" + encodeURIComponent(c.id);
@@ -162,6 +185,13 @@ function pageNav(w, list, idx){
   nav.appendChild(index);
   nav.appendChild(link(idx + 1, "next"));
   return nav;
+}
+
+function miniRow(label, value){
+  const p = el("p", "mini");
+  p.appendChild(el("span", "", label));
+  p.appendChild(document.createTextNode(value));
+  return p;
 }
 
 function render(w, list, idx, details){
@@ -187,9 +217,6 @@ function render(w, list, idx, details){
   /* INTRODUCTION AREA(左:簡易情報 / 右:メイン画像) */
   const intro = el("div", "prof-intro");
   const info = el("div");
-  if (c.affiliation) { const p = el("p", "mini"); p.appendChild(el("span", "", "AFFILIATION")); p.appendChild(document.createTextNode(c.affiliation)); info.appendChild(p); }
-  if (c.position)    { const p = el("p", "mini"); p.appendChild(el("span", "", "POSITION"));    p.appendChild(document.createTextNode(c.position));    info.appendChild(p); }
-  if (c.lead) info.appendChild(el("p", "c-lead", c.lead));
   intro.appendChild(info);
 
   const kv = el("div", "keyvisual");
@@ -206,14 +233,98 @@ function render(w, list, idx, details){
   intro.appendChild(kv);
   wrap.appendChild(intro);
 
-  /* プロフィール情報 */
-  if (details && details.common) {
-    const idList = items(details.common.identification);
-    const orgList = items(details.common.organization);
-    if (idList.length) wrap.appendChild(identification(idList, fileNo));
-    if (orgList.length) wrap.appendChild(organization(orgList, fileNo));
+  const timelines = (details && Array.isArray(details.timelines)) ? details.timelines : [];
+  const hasTL = timelines.length > 0;
+
+  /* TIMELINE SELECT(時系列がある人物だけ) */
+  let tabsBox = null;
+  if (hasTL) {
+    tabsBox = el("div", "timeline-select");
+    tabsBox.appendChild(el("div", "timeline-label", "TIMELINE SELECT"));
+    const tabs = el("div", "timeline-tabs");
+    tabs.setAttribute("role", "tablist");
+    tabs.setAttribute("aria-label", "Timeline");
+    tabsBox.appendChild(tabs);
+    wrap.appendChild(tabsBox);
+  }
+
+  /* PROFILE INFORMATION(選んだ時系列に合わせて作り直す部分) */
+  const profile = el("div");
+  wrap.appendChild(profile);
+
+  function showTimeline(tl){
+    const ov = (tl && tl.override) ? tl.override : {};
+    const common = (details && details.common) ? details.common : {};
+    const idList = resolve(common.identification, ov.identification);
+    const orgList = resolve(common.organization, ov.organization);
+
+    /* 左側の簡易情報:所属・役職は、選んだ時系列の内容を優先する */
+    function pick(list, key, fallback){
+      const f = list.find(function(x){ return x.key === key; });
+      return f ? f.value : fallback;
+    }
+    info.textContent = "";
+    const aff = pick(orgList, "affiliation", c.affiliation);
+    const pos = pick(orgList, "position", c.position);
+    if (aff) info.appendChild(miniRow("AFFILIATION", aff));
+    if (pos) info.appendChild(miniRow("POSITION", pos));
+    if (c.lead) info.appendChild(el("p", "c-lead", c.lead));
+
+    profile.textContent = "";
+    if (details && details.common) {
+      if (idList.length) profile.appendChild(identification(idList, fileNo, hasTL));
+      if (orgList.length) profile.appendChild(organization(orgList, fileNo, hasTL));
+    } else {
+      profile.appendChild(el("p", "ph", "(詳細データがまだありません: data/" + w.id + "/characters/" + c.id + ".json)"));
+    }
+  }
+
+  if (hasTL) {
+    const tabsEl = tabsBox.querySelector(".timeline-tabs");
+    const buttons = timelines.map(function(tl){
+      const b = el("button", "timeline-tab", tl.label || tl.id);
+      b.type = "button";
+      b.id = "tab-" + tl.id;
+      b.setAttribute("role", "tab");
+      b.setAttribute("aria-controls", "profile-panel");
+      tabsEl.appendChild(b);
+      return b;
+    });
+    profile.id = "profile-panel";
+    profile.setAttribute("role", "tabpanel");
+
+    function select(i, updateUrl){
+      buttons.forEach(function(b, k){
+        const active = k === i;
+        b.setAttribute("aria-selected", active ? "true" : "false");
+        b.tabIndex = active ? 0 : -1;
+      });
+      profile.setAttribute("aria-labelledby", buttons[i].id);
+      showTimeline(timelines[i]);
+      if (updateUrl) {
+        const u = new URL(location.href);
+        u.searchParams.set("t", timelines[i].id);
+        history.replaceState(null, "", u);
+      }
+    }
+
+    buttons.forEach(function(b, i){
+      b.addEventListener("click", function(){ select(i, true); });
+      b.addEventListener("keydown", function(e){
+        if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+        e.preventDefault();
+        const next = (i + (e.key === "ArrowRight" ? 1 : -1) + buttons.length) % buttons.length;
+        buttons[next].focus();
+        select(next, true);
+      });
+    });
+
+    const wanted = params.get("t");
+    let start = timelines.findIndex(function(tl){ return tl.id === wanted; });
+    if (start === -1) start = 0;
+    select(start, false);
   } else {
-    wrap.appendChild(el("p", "ph", "(詳細データがまだありません: data/" + w.id + "/characters/" + c.id + ".json)"));
+    showTimeline(null);
   }
 
   wrap.appendChild(pageNav(w, list, idx));
