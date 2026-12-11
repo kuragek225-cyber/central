@@ -48,7 +48,16 @@
       { "key": "relationships", "en": "RELATIONSHIPS", "ja": "人物関係" },
       { "key": "episodes",      "en": "EPISODES",      "ja": "エピソードと逸話",   "file": "episodes.md" },
       { "key": "other",         "en": "OTHER",         "ja": "その他" }
-    ]
+    ],
+    "images": {
+      "main": "images/tagatame/sample-a/main.jpg",
+      "gallery": [
+        { "category": "PORTRAIT",     "file": "images/tagatame/sample-a/portrait1.jpg", "thumb": "images/tagatame/sample-a/portrait1-thumb.jpg" },
+        { "category": "PORTRAIT",     "file": "images/tagatame/sample-a/portrait2.jpg" },
+        { "category": "EXPRESSION",   "file": "images/tagatame/sample-a/expr1.jpg" },
+        { "category": "DESIGN SHEET", "file": "images/tagatame/sample-a/design.jpg" }
+      ]
+    }
   },
   "timelines": [
     {
@@ -81,7 +90,15 @@
         ],
         "documents": [
           { "key": "personality", "file": "personality-past.md" }
-        ]
+        ],
+        "images": {
+          "main": "images/tagatame/sample-a/past-main.jpg",
+          "gallery": [
+            { "category": "PORTRAIT",   "file": "images/tagatame/sample-a/past-portrait1.jpg" },
+            { "category": "EXPRESSION", "file": "images/tagatame/sample-a/past-main.jpg" }
+          ],
+          "inherit": ["EXPRESSION"]
+        }
       }
     }
   ]
