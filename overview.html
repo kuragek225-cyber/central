@@ -43,6 +43,7 @@
   </div>
 </footer>
 
+<script src="js/markdown.js"></script>
 <script>
 /* 作品ごとのデータは data/(作品ID)/ フォルダに置きます。
    overview.json … 基本情報・関連情報・キービジュアルの指定
@@ -55,35 +56,6 @@ function el(tag, cls, text){
   if (cls) e.className = cls;
   if (text !== undefined) e.textContent = text;
   return e;
-}
-
-/* ---- 簡易Markdown(段落・改行・## 見出し・- 箇条書き・**太字**) ---- */
-function inline(parent, text){
-  text.split(/\*\*(.+?)\*\*/).forEach(function(t, i){
-    if (!t) return;
-    if (i % 2) parent.appendChild(el("strong", "", t));
-    else parent.appendChild(document.createTextNode(t));
-  });
-}
-function markdown(text){
-  const box = el("div", "prose");
-  text.replace(/\r\n/g, "\n").split(/\n{2,}/).forEach(function(block){
-    block = block.trim();
-    if (!block) return;
-    const lines = block.split("\n");
-    if (/^##\s/.test(block)) {
-      box.appendChild(el("h3", "", block.replace(/^##\s+/, "")));
-    } else if (lines.every(function(l){ return /^-\s/.test(l); })) {
-      const ul = el("ul");
-      lines.forEach(function(l){ const li = el("li"); inline(li, l.replace(/^-\s+/, "")); ul.appendChild(li); });
-      box.appendChild(ul);
-    } else {
-      const p = el("p");
-      lines.forEach(function(l, i){ if (i) p.appendChild(el("br")); inline(p, l); });
-      box.appendChild(p);
-    }
-  });
-  return box;
 }
 
 function showError(detail){
@@ -148,7 +120,7 @@ function render(w, ov, synopsis){
     h.appendChild(el("h3", "", "SYNOPSIS"));
     h.appendChild(el("p", "", "あらすじ"));
     s.appendChild(h);
-    s.appendChild(markdown(synopsis));
+    s.appendChild(renderMarkdown(synopsis));
     wrap.appendChild(s);
   }
 
