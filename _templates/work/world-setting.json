@@ -1,0 +1,6 @@
+{
+  "items": [
+    { "key": "item1", "title": "項目名1", "file": "item1.md" },
+    { "key": "item2", "title": "項目名2", "sub": "補足やよみ(なければ行ごと消す)", "file": "item2.md" }
+  ]
+}
