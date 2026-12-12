@@ -11,12 +11,32 @@ function renderMarkdown(text){
     if (t !== undefined) e.textContent = t;
     return e;
   }
-  function inline(parent, str){
+  function bold(parent, str){
     str.split(/\*\*(.+?)\*\*/).forEach(function(t, i){
       if (!t) return;
       if (i % 2) parent.appendChild(mk("strong", "", t));
       else parent.appendChild(document.createTextNode(t));
     });
+  }
+  /* 文章の中の太字・リンク。リンクは [表示する文字](アドレス)。
+     使えるアドレスは https:// http:// mailto: と、このサイト内のページだけ */
+  function inline(parent, str){
+    const re = /\[([^\]]+)\]\(([^)\s]+)\)/g;
+    let last = 0, m;
+    while ((m = re.exec(str))) {
+      bold(parent, str.slice(last, m.index));
+      const url = m[2];
+      if (/^(https?:\/\/|mailto:|\.\/|\.\.\/|\/|[A-Za-z0-9_-]+\.html)/.test(url)) {
+        const a = mk("a", "", m[1]);
+        a.href = url;
+        if (/^https?:/.test(url)) { a.target = "_blank"; a.rel = "noopener noreferrer"; }
+        parent.appendChild(a);
+      } else {
+        parent.appendChild(document.createTextNode(m[0]));
+      }
+      last = re.lastIndex;
+    }
+    bold(parent, str.slice(last));
   }
   const box = mk("div", "prose");
   text.replace(/\r\n/g, "\n").split(/\n{2,}/).forEach(function(block){
