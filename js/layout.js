@@ -6,7 +6,7 @@
   var onTop = /\/(index\.html)?$/.test(location.pathname);
   var NAV = [
     { en: "UNIVERSE", ja: "収録世界",   href: onTop ? "#universe" : "./#universe" },
-    { en: "LOG",      ja: "更新記録",   href: "#" },
+    { en: "LOG",      ja: "更新記録",   href: "log.html" },
     { en: "ABOUT",    ja: "サイト案内", href: "about.html" }
   ];
 
