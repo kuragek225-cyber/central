@@ -21,7 +21,7 @@
       "lead": "",
       "warning": "",
       "image": "",
-      "available": ["overview"],
+      "available": ["overview", "character-files", "world-setting", "terminology"],
       "special": []
     },
     {
@@ -33,7 +33,7 @@
       "lead": "",
       "warning": "",
       "image": "",
-      "available": ["overview"],
+      "available": ["overview", "character-files", "world-setting", "terminology"],
       "special": []
     }
   ]
