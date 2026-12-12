@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LOG — CENTRAL</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Noto+Sans+JP:wght@400;500;700&family=Playfair+Display:wght@500;600&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header" id="site-header"></header>
+
+<main>
+  <div class="wrap">
+    <nav class="crumb" aria-label="パンくずリスト">
+      <a href="./">CENTRAL</a><span>＞</span>
+      <span aria-current="page">LOG</span>
+    </nav>
+  </div>
+  <div id="app"></div>
+</main>
+
+<footer class="site-footer" id="site-footer"></footer>
+
+<script src="js/layout.js"></script>
+
+<script>
+/* 更新記録(LOG)。更新の1件ずつを data/log.json に書き足します。
+   表示は、日付の新しい順に自動で並びます(書く順番は自由です)。 */
+const app = document.getElementById("app");
+
+function el(tag, cls, text){
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text !== undefined) e.textContent = text;
+  return e;
+}
+function pad(n){ return String(n).padStart(2, "0"); }
+
+function showError(detail){
+  app.textContent = "";
+  const wrap = el("div", "wrap");
+  const box = el("div", "notice");
+  box.style.marginTop = "24px";
+  box.appendChild(el("b", "", "LOG を表示できませんでした"));
+  box.appendChild(el("code", "", detail));
+  const back = el("a", "", "トップページに戻る");
+  back.href = "./";
+  back.style.display = "block";
+  back.style.marginTop = "10px";
+  box.appendChild(back);
+  wrap.appendChild(box);
+  app.appendChild(wrap);
+}
+
+async function getJSON(path){
+  const res = await fetch(path);
+  if (!res.ok) throw new Error(path + " が見つかりません。名前と場所を確認してください");
+  const text = await res.text();
+  try { return JSON.parse(text); }
+  catch (e) { throw new Error(path + " に書き方の間違いがあります: " + e.message); }
+}
+
+/* 日付を「2026-12-12」「2026.12.12」「2026/12/12」のどれで書いても読めるようにする */
+function parseDate(v){
+  const m = /^(\d{4})[.\-\/](\d{1,2})[.\-\/](\d{1,2})$/.exec(String(v || "").trim());
+  if (!m) return null;
+  return { key: m[1] + pad(m[2]) + pad(m[3]), text: m[1] + "." + pad(m[2]) + "." + pad(m[3]) };
+}
+
+function check(data){
+  if (!data || !Array.isArray(data.entries)) throw new Error('"entries" の一覧が見つかりません');
+  data.entries.forEach(function(e, i){
+    const n = (i + 1) + "件目: ";
+    if (!parseDate(e.date)) throw new Error(n + '"date" は "2026-12-12" のように書いてください');
+    if (!e.title) throw new Error(n + '"title" (タイトル) がありません');
+  });
+}
+
+function render(entries){
+  app.textContent = "";
+  const sec = el("div", "ov");
+  const wrap = el("div", "wrap");
+
+  const head = el("div", "index-head");
+  head.appendChild(el("h2", "", "LOG"));
+  head.appendChild(el("p", "", "更新記録"));
+  wrap.appendChild(head);
+
+  /* 日付の新しい順。同じ日付は、あとから書いたものを上にする */
+  const sorted = entries.map(function(e, i){ return { e: e, i: i, d: parseDate(e.date) }; })
+    .sort(function(a, b){
+      if (a.d.key !== b.d.key) return a.d.key < b.d.key ? 1 : -1;
+      return b.i - a.i;
+    });
+
+  if (sorted.length === 0) wrap.appendChild(el("p", "ph", "(更新記録はまだありません)"));
+
+  const ul = el("ul", "log-list");
+  sorted.forEach(function(x){
+    const e = x.e;
+    const li = el("li", "log-item");
+    li.appendChild(el("span", "log-date", x.d.text));
+    li.appendChild(el("span", e.label ? "log-tag" : "log-tag none", e.label || ""));
+    const body = el("div", "log-body");
+    const link = e.link && /^(https?:\/\/|\.\/|\.\.\/|\/|[A-Za-z0-9_-]+\.html)/.test(e.link) ? e.link : "";
+    if (link) {
+      const a = el("a", "log-title", e.title);
+      a.href = link;
+      if (/^https?:/.test(link)) { a.target = "_blank"; a.rel = "noopener noreferrer"; }
+      body.appendChild(a);
+    } else {
+      body.appendChild(el("span", "log-title", e.title));
+    }
+    if (e.note) body.appendChild(el("p", "log-note", e.note));
+    li.appendChild(body);
+    ul.appendChild(li);
+  });
+  wrap.appendChild(ul);
+
+  const back = el("a", "backlink", "← トップページへ");
+  back.href = "./";
+  wrap.appendChild(back);
+  sec.appendChild(wrap);
+  app.appendChild(sec);
+}
+
+(async function(){
+  try {
+    const data = await getJSON("data/log.json");
+    check(data);
+    render(data.entries);
+  } catch (e) {
+    showError(e.message);
+  }
+})();
+</script>
+</body>
+</html>
