@@ -321,3 +321,7 @@ html{scroll-behavior:smooth}
 .term-head .sub{font-size:.8rem;color:var(--sub)}
 .term .prose{font-size:.92rem}
 .term .prose>:last-child{margin-bottom:0}
+
+/* Links inside long text */
+.prose a,.tb-body a,.rr-value a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+.prose a:hover{color:var(--text)}
