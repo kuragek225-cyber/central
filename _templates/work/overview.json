@@ -1,0 +1,9 @@
+{
+  "image": "",
+  "basic": [
+    { "en": "GENRE",   "ja": "ジャンル", "value": "ここに書く" },
+    { "en": "SETTING", "ja": "舞台",     "value": "ここに書く" },
+    { "en": "FORMAT",  "ja": "形態",     "value": "ここに書く" }
+  ],
+  "related": []
+}
