@@ -1,0 +1,24 @@
+{
+  "characters": [
+    {
+      "id": "sample-a",
+      "no": "001",
+      "name": "(仮)キャラクターA",
+      "affiliation": "(仮)所属",
+      "position": "(仮)役職",
+      "lead": "(仮)短い紹介文が入ります。",
+      "image": "",
+      "thumbPosition": "center"
+    },
+    {
+      "id": "sample-b",
+      "no": "002",
+      "name": "(仮)キャラクターB",
+      "affiliation": "(仮)所属",
+      "position": "",
+      "lead": "",
+      "image": "",
+      "thumbPosition": "center"
+    }
+  ]
+}
