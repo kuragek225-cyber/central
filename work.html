@@ -82,9 +82,9 @@ function check(data){
   if (!data || !Array.isArray(data.works)) throw new Error('"works" の一覧が見つかりません');
 }
 
-function fileCard(num, f, workId, enabled){
+function fileCard(num, f, workId, enabled, href){
   const card = enabled ? el("a", "file") : el("div", "file off");
-  if (enabled) card.href = f.key + ".html?id=" + encodeURIComponent(workId);
+  if (enabled) card.href = href || (f.key + ".html?id=" + encodeURIComponent(workId));
   card.appendChild(el("span", "num", String(num).padStart(2, "0")));
   const name = el("span");
   name.appendChild(el("span", "f-en", f.en));
@@ -137,7 +137,7 @@ function render(w){
   const special = w.special || [];
   if (special.length > 0) {   /* 1つもなければ見出しごと出しません */
     fw.appendChild(section("SPECIAL FILES", "作品別資料",
-      special.map(function(f, i){ return fileCard(COMMON.length + i + 1, f, w.id, true); })));
+      special.map(function(f, i){ return fileCard(COMMON.length + i + 1, f, w.id, true, "special.html?id=" + encodeURIComponent(w.id) + "&f=" + encodeURIComponent(f.key)); })));
   }
   files.appendChild(fw);
   app.appendChild(files);
