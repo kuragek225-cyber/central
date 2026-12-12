@@ -1,0 +1,7 @@
+{
+  "entries": [
+    { "date": "2026-12-10", "label": "UPDATE", "title": "(仮)資料を更新" },
+    { "date": "2026-12-12", "label": "NEW",    "title": "(仮)作品を追加", "note": "(仮)補足の説明が入ります。", "link": "work.html?id=military" },
+    { "date": "2026-12-01", "label": "NOTICE", "title": "(仮)お知らせの例" }
+  ]
+}
