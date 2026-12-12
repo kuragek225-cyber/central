@@ -1,0 +1,6 @@
+{
+  "items": [
+    { "key": "part1", "title": "(仮)項目1", "file": "part1.md" },
+    { "key": "part2", "title": "(仮)項目2", "sub": "(仮)補足", "file": "part2.md" }
+  ]
+}
