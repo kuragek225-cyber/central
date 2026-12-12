@@ -1,0 +1,313 @@
+{
+  "common": {
+    "identification": [
+      {
+        "key": "name",
+        "en": "NAME",
+        "ja": "名前",
+        "value": "ここに書く"
+      },
+      {
+        "key": "age",
+        "en": "AGE",
+        "ja": "年齢",
+        "value": "ここに書く"
+      },
+      {
+        "key": "gender",
+        "en": "GENDER",
+        "ja": "性別",
+        "value": "ここに書く"
+      },
+      {
+        "key": "birthday",
+        "en": "BIRTHDAY",
+        "ja": "誕生日",
+        "value": "ここに書く"
+      },
+      {
+        "key": "height",
+        "en": "HEIGHT",
+        "ja": "身長",
+        "value": "ここに書く"
+      },
+      {
+        "key": "weight",
+        "en": "WEIGHT",
+        "ja": "体重",
+        "value": "ここに書く"
+      }
+    ],
+    "organization": [
+      {
+        "key": "affiliation",
+        "en": "AFFILIATION",
+        "ja": "所属",
+        "value": "ここに書く"
+      },
+      {
+        "key": "position",
+        "en": "POSITION",
+        "ja": "役職・立場",
+        "value": "ここに書く"
+      },
+      {
+        "key": "occupation",
+        "en": "OCCUPATION",
+        "ja": "職業",
+        "value": "ここに書く"
+      }
+    ],
+    "personal": [
+      {
+        "key": "first_person",
+        "type": "card",
+        "en": "FIRST PERSON",
+        "ja": "一人称",
+        "value": "ここに書く"
+      },
+      {
+        "key": "second_person",
+        "type": "card",
+        "en": "SECOND PERSON",
+        "ja": "二人称",
+        "value": "ここに書く"
+      },
+      {
+        "key": "blood_type",
+        "type": "card",
+        "en": "BLOOD TYPE",
+        "ja": "血液型",
+        "value": "ここに書く"
+      },
+      {
+        "key": "likes",
+        "type": "card",
+        "en": "LIKES",
+        "ja": "好きなもの",
+        "value": "ここに書く"
+      },
+      {
+        "key": "voice",
+        "type": "text",
+        "en": "VOICE / SPEECH",
+        "ja": "口調",
+        "value": "ここに書く"
+      },
+      {
+        "key": "dislikes",
+        "type": "text",
+        "en": "DISLIKES",
+        "ja": "嫌いなもの",
+        "value": "ここに書く"
+      },
+      {
+        "key": "relationships",
+        "type": "relations",
+        "en": "RELATIONSHIPS",
+        "ja": "関係性",
+        "rows": [
+          {
+            "key": "相手の人物ID",
+            "target": "相手の名前",
+            "value": "ここに書く"
+          }
+        ]
+      }
+    ],
+    "special": [
+      {
+        "key": "ability_name",
+        "type": "title",
+        "en": "ABILITY NAME",
+        "ja": "能力名",
+        "value": "ここに書く"
+      },
+      {
+        "key": "ability_type",
+        "type": "card",
+        "en": "TYPE",
+        "ja": "分類・系統",
+        "value": "ここに書く"
+      },
+      {
+        "key": "ability_range",
+        "type": "card",
+        "en": "RANGE",
+        "ja": "有効範囲",
+        "value": "ここに書く"
+      },
+      {
+        "key": "overview",
+        "type": "text",
+        "en": "OVERVIEW",
+        "ja": "概要",
+        "value": "ここに書く"
+      },
+      {
+        "key": "effect",
+        "type": "text",
+        "en": "EFFECT",
+        "ja": "効果",
+        "value": "ここに書く"
+      },
+      {
+        "key": "condition",
+        "type": "text",
+        "en": "CONDITION",
+        "ja": "発動条件",
+        "value": "ここに書く"
+      },
+      {
+        "key": "limitation",
+        "type": "text",
+        "en": "LIMITATION",
+        "ja": "制約・弱点",
+        "value": "ここに書く"
+      },
+      {
+        "key": "application",
+        "type": "text",
+        "en": "APPLICATION",
+        "ja": "応用・使用方法",
+        "value": "ここに書く"
+      },
+      {
+        "key": "other",
+        "type": "text",
+        "en": "OTHER",
+        "ja": "その他",
+        "value": "ここに書く"
+      }
+    ],
+    "documents": [
+      {
+        "key": "personality",
+        "en": "PERSONALITY",
+        "ja": "性格と人物像",
+        "file": "personality.md"
+      },
+      {
+        "key": "background",
+        "en": "BACKGROUND",
+        "ja": "過去と生い立ち",
+        "file": "background.md"
+      },
+      {
+        "key": "relationships",
+        "en": "RELATIONSHIPS",
+        "ja": "人物関係"
+      },
+      {
+        "key": "episodes",
+        "en": "EPISODES",
+        "ja": "エピソードと逸話",
+        "file": "episodes.md"
+      },
+      {
+        "key": "other",
+        "en": "OTHER",
+        "ja": "その他"
+      }
+    ],
+    "images": {
+      "main": "images/作品ID/人物ID/main.jpg",
+      "gallery": [
+        {
+          "category": "PORTRAIT",
+          "file": "images/作品ID/人物ID/portrait1.jpg",
+          "thumb": "images/作品ID/人物ID/portrait1-thumb.jpg"
+        },
+        {
+          "category": "PORTRAIT",
+          "file": "images/作品ID/人物ID/portrait2.jpg"
+        },
+        {
+          "category": "EXPRESSION",
+          "file": "images/作品ID/人物ID/expr1.jpg"
+        },
+        {
+          "category": "DESIGN SHEET",
+          "file": "images/作品ID/人物ID/design.jpg"
+        }
+      ]
+    }
+  },
+  "timelines": [
+    {
+      "id": "present",
+      "label": "現在"
+    },
+    {
+      "id": "past",
+      "label": "過去",
+      "override": {
+        "identification": [
+          {
+            "key": "age",
+            "value": "ここに書く"
+          },
+          {
+            "key": "weight",
+            "value": "ここに書く"
+          }
+        ],
+        "organization": [
+          {
+            "key": "position",
+            "value": "ここに書く"
+          },
+          {
+            "key": "note",
+            "en": "NOTE",
+            "ja": "備考",
+            "value": "ここに書く"
+          }
+        ],
+        "personal": [
+          {
+            "key": "first_person",
+            "value": "ここに書く"
+          },
+          {
+            "key": "relationships",
+            "rows": [
+              {
+                "key": "相手の人物ID",
+                "value": "ここに書く"
+              }
+            ]
+          }
+        ],
+        "special": [
+          {
+            "key": "effect",
+            "value": "ここに書く"
+          }
+        ],
+        "documents": [
+          {
+            "key": "personality",
+            "file": "personality-past.md"
+          }
+        ],
+        "images": {
+          "main": "images/作品ID/人物ID/past-main.jpg",
+          "gallery": [
+            {
+              "category": "PORTRAIT",
+              "file": "images/作品ID/人物ID/past-portrait1.jpg"
+            },
+            {
+              "category": "EXPRESSION",
+              "file": "images/作品ID/人物ID/past-main.jpg"
+            }
+          ],
+          "inherit": [
+            "EXPRESSION"
+          ]
+        }
+      }
+    }
+  ]
+}
