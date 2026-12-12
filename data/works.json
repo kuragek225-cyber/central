@@ -9,7 +9,7 @@
       "lead": "",
       "warning": "",
       "image": "",
-      "available": ["overview", "character-files"],
+      "available": ["overview", "character-files", "world-setting", "terminology"],
       "special": []
     },
     {
