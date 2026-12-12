@@ -325,3 +325,20 @@ html{scroll-behavior:smooth}
 /* Links inside long text */
 .prose a,.tb-body a,.rr-value a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
 .prose a:hover{color:var(--text)}
+
+/* LOG */
+.log-list{list-style:none;margin:24px 0 0;padding:0;border-top:1px solid var(--line)}
+.log-item{display:grid;grid-template-columns:7.5em 5.6em 1fr;gap:4px 14px;align-items:baseline;padding:14px 4px;border-bottom:1px solid var(--line)}
+.log-date{font-family:var(--f-mono);font-size:.8rem;color:var(--sub)}
+.log-tag{justify-self:start;padding:0 8px;border:1px solid var(--line);font-family:var(--f-mono);font-size:.64rem;letter-spacing:.08em;line-height:1.7;color:var(--sub)}
+.log-tag.none{visibility:hidden}
+.log-tag:not(.none){color:var(--text)}
+.log-body{min-width:0}
+.log-title{font-size:.95rem;font-weight:500;line-height:1.7;overflow-wrap:anywhere}
+a.log-title{color:var(--text);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px}
+a.log-title:hover{color:var(--accent);text-decoration-color:var(--accent)}
+.log-note{margin:2px 0 0;font-size:.82rem;color:var(--sub);overflow-wrap:anywhere}
+@media (max-width:520px){
+  .log-item{grid-template-columns:auto 1fr;gap:6px 12px}
+  .log-body{grid-column:1/-1}
+}
