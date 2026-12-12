@@ -1,0 +1,17 @@
+{
+  "common": {
+    "identification": [
+      { "key": "name",     "en": "NAME",     "ja": "名前",   "value": "ここに書く" },
+      { "key": "age",      "en": "AGE",      "ja": "年齢",   "value": "ここに書く" },
+      { "key": "gender",   "en": "GENDER",   "ja": "性別",   "value": "ここに書く" },
+      { "key": "birthday", "en": "BIRTHDAY", "ja": "誕生日", "value": "ここに書く" },
+      { "key": "height",   "en": "HEIGHT",   "ja": "身長",   "value": "ここに書く" },
+      { "key": "weight",   "en": "WEIGHT",   "ja": "体重",   "value": "ここに書く" }
+    ],
+    "organization": [
+      { "key": "affiliation", "en": "AFFILIATION", "ja": "所属",       "value": "ここに書く" },
+      { "key": "position",    "en": "POSITION",    "ja": "役職・立場", "value": "ここに書く" },
+      { "key": "occupation",  "en": "OCCUPATION",  "ja": "職業",       "value": "ここに書く" }
+    ]
+  }
+}
