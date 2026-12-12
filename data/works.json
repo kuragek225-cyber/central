@@ -21,7 +21,7 @@
       "lead": "",
       "warning": "",
       "image": "",
-      "available": [],
+      "available": ["overview"],
       "special": []
     },
     {
@@ -33,7 +33,7 @@
       "lead": "",
       "warning": "",
       "image": "",
-      "available": [],
+      "available": ["overview"],
       "special": []
     }
   ]
