@@ -11,8 +11,8 @@
       "image": "",
       "available": ["overview", "character-files", "world-setting", "terminology"],
       "special": [
-  { "key": "sample", "en": "SAMPLE FILES", "ja": "(仮)サンプル資料" }
-],
+        { "key": "sample", "en": "SAMPLE FILES", "ja": "(仮)サンプル資料" }
+      ]
     },
     {
       "id": "military",
