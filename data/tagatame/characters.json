@@ -1,30 +1,130 @@
 {
   "characters": [
     {
-      "id": "sample-a",
+      "id": "ruin",
       "no": "001",
-      "name": "(仮)キャラクターA",
-      "affiliation": "(仮)所属",
-      "position": "(仮)役職",
-      "lead": "(仮)短い紹介文が入ります。",
-      "image": "images/tagatame/sample-a/main.jpg",
-      "thumbPosition": "center"
-    },
-    {
-      "id": "sample-b",
-      "no": "002",
-      "name": "(仮)キャラクターB",
-      "affiliation": "(仮)所属",
-      "position": "(仮)役職",
-      "lead": "(仮)短い紹介文が入ります。",
+      "name": "ルイン",
+      "affiliation": "",
+      "position": "",
+      "lead": "",
       "image": "",
       "thumbPosition": "center"
     },
     {
-      "id": "sample-c",
+      "id": "shade",
+      "no": "002",
+      "name": "シェイド",
+      "affiliation": "",
+      "position": "",
+      "lead": "",
+      "image": "",
+      "thumbPosition": "center"
+    },
+    {
+      "id": "sirius",
       "no": "003",
-      "name": "(仮)キャラクターC",
-      "affiliation": "(仮)所属",
+      "name": "シリウス",
+      "affiliation": "",
+      "position": "",
+      "lead": "",
+      "image": "",
+      "thumbPosition": "center"
+    },
+    {
+      "id": "raven",
+      "no": "004",
+      "name": "レイヴン",
+      "affiliation": "",
+      "position": "",
+      "lead": "",
+      "image": "",
+      "thumbPosition": "center"
+    },
+    {
+      "id": "chronos",
+      "no": "005",
+      "name": "クロノス",
+      "affiliation": "",
+      "position": "",
+      "lead": "",
+      "image": "",
+      "thumbPosition": "center"
+    },
+    {
+      "id": "veil",
+      "no": "006",
+      "name": "ヴェイル",
+      "affiliation": "",
+      "position": "",
+      "lead": "",
+      "image": "",
+      "thumbPosition": "center"
+    },
+    {
+      "id": "mercia",
+      "no": "007",
+      "name": "メルシア",
+      "affiliation": "",
+      "position": "",
+      "lead": "",
+      "image": "",
+      "thumbPosition": "center"
+    },
+    {
+      "id": "fenia",
+      "no": "008",
+      "name": "フェニア",
+      "affiliation": "",
+      "position": "",
+      "lead": "",
+      "image": "",
+      "thumbPosition": "center"
+    },
+    {
+      "id": "loki",
+      "no": "009",
+      "name": "ロキ",
+      "affiliation": "",
+      "position": "",
+      "lead": "",
+      "image": "",
+      "thumbPosition": "center"
+    },
+    {
+      "id": "sera",
+      "no": "010",
+      "name": "セラ",
+      "affiliation": "",
+      "position": "",
+      "lead": "",
+      "image": "",
+      "thumbPosition": "center"
+    },
+    {
+      "id": "regulus",
+      "no": "011",
+      "name": "レグルス",
+      "affiliation": "",
+      "position": "",
+      "lead": "",
+      "image": "",
+      "thumbPosition": "center"
+    },
+    {
+      "id": "vista",
+      "no": "012",
+      "name": "ヴィスタ",
+      "affiliation": "",
+      "position": "",
+      "lead": "",
+      "image": "",
+      "thumbPosition": "center"
+    },
+    {
+      "id": "nero",
+      "no": "013",
+      "name": "ネロ",
+      "affiliation": "",
       "position": "",
       "lead": "",
       "image": "",
