@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WORLD SETTING — CENTRAL</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Noto+Sans+JP:wght@400;500;700&family=Playfair+Display:wght@500;600&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="./">CENTRAL</a>
+    <nav aria-label="メインメニュー">
+      <ul class="nav">
+        <li><a href="./#universe"><span class="en">UNIVERSE</span><span class="ja">収録世界</span></a></li>
+        <li><a href="#"><span class="en">LOG</span><span class="ja">更新記録</span></a></li>
+        <li><a href="#"><span class="en">ABOUT</span><span class="ja">サイト案内</span></a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <nav class="crumb" aria-label="パンくずリスト">
+      <a href="./">CENTRAL</a><span>＞</span>
+      <a href="./#universe">UNIVERSE INDEX</a><span>＞</span>
+      <a id="crumb-work" href="./#universe">…</a><span>＞</span>
+      <span aria-current="page">WORLD SETTING</span>
+    </nav>
+  </div>
+  <div id="app"></div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <a class="logo" href="./">CENTRAL</a>
+    <p>© 2026 Appleπ</p>
+  </div>
+</footer>
+
+<script src="js/markdown.js"></script>
+<script>
+const app = document.getElementById("app");
+const id = new URLSearchParams(location.search).get("id");
+
+function el(tag, cls, text){
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text !== undefined) e.textContent = text;
+  return e;
+}
+
+function showError(detail){
+  app.textContent = "";
+  const wrap = el("div", "wrap");
+  const box = el("div", "notice");
+  box.style.marginTop = "24px";
+  box.appendChild(el("b", "", "WORLD SETTING を表示できませんでした"));
+  box.appendChild(el("code", "", detail));
+  const back = el("a", "", "UNIVERSE INDEX に戻る");
+  back.href = "./#universe";
+  back.style.display = "block";
+  back.style.marginTop = "10px";
+  box.appendChild(back);
+  wrap.appendChild(box);
+  app.appendChild(wrap);
+}
+
+async function getJSON(path){
+  const res = await fetch(path);
+  if (!res.ok) throw new Error(path + " が見つかりません。名前と場所を確認してください");
+  const text = await res.text();
+  try { return JSON.parse(text); }
+  catch (e) { throw new Error(path + " に書き方の間違いがあります: " + e.message); }
+}
+
+/* 項目の本文を用意する。file があればMarkdownファイルを読み込み、
+   なければ text(JSONの中の短い文章。\n で改行)を使う。どちらも無ければ「内容なし」 */
+async function loadBody(it, base){
+  if (it.file) {
+    const path = base + it.file;
+    try {
+      const res = await fetch(path);
+      if (res.status === 404) return { it: it, path: path, missing: true };
+      if (!res.ok) return { it: it, path: path, error: path + " を読み込めませんでした" };
+      return { it: it, path: path, text: await res.text() };
+    } catch (e) {
+      return { it: it, path: path, error: path + " を読み込めませんでした" };
+    }
+  }
+  if (typeof it.text === "string") return { it: it, text: it.text };
+  return { it: it, text: "" };
+}
+
+function problem(r){
+  const box = el("div", "notice");
+  box.appendChild(el("b", "", "文章ファイルを読み込めませんでした"));
+  box.appendChild(el("code", "", r.error || (r.path + " が見つかりません。名前と場所を確認してください")));
+  return box;
+}
+
+function backLink(w){
+  const back = el("a", "backlink", "← " + w.title + " の資料一覧へ");
+  back.href = "work.html?id=" + encodeURIComponent(w.id);
+  return back;
+}
+
+/* 項目の一覧は data/(作品ID)/world-setting.json、
+   各項目の文章は data/(作品ID)/world-setting/ フォルダのMarkdownファイルに書きます。
+   表示順は、書いた順番のままです。 */
+function pad(n){ return String(n).padStart(2, "0"); }
+
+function render(w, results){
+  document.title = "WORLD SETTING — " + w.title + " — CENTRAL";
+  const crumb = document.getElementById("crumb-work");
+  crumb.textContent = w.title;
+  crumb.href = "work.html?id=" + encodeURIComponent(w.id);
+
+  app.textContent = "";
+  const sec = el("div", "ov");
+  const wrap = el("div", "wrap");
+
+  const head = el("div", "index-head");
+  head.appendChild(el("h2", "", "WORLD SETTING"));
+  head.appendChild(el("p", "", "世界観・基本設定"));
+  wrap.appendChild(head);
+
+  /* 内容がある項目だけ表示する */
+  const shown = results.filter(function(r){ return r.error || r.missing || (r.text || "").trim() !== ""; });
+
+  if (shown.length === 0) {
+    wrap.appendChild(el("p", "ph", "(項目がまだ登録されていません)"));
+  } else {
+    /* INDEX(目次):押すと該当の項目へ移動 */
+    const toc = el("nav", "toc");
+    toc.setAttribute("aria-label", "目次");
+    toc.appendChild(el("p", "toc-label", "INDEX"));
+    const ol = el("ol");
+    shown.forEach(function(r, i){
+      const li = el("li");
+      const a = el("a");
+      a.href = "#item-" + (i + 1);
+      a.appendChild(el("span", "n", pad(i + 1)));
+      a.appendChild(document.createTextNode(r.it.title || ""));
+      li.appendChild(a);
+      ol.appendChild(li);
+    });
+    toc.appendChild(ol);
+    wrap.appendChild(toc);
+
+    /* 全項目を開いた状態で、続けて表示 */
+    shown.forEach(function(r, i){
+      const s = el("section", "item-sec");
+      s.id = "item-" + (i + 1);
+      const h = el("div", "item-head");
+      h.appendChild(el("p", "tag", "SEC." + pad(i + 1)));
+      h.appendChild(el("h2", "", r.it.title || ""));
+      if (r.it.sub) h.appendChild(el("p", "sub", r.it.sub));
+      s.appendChild(h);
+      s.appendChild(r.error || r.missing ? problem(r) : renderMarkdown(r.text));
+      wrap.appendChild(s);
+    });
+  }
+
+  wrap.appendChild(backLink(w));
+  sec.appendChild(wrap);
+  app.appendChild(sec);
+}
+
+(async function(){
+  try {
+    if (!id) throw new Error("作品が指定されていません。作品ページから開いてください");
+    const works = await getJSON("data/works.json");
+    if (!works || !Array.isArray(works.works)) throw new Error('data/works.json に "works" の一覧が見つかりません');
+    const w = works.works.find(function(x){ return x.id === id; });
+    if (!w) throw new Error('ID「' + id + '」の作品が見つかりません');
+    const data = await getJSON("data/" + id + "/world-setting.json");
+    if (!data || !Array.isArray(data.items)) throw new Error('data/' + id + '/world-setting.json に "items" の一覧が見つかりません');
+    const results = await Promise.all(data.items.map(function(it){ return loadBody(it, "data/" + id + "/world-setting/"); }));
+    render(w, results);
+  } catch (e) {
+    showError(e.message);
+  }
+})();
+</script>
+</body>
+</html>
