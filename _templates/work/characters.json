@@ -1,0 +1,14 @@
+{
+  "characters": [
+    {
+      "id": "半角英数字の人物ID",
+      "no": "001",
+      "name": "名前",
+      "affiliation": "",
+      "position": "",
+      "lead": "",
+      "image": "",
+      "thumbPosition": "center"
+    }
+  ]
+}
