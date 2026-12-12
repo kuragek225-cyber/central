@@ -658,8 +658,13 @@ function render(w, list, idx, details){
       });
     });
 
+    /* 最初に開くタブ:アドレスの &t= があればそれ、なければ詳細ファイルの "defaultTimeline"、
+       それも無ければ一番左のタブ */
     const wanted = params.get("t");
     let start = timelines.findIndex(function(tl){ return tl.id === wanted; });
+    if (start === -1 && details.defaultTimeline) {
+      start = timelines.findIndex(function(tl){ return tl.id === details.defaultTimeline; });
+    }
     if (start === -1) start = 0;
     select(start, false);
   } else {
