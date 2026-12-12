@@ -1,0 +1,9 @@
+{
+  "image": "",
+  "basic": [
+    { "en": "GENRE",   "ja": "ジャンル", "value": "(仮)ジャンルが入ります" },
+    { "en": "SETTING", "ja": "舞台",     "value": "(仮)舞台が入ります" },
+    { "en": "FORMAT",  "ja": "形態",     "value": "(仮)形態が入ります" }
+  ],
+  "related": []
+}
