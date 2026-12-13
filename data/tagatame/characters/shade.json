@@ -1,1 +1,158 @@
-
+{
+  "defaultTimeline": "present",
+  "common": {
+    "identification": [
+      {"key": "name", "en": "NAME", "ja": "名前", "value": "シェイド"},
+      {"key": "age", "en": "AGE", "ja": "年齢", "value": "26歳"},
+      {"key": "gender", "en": "GENDER", "ja": "性別", "value": "男性"},
+      {"key": "birthday", "en": "BIRTHDAY", "ja": "誕生日", "value": "4月26日"},
+      {"key": "height", "en": "HEIGHT", "ja": "身長", "value": "186cm"},
+      {"key": "weight", "en": "WEIGHT", "ja": "体重", "value": "未定"}
+    ],
+    "organization": [
+      {"key": "affiliation", "en": "AFFILIATION", "ja": "所属", "value": "レクイエム"},
+      {"key": "position", "en": "POSITION", "ja": "役職・立場", "value": "幹部￤暗殺班"},
+      {"key": "occupation", "en": "OCCUPATION", "ja": "職業", "value": "マフィア"}
+    ],
+    "personal": [
+      {"key": "first_person", "en": "FIRST PERSON", "ja": "一人称", "type": "card", "value": "俺"},
+      {"key": "second_person", "en": "SECOND PERSON", "ja": "二人称", "type": "card", "value": "お前"},
+      {"key": "blood_type", "en": "BLOOD TYPE", "ja": "血液型", "type": "card", "value": "AB型"},
+      {"key": "likes", "en": "LIKES", "ja": "好きなもの", "type": "card", "value": "レクイエムの皆"},
+      {"key": "voice", "en": "VOICE / SPEECH", "ja": "口調", "type": "text", "value": "〜ねぇよ、〜だろ？（無愛想）"},
+      {"key": "dislikes", "en": "DISLIKES", "ja": "嫌いなもの", "type": "text", "value": "蛍光灯（影が無くなるから）"},
+      {"key": "appearance", "en": "APPEARANCE", "ja": "外見", "type": "text", "value": "焦げ茶色の髪、低いロングサイドテール、琥珀色の瞳、吊り目、仏頂面、黒のタートルネック、チェーンネックレス、黒のロングコート、黒のスラックス、黒の革靴"},
+      {
+        "key": "relationships",
+        "type": "relations",
+        "en": "RELATIONSHIPS",
+        "ja": "関係性",
+        "rows": [
+          {"key": "ruin", "target": "ルイン", "value": "自分によくダル絡みしてくるので好かれているのだろうかと思っている、世話の焼けるやつなので弟みたいだなと思う。"},
+          {"key": "sirius", "target": "シリウス", "value": "自分を研究所から助け出してくれた恩人、尊敬はしているが変な人だなと思っている。"},
+          {"key": "raven", "target": "レイヴン", "value": "仕事の出来る人間だなとは思う、稀に話が食い違う。"},
+          {"key": "chronos", "target": "クロノス", "value": "お互い無口だし必要最低限話せば理解してくれるので助かってる、一応気が合う人。"},
+          {"key": "veil", "target": "ヴェイル", "value": "自分に微笑みながら話しかけてくる良い人だなと思う、ただ本音を表に出さないから腹の底が見えない人だなとも感じる。"},
+          {"key": "mercia", "target": "メルシア", "value": "冷たい人だなと思っていたが最近は何やかんやいい人だなと思っている、自分が変な事を言うと呆れ半分で説明してくれるので助かる。"}
+        ]
+      }
+    ],
+    "special": [
+      {"key": "ability_name", "en": "ABILITY NAME", "ja": "能力名", "type": "title", "value": "影から影へと移動できる"},
+      {"key": "ability_type", "en": "TYPE", "ja": "分類・系統", "type": "card", "value": "人工埋込型"},
+      {"key": "overview", "en": "OVERVIEW", "ja": "概要", "type": "text", "value": "影への移動や潜伏が可能。長時間の潜伏も可能だが、影が光により消失すれば強制的に引きずり出される。"}
+    ],
+    "documents": [
+      {"key": "personality", "en": "PERSONALITY", "ja": "性格と人物像", "text": "面倒見が良く、基本的に優しいが倫理観が欠落している。相手と意見が食い違う事は多々あるが、相手の説明により納得すれば指示に従う。良くも悪くも純粋かつ単純な人間。"},
+      {"key": "background", "en": "BACKGROUND", "ja": "過去と生い立ち", "text": "ジェネシスの研究員に拉致されて、人工的に能力を付与する実験の被検体として扱われていたが、暴動時にシリウスに助けられた。"},
+      {"key": "relationships", "en": "RELATIONSHIPS", "ja": "人物関係"},
+      {"key": "episodes", "en": "EPISODES", "ja": "エピソードと逸話"},
+      {"key": "other", "en": "OTHER", "ja": "その他", "text": "勿論ジェネシスを壊滅させるというシリウスの野望には賛成だが、レクイエムにいるのはジェネシスの壊滅を志しているというよりも、実験体だった頃に仲良くなった（と勝手に思っている）彼らとまだ一緒に居たいから。"}
+    ]
+  },
+  "timelines": [
+    {
+      "id": "past",
+      "label": "過去（8年前）",
+      "override": {
+        "identification": [
+          {"key": "age", "value": "18歳"},
+          {"key": "height", "value": "179cm"},
+          {"key": "weight", "value": "55kg"}
+        ],
+        "organization": [
+          {"key": "affiliation", "value": "ジェネシス"},
+          {"key": "position", "value": "実験体￤No.17"},
+          {"key": "occupation", "value": "無職"}
+        ],
+        "personal": [
+          {"key": "likes", "value": "実験体の皆"},
+          {"key": "dislikes", "value": "実験（疲れる）"},
+          {"key": "appearance", "value": "焦げ茶色のショートヘア、琥珀色の瞳、仏頂面、病衣、手錠と首輪"},
+          {
+            "key": "relationships",
+            "rows": [
+              {"key": "ruin", "value": "生意気な餓鬼だが放っておけない。"},
+              {"key": "sirius", "value": "よく分からない研究員。嫌いじゃない。"},
+              {"key": "raven", "value": "静かな奴。ちゃんと周りを見てる。"},
+              {"key": "chronos", "value": "真面目な奴。ちょっと無理しすぎ。"},
+              {"key": "veil", "value": "怖い。でも一番苦しそうな奴。"},
+              {"key": "mercia", "value": "俺達を治してくれる研究員。時折苦しそうな顔をするのが気になる。"}
+            ]
+          }
+        ],
+        "special": [
+          {"key": "overview", "value": "影から影へと移動できる。影に留まり潜伏する事も可能だが長時間の潜伏は体力を著しく消耗する。"}
+        ],
+        "documents": [
+          {"key": "personality", "text": "根が優しく、常に人を気にかける所謂お人好し。不器用だが面倒見が良い、自分よりも他人を優先しがち。倫理観が欠落しているのではなく天然（区別がつかない）。実験時も恐怖や苦痛を表に出さず歯を食いしばり、自分が怖がっている姿を他の実験体達に見せないようにする優しさを持つ（自分が耐える事で周囲を安心させようとする）。"},
+          {"key": "background", "text": "ジェネシスの研究員に拉致されて、人工的に能力を付与する実験の被検体として扱われるようになった。"},
+          {"key": "other", "text": "倫理観が欠落しているのはサイコパスという意味ではなく、必要な教育を受けられなかった事により善と悪の区別がつきにくいだけ。"}
+        ],
+        "images": {
+          "main": "images/tagatame/shade/past-main.png",
+          "gallery": [
+            {"category": "PORTRAIT", "file": "images/tagatame/shade/past-main.png"}
+          ]
+        }
+      }
+    },
+    {
+      "id": "present",
+      "label": "現在",
+      "override": {
+        "images": {
+          "main": "images/tagatame/shade/present-main.png",
+          "gallery": [
+            {"category": "PORTRAIT", "file": "images/tagatame/shade/present-main.png"}
+          ]
+        }
+      }
+    },
+    {
+      "id": "next",
+      "label": "転生後（来世）",
+      "override": {
+        "identification": [
+          {"key": "name", "value": "影山朔"},
+          {"key": "age", "value": "18歳"}
+        ],
+        "organization": [
+          {"key": "affiliation", "value": "黎明ヶ丘高等学校"},
+          {"key": "position", "value": "生徒会校内巡回担当"},
+          {"key": "occupation", "value": "高校生"}
+        ],
+        "personal": [
+          {"key": "likes", "value": "生徒会の皆"},
+          {"key": "dislikes", "value": "朝（影が少ないから）"},
+          {"key": "appearance", "value": "焦げ茶色の髪、低いロングサイドテール、琥珀色の瞳、仏頂面、胸元を開けた白いシャツ、アイボリーカラーのニットカーディガン、灰色のスラックス、黒のローファー"},
+          {
+            "key": "relationships",
+            "rows": [
+              {"key": "ruin", "target": "琉生（今世のルイン）", "value": "自分によくダル絡みしてくれるから嬉しい、チワワみたいだなと思っている（本人に言ったらしばかれた）。"},
+              {"key": "sirius", "target": "一輝（今世のシリウス）", "value": "尊敬はしているが、どうしてあんなに人の中心に立とうとするのかはよく分からない。"},
+              {"key": "raven", "target": "零（今世のレイヴン）", "value": "仕事の出来る人間だなとは思う、どうせエナドリの空き缶で生徒会室を汚すなら、全種類買って部屋をカラフルにしてほしい。"},
+              {"key": "chronos", "target": "玲司（今世のクロノス）", "value": "お互い無口だし必要最低限離せば理解してくれるので助かってる。気楽な相手。"},
+              {"key": "veil", "target": "紫苑（今世のヴェイル）", "value": "自分に微笑みながら話しかけてくる良い人だなと思う。ただ、最近薄っすら見下されているような気がする（気づくのが遅い）。"},
+              {"key": "mercia", "target": "透（今世のメルシア）", "value": "冷たいけど何やかんやいい人だなと思う。自分が変な事を言うと呆れ半分で説明してくれるから助かる。"}
+            ]
+          }
+        ],
+        "special": [
+          {"key": "ability_type", "hidden": true}
+        ],
+        "documents": [
+          {"key": "personality", "text": "面倒見がよく基本的に優しい。お人好しであるが故に色々苦労しているが本人は割と喜んでる（頼られるのが嬉しい）。ド天然。"},
+          {"key": "background", "text": "全世界のジェネシスを壊滅させた後、シリウスからの提案によりレクイエムメンバーと心中した。今世ではのんびりと学園生活を楽しんでいる。"},
+          {"key": "other", "text": "前世とは違ってちゃんと教育を受ける事が出来たので善悪の区別等がつくようになった。ただし、それによりサイコパス気味だった一面が薄まり天然が加速している。"}
+        ],
+        "images": {
+          "main": "images/tagatame/shade/next-main.png",
+          "gallery": [
+            {"category": "PORTRAIT", "file": "images/tagatame/shade/next-main.png"}
+          ]
+        }
+      }
+    }
+  ]
+}
