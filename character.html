@@ -100,6 +100,7 @@ function mergeRows(commonRows, overrideRows){
     const t = out.find(function(x){ return x.key && x.key === ov.key; });
     if (t) {
       if (ov.value !== undefined) { t.value = ov.value; t.src = "TIMELINE"; }
+      if (ov.target !== undefined) { t.target = ov.target; t.src = "TIMELINE"; }
       if (ov.hidden !== undefined) t.hidden = ov.hidden;
     } else {
       out.push(Object.assign({}, ov, { src: "TIMELINE" }));
@@ -118,7 +119,8 @@ function resolve(commonList, overrideList){
     const target = out.find(function(x){ return x.key && x.key === ov.key; });
     if (target) {
       if (ov.value !== undefined) { target.value = ov.value; target.src = "TIMELINE"; }
-      if (ov.file !== undefined) { target.file = ov.file; target.src = "TIMELINE"; }
+      if (ov.file !== undefined) { target.file = ov.file; delete target.text; target.src = "TIMELINE"; }
+      if (ov.text !== undefined) { target.text = ov.text; delete target.file; target.src = "TIMELINE"; }
       if (ov.hidden !== undefined) target.hidden = ov.hidden;
       if (Array.isArray(ov.rows)) target.rows = mergeRows(target.rows, ov.rows);
     } else {
@@ -562,7 +564,8 @@ function render(w, list, idx, details){
     const token = ++docToken;
     const base = "data/" + w.id + "/characters/" + c.id + "/";
     const loaded = await Promise.all(list.map(function(it){
-      if (!it.file) return Promise.resolve(null);   /* file が無い項目は「内容なし」として出さない */
+      if (typeof it.text === "string") return Promise.resolve({ it: it, text: it.text, path: "" });   /* JSONの中に直接書いた文章 */
+      if (!it.file) return Promise.resolve(null);   /* file も text も無い項目は「内容なし」として出さない */
       const path = base + it.file;
       return loadMd(path).then(
         function(text){ return { it: it, text: text, path: path }; },
