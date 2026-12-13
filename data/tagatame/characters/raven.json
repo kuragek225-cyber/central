@@ -1,1 +1,158 @@
-
+{
+  "defaultTimeline": "present",
+  "common": {
+    "identification": [
+      {"key": "name", "en": "NAME", "ja": "名前", "value": "レイヴン"},
+      {"key": "age", "en": "AGE", "ja": "年齢", "value": "25歳"},
+      {"key": "gender", "en": "GENDER", "ja": "性別", "value": "男性"},
+      {"key": "birthday", "en": "BIRTHDAY", "ja": "誕生日", "value": "11月5日"},
+      {"key": "height", "en": "HEIGHT", "ja": "身長", "value": "184cm"},
+      {"key": "weight", "en": "WEIGHT", "ja": "体重", "value": "未定"}
+    ],
+    "organization": [
+      {"key": "affiliation", "en": "AFFILIATION", "ja": "所属", "value": "レクイエム"},
+      {"key": "position", "en": "POSITION", "ja": "役職・立場", "value": "幹部￤情報班"},
+      {"key": "occupation", "en": "OCCUPATION", "ja": "職業", "value": "マフィア"}
+    ],
+    "personal": [
+      {"key": "first_person", "en": "FIRST PERSON", "ja": "一人称", "type": "card", "value": "ボク"},
+      {"key": "second_person", "en": "SECOND PERSON", "ja": "二人称", "type": "card", "value": "君"},
+      {"key": "blood_type", "en": "BLOOD TYPE", "ja": "血液型", "type": "card", "value": "B型"},
+      {"key": "likes", "en": "LIKES", "ja": "好きなもの", "type": "card", "value": "エナドリ"},
+      {"key": "voice", "en": "VOICE / SPEECH", "ja": "口調", "type": "text", "value": "〜だろうね、〜じゃないの？（気怠げ）"},
+      {"key": "dislikes", "en": "DISLIKES", "ja": "嫌いなもの", "type": "text", "value": "仕事（かったるい）"},
+      {"key": "appearance", "en": "APPEARANCE", "ja": "外見", "type": "text", "value": "深い緑色の髪色、ミディアムハーフアップ、緑色の瞳、ジト目気味、黒のタートルネック、チェーンネックレス、黒のロングコート、黒のスラックス、黒の革靴"},
+      {
+        "key": "relationships",
+        "type": "relations",
+        "en": "RELATIONSHIPS",
+        "ja": "関係性",
+        "rows": [
+          {"key": "ruin", "target": "ルイン", "value": "五月蝿いしダル絡みしてくるし面倒だから苦手、でも頭の切れる人だし急にまともな事言ってくるから扱いに困る。"},
+          {"key": "shade", "target": "シェイド", "value": "色々頭のネジが外れてる人だから大丈夫かなと心配する時もある、でも仕事の指示出すと何一つ不満を漏らさず従ってくれるので助かってる。"},
+          {"key": "sirius", "target": "シリウス", "value": "研究所から助け出してくれた事には感謝しているしエナドリを経費で落としてくれる事も有難いと思っている。"},
+          {"key": "chronos", "target": "クロノス", "value": "凄い人だと尊敬はしてるからビジネスパートナーみたいな関係性、何気に仕事手伝ったりしてくれるから有難いけど何時休んでるのかなと心配する時もある。"},
+          {"key": "veil", "target": "ヴェイル", "value": "腹の底が見えない人、仕事では真面目な人だけどシリウスの事となると本音が垣間見えるから怖いなと思う。"},
+          {"key": "mercia", "target": "メルシア", "value": "お互い頭は良いけど自分は機械専門だしメルシアは医学に重点置いてるから話が若干噛み合わない、でも仕事時には頼りになると思っている。"}
+        ]
+      }
+    ],
+    "special": [
+      {"key": "ability_name", "en": "ABILITY NAME", "ja": "能力名", "type": "title", "value": "通信網への精神接続"},
+      {"key": "ability_type", "en": "TYPE", "ja": "分類・系統", "type": "card", "value": "人工埋込型"},
+      {"key": "overview", "en": "OVERVIEW", "ja": "概要", "type": "text", "value": "通信網へ精神接続（ハッキング）できる。自身のキャパを超える量のサーバーに接続し続けると身体に熱が籠る。"}
+    ],
+    "documents": [
+      {"key": "personality", "en": "PERSONALITY", "ja": "性格と人物像", "text": "冷静かつ無気力。面倒事が嫌いなのでレクイエム内での争い事には首を突っ込まず傍観する。ただし、自分のやるべき仕事はちゃんとこなすタイプ。重度のカフェイン中毒者だが飲みすぎて殆ど効かないのでよく寝落ちてる。"},
+      {"key": "background", "en": "BACKGROUND", "ja": "過去と生い立ち", "text": "ジェネシスの研究員に拉致されて、人工的に能力を付与する実験の被検体として扱われていたが、暴動時にシリウスに助けられた。"},
+      {"key": "relationships", "en": "RELATIONSHIPS", "ja": "人物関係"},
+      {"key": "episodes", "en": "EPISODES", "ja": "エピソードと逸話"},
+      {"key": "other", "en": "OTHER", "ja": "その他", "text": "正直ジェネシスへの復讐なんて面倒だと思っているが、他に行く宛もないし、仕事さえこなしていれば自由にしていいこの場所（レクイエム）を案外気に入っている。どうせ30になる頃には失う命なのでカフェインの過剰摂取を自傷行為だと分かった上で摂取し続けている（どうせ死ぬなら好きなだけ飲んでやろうの精神）。"}
+    ]
+  },
+  "timelines": [
+    {
+      "id": "past",
+      "label": "過去（8年前）",
+      "override": {
+        "identification": [
+          {"key": "age", "value": "17歳"},
+          {"key": "height", "value": "178cm"},
+          {"key": "weight", "value": "53kg"}
+        ],
+        "organization": [
+          {"key": "affiliation", "value": "ジェネシス"},
+          {"key": "position", "value": "実験体￤No.18"},
+          {"key": "occupation", "value": "無職"}
+        ],
+        "personal": [
+          {"key": "likes", "value": "睡眠"},
+          {"key": "dislikes", "value": "実験（普通に辛い）"},
+          {"key": "appearance", "value": "深い緑色のセミロングヘア、緑色の瞳、ジト目気味、病衣、手錠と首輪"},
+          {
+            "key": "relationships",
+            "rows": [
+              {"key": "ruin", "value": "うるさい奴。"},
+              {"key": "shade", "value": "お人好し。"},
+              {"key": "sirius", "value": "変な研究員。何か隠してると察してる。"},
+              {"key": "chronos", "value": "堅物だけど真面目で優しい。"},
+              {"key": "veil", "value": "近付きたくないけど嫌いじゃない。"},
+              {"key": "mercia", "value": "無駄な事を言わない研究員。"}
+            ]
+          }
+        ],
+        "special": [
+          {"key": "overview", "value": "通信網への精神接続（ハッキング）が可能。ただし、長時間の継続使用は身体に熱が籠り、定期的なクールダウンが必要となる。"}
+        ],
+        "documents": [
+          {"key": "personality", "text": "気怠げで物静か。物事を冷めた目で見ていて何も考えていないように見えるが、常に状況を把握しようとしている。平和主義者というよりも面倒事が嫌いで、争い事には干渉しないようにしている。"},
+          {"key": "background", "text": "ジェネシスの研究員に拉致されて、人工的に能力を付与する実験の被検体として扱われるようになった。"},
+          {"key": "other", "text": "実験への恐怖故に諦めに逃げている（正面から反抗する勇気なんてないし、反抗するなら大人しく受け入れて早く終わらせたい）が、心の底では脱出を望んでいる。睡眠を好むのは、眠っている間だけは現実での辛い事も苦しい事も考えなくて済むから。"}
+        ],
+        "images": {
+          "main": "images/tagatame/raven/past-main.png",
+          "gallery": [
+            {"category": "PORTRAIT", "file": "images/tagatame/raven/past-main.png"}
+          ]
+        }
+      }
+    },
+    {
+      "id": "present",
+      "label": "現在",
+      "override": {
+        "images": {
+          "main": "images/tagatame/raven/present-main.png",
+          "gallery": [
+            {"category": "PORTRAIT", "file": "images/tagatame/raven/present-main.png"}
+          ]
+        }
+      }
+    },
+    {
+      "id": "next",
+      "label": "転生後（来世）",
+      "override": {
+        "identification": [
+          {"key": "name", "value": "烏丸零"},
+          {"key": "age", "value": "18歳"}
+        ],
+        "organization": [
+          {"key": "affiliation", "value": "黎明ヶ丘高等学校"},
+          {"key": "position", "value": "生徒会会計担当"},
+          {"key": "occupation", "value": "高校生"}
+        ],
+        "personal": [
+          {"key": "likes", "value": "エナドリ"},
+          {"key": "dislikes", "value": "生徒会の仕事（面倒）"},
+          {"key": "appearance", "value": "深い緑色のハーフアップ、緑色の瞳、ジト目気味、白いシャツ、ヘッドホンを首にかけている、緑色のニットカーディガン、灰色のスラックス、茶色のローファー"},
+          {
+            "key": "relationships",
+            "rows": [
+              {"key": "ruin", "target": "琉生（今世のルイン）", "value": "相変わらずうるさい奴。五月蝿いしダル絡みしてくるし面倒だから苦手だけど急にまともな事言ってくるから扱いに困る。"},
+              {"key": "shade", "target": "朔（今世のシェイド）", "value": "色々頭のネジが外れてる人だから大丈夫かなと心配する時もある、最近天然が加速している気がする。"},
+              {"key": "sirius", "target": "一輝（今世のシリウス）", "value": "優しいけど、皆が思っているよりできた人間じゃない。最近無邪気に笑う所をよく見る気がする。"},
+              {"key": "chronos", "target": "玲司（今世のクロノス）", "value": "ビジネスパートナーみたいな関係性。何気に仕事手伝ったりしてくれるから有難いけどたまには肩の力を抜いてもいいんじゃないかと思う。"},
+              {"key": "veil", "target": "紫苑（今世のヴェイル）", "value": "腹の底が見えない人。優秀な人だけどシリウスの事となると視野が狭くなるから反応に困る。"},
+              {"key": "mercia", "target": "透（今世のメルシア）", "value": "お互い頭は良いけど自分は機械専門だしメルシアは医学に重点置いているから話が若干噛み合わない。"}
+            ]
+          }
+        ],
+        "special": [
+          {"key": "ability_type", "hidden": true}
+        ],
+        "documents": [
+          {"key": "personality", "text": "冷静かつ無気力。面倒事が嫌いだが生徒会の仕事はちゃんとこなすタイプ。前世と同様カフェイン中毒者だしよく寝落ちてる。"},
+          {"key": "background", "text": "全世界のジェネシスを壊滅させた後、シリウスからの提案によりレクイエムメンバーと心中した。今世ではのんびりと学園生活を楽しんでいる。"},
+          {"key": "other", "text": "前世とは違ってちゃんと教育を受ける事が出来たので善悪の区別等がつくようになった。ただし、それによりサイコパス気味だった一面が薄まり天然が加速している。"}
+        ],
+        "images": {
+          "main": "images/tagatame/raven/next-main.png",
+          "gallery": [
+            {"category": "PORTRAIT", "file": "images/tagatame/raven/next-main.png"}
+          ]
+        }
+      }
+    }
+  ]
+}
