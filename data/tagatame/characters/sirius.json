@@ -1,0 +1,59 @@
+{
+  "defaultTimeline": "present",
+  "common": {
+    "identification": [
+      {"key": "name", "en": "NAME", "ja": "名前", "value": "シリウス"},
+      {"key": "age", "en": "AGE", "ja": "年齢", "value": "31歳"},
+      {"key": "gender", "en": "GENDER", "ja": "性別", "value": "男性"},
+      {"key": "birthday", "en": "BIRTHDAY", "ja": "誕生日", "value": "12月25日"},
+      {"key": "height", "en": "HEIGHT", "ja": "身長", "value": "176cm"},
+      {"key": "weight", "en": "WEIGHT", "ja": "体重", "value": "58kg"}
+    ],
+    "organization": [
+      {"key": "affiliation", "en": "AFFILIATION", "ja": "所属", "value": "レクイエムの首領"},
+      {"key": "position", "en": "POSITION", "ja": "役職・立場", "value": "(仮)首領"},
+      {"key": "occupation", "en": "OCCUPATION", "ja": "職業", "value": "(仮)マフィアの首領"}
+    ],
+    "personal": [
+      {"key": "first_person", "en": "FIRST PERSON", "ja": "一人称", "type": "card", "value": "僕"},
+      {"key": "second_person", "en": "SECOND PERSON", "ja": "二人称", "type": "card", "value": "君"},
+      {"key": "blood_type", "en": "BLOOD TYPE", "ja": "血液型", "type": "card", "value": "AB型"},
+      {"key": "likes", "en": "LIKES", "ja": "好きなもの", "type": "card", "value": "読書、人間、甘い物"},
+      {"key": "voice", "en": "VOICE / SPEECH", "ja": "口調", "type": "text", "value": "〜だね、〜かな？（柔らかくて寛容な口調）"},
+      {"key": "dislikes", "en": "DISLIKES", "ja": "嫌いなもの", "type": "text", "value": "差別、不要な暴力、裏切り"},
+      {"key": "appearance", "en": "APPEARANCE", "ja": "外見", "type": "text", "value": "金髪のウルフカット、金色の瞳、穏やかな笑み、黒のシャツ、金色のネクタイ、白いスーツ（金色の刺繍）、白いスラックス、金色の革靴"},
+      {
+        "key": "relationships",
+        "type": "relations",
+        "en": "RELATIONSHIPS",
+        "ja": "関係性",
+        "rows": [
+          {"key": "ruin", "target": "ルイン", "value": "とても頭の冴える人物と見抜いており与えられた任務は必ず完遂するから信頼している、傲慢で自由奔放な性格は場を和ませてくれるから然程気にしていない"},
+          {"key": "shade", "target": "シェイド", "value": "色々抜けている所はあれど世話焼きで暗殺の腕は確かだから信頼している、ただもう少し実験体として酷い仕打ちを受けた子供達を労わってほしいと思っている"},
+          {"key": "raven", "target": "レイヴン", "value": "冷静に物事を俯瞰し情報収集をしてくれるので信頼しているが、エナドリの過剰摂取を控えてほしいと思っている"},
+          {"key": "chronos", "target": "クロノス", "value": "自分に忠誠を捧げてくれているのも含め、能力も精神力も極めて高いので評価している(だからこそ若頭へ任命した)"},
+          {"key": "veil", "target": "ヴェイル", "value": "良くも悪くも他者の本質を見抜く事に長けている人物だから信頼している、崇拝されている自覚はあるが受け流している"},
+          {"key": "mercia", "target": "メルシア", "value": "理知的で治療の腕も確かだから信頼している、他者との関わりを避けている姿を見て心配する時もあるがメルシア本人が望んでいるならそれで構わないと思っている"}
+        ]
+      }
+    ],
+    "special": [
+      {"key": "ability_name", "en": "ABILITY NAME", "ja": "能力名", "type": "title", "value": "(仮)視界内の能力無効化"},
+      {"key": "ability_type", "en": "TYPE", "ja": "分類・系統", "type": "card", "value": "自然発生型（ナチュラル）"},
+      {"key": "overview", "en": "OVERVIEW", "ja": "概要", "type": "text", "value": "視界内にいる能力者の能力を無効化する。瞬きするか、対象が視界から外れるかで能力が解除される"}
+    ],
+    "documents": [
+      {"key": "personality", "en": "PERSONALITY", "ja": "性格と人物像", "text": "優しく寛容、博識、観察眼が鋭く相手の望む言葉を与える、人身掌握と心理戦が得意、博愛主義、無自覚の理想主義者（だがその理想を実現出来る知性とカリスマ性が備わっている）"},
+      {"key": "background", "en": "BACKGROUND", "ja": "過去と生い立ち", "text": "ジェネシスの研究所から実験体達を逃がす事を決意し暴動を起こした（その際に共に逃亡した実験体であるルイン、シェイド、レイヴン、クロノス、ヴェイル、メルシアが現在のレクイエムメンバーとなっている）。"},
+      {"key": "relationships", "en": "RELATIONSHIPS", "ja": "人物関係"},
+      {"key": "episodes", "en": "EPISODES", "ja": "エピソードと逸話"},
+      {"key": "other", "en": "OTHER", "ja": "その他", "text": "もし全世界のジェネシスを壊滅させられたらレクイエムメンバーとレクイエムのアジトを燃やしてアジトの中で心中するつもり（自分達は罪を犯しすぎたし、生きれたとてあと数年だから）"}
+    ]
+  },
+  "timelines": [
+    {"id": "univ", "label": "大学時代（11年前）", "override": {"identification": [{"key": "age", "value": "20歳"}], "organization": [{"key": "affiliation", "value": "私立黎明大学（医学・生命医科学部専攻）"}, {"key": "position", "value": "(仮)学生"}, {"key": "occupation", "value": "(仮)学生"}, {"key": "club", "en": "CLUB", "ja": "サークル", "value": "ボランティアサークル（人当たりがよく自然と人が集まる、教授からの評価も高い）"}], "personal": [{"key": "appearance", "value": "金髪のウルフカット、金色の瞳、穏やかな笑み、白いTシャツ、ベージュのカーディガン、ネイビーのパンツ、白のスニーカー"}, {"key": "relationships", "rows": [{"key": "ruin", "hidden": true}, {"key": "shade", "hidden": true}, {"key": "raven", "hidden": true}, {"key": "chronos", "hidden": true}, {"key": "veil", "hidden": true}, {"key": "mercia", "hidden": true}, {"key": "regulus", "target": "レグルス", "value": "ちょっと不器用な友達。冷たい態度も気にしないし、その態度がレグルスの神経を逆撫でしていると気づかない"}, {"key": "loki", "target": "ロキ", "value": "親しみやすい後輩"}]}], "documents": [{"key": "personality", "text": "優しく寛容、博識、観察眼が鋭く相手の望む言葉を与える、人身掌握と心理戦が得意、カリスマ性があり博愛主義、無自覚の理想主義者"}, {"key": "background", "text": "家庭環境：比較的裕福で、両親との関係も良好で教育にも理解がある"}, {"key": "other", "text": "ジェネシスの「人類を救う研究組織」という理念に本気で憧れている。人間の価値は能力によって決まらないからこそ自分は人を救える人間になりたいという願いにより能力が発現した。自分が中心になっている自覚が殆どない（ただ人と接しているだけでいつの間にか中心人物になる）"}]}},
+    {"id": "past", "label": "過去（8年前）", "override": {"identification": [{"key": "age", "value": "23歳"}], "organization": [{"key": "affiliation", "value": "ジェネシスの一般研究員"}, {"key": "position", "value": "(仮)一般研究員"}, {"key": "occupation", "value": "(仮)研究員"}], "personal": [{"key": "appearance", "value": "金髪のウルフカット、金色の瞳、穏やかな笑み、黒のTシャツ、白衣、灰色のスラックス、黒の革靴"}, {"key": "relationships", "rows": [{"key": "ruin", "value": "非常に危うい子。怒りに身を任せ自分自身を壊さないか心配。研究員として接する時も必要以上に刺激しない"}, {"key": "shade", "value": "優しすぎる子。もう少し自分の心配をしてほしい"}, {"key": "raven", "value": "諦めているように見えて、実は最も周囲を見ている子"}, {"key": "chronos", "value": "責任感が強い子。もう少し自分を優先してほしい"}, {"key": "veil", "value": "とても繊細で、とても危うい子。状態の深刻さを理解していて慎重に接する"}, {"key": "mercia", "value": "唯一自分の計画に気づいた人。言わなくても僕の気持ちを分かってくれる人"}]}], "documents": [{"key": "background", "text": "裕福な家庭で育ち知的探究心と好奇心が人一倍強かったため子供の頃から様々な書物を読み知識を蓄えていた。その後偏差値の高い大学に合格し、世界の平和を保つ為に日々能力の研究をしていると称えられていたジェネシスに憧れ大学卒業後は研究員に就職した。親からの援助もあり研究員として就職したが子供達を実験体として利用するジェネシスの実態を知る。今まで憧れていた存在が全て夢物語だった事を理解しジェネシスに失望した。そして実験体を救出する事を決意"}, {"key": "other", "text": "実験体達を名前で呼ぶ。実験体達を救出する為にジェネシスの信用を得て、より上の立場へ行くつもり。表向きは優秀で信頼できる研究員だが裏では救出計画を進めている（その過程で実験体達に訓練を強いる事に深い罪悪感を感じている）。勝手に憧れ、勝手に失望し、勝手に憎んでいる自分勝手な性格である自覚は薄い"}]}},
+    {"id": "present", "label": "現在"},
+    {"id": "next", "label": "転生後（来世）", "override": {"identification": [{"key": "name", "value": "神々廻一輝（ししば かずき）"}, {"key": "former_name", "en": "FORMER NAME", "ja": "前世の名前", "value": "シリウス"}, {"key": "age", "value": "18歳"}], "organization": [{"key": "affiliation", "value": "私立黎明ヶ丘高等学校の生徒会長"}, {"key": "position", "value": "(仮)生徒会長"}, {"key": "occupation", "value": "(仮)学生"}], "personal": [{"key": "relationships", "rows": [{"key": "ruin", "target": "琉生（今世のルイン）", "value": "とても頭の冴える人物と見抜いており与えた仕事は必ず完遂するから信頼している、傲慢で自由奔放な性格は場を和ませてくれるから然程気にしていない"}, {"key": "shade", "target": "朔（今世のシェイド）", "value": "色々抜けている所はあれど世話焼きで根は優しい子だから信頼している、ただもう少し周りを配慮した言葉選びをしてほしいと思ってる"}, {"key": "raven", "target": "零（今世のレイヴン）", "value": "冷静に物事を俯瞰し情報収集をしてくれるので信頼しているが、エナドリの過剰摂取を控えてほしいと思っている"}, {"key": "chronos", "target": "玲司（今世のクロノス）", "value": "自分に忠誠を捧げてくれているのも含め、能力も精神力も極めて高いので評価している"}, {"key": "veil", "target": "紫苑（今世のヴェイル）", "value": "良くも悪くも他者の本質を見抜く事に長けている人物だから信頼している、崇拝されている自覚はあるが受け流している"}, {"key": "mercia", "target": "透（今世のメルシア）", "value": "理知的でいつも渋々相談に乗ってくれるので信頼している、他者との関わりを避けている姿を見て心配する時もあるがメルシア本人が望んでいるならそれで構わないと思っている"}]}], "special": [{"key": "ability_type", "hidden": true}], "documents": [{"key": "personality", "text": "優しく寛容、博識、観察眼が鋭く相手の望む言葉を与える、人身掌握と心理戦が得意、博愛主義、今世でも自然に人の中心に立つ明るく優しい無自覚の理想主義者（だがその理想を実現出来る知性とカリスマ性が備わっている）、人誑し"}, {"key": "background", "text": "全世界のジェネシスを壊滅させた後、計画していた通りにレクイエムメンバーと心中した。今世ではボスとしての荷が下りた事もあり日々の学園生活を楽しんでいる"}]}}
+  ]
+}
