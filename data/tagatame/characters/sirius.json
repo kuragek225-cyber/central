@@ -84,7 +84,13 @@
           {"key": "personality", "text": "優しく寛容、博識、観察眼が鋭く相手の望む言葉を与える、人身掌握と心理戦が得意、カリスマ性があり博愛主義、無自覚の理想主義者"},
           {"key": "background", "text": "家庭環境：比較的裕福で、両親との関係も良好で教育にも理解がある"},
           {"key": "other", "text": "ジェネシスの「人類を救う研究組織」という理念に本気で憧れている。人間の価値は能力によって決まらないからこそ自分は人を救える人間になりたいという願いにより能力が発現した。自分が中心になっている自覚が殆どない（ただ人と接しているだけでいつの間にか中心人物になる）"}
-        ]
+        ],
+        "images": {
+          "main": "images/tagatame/sirius/univ-main.png",
+          "gallery": [
+            {"category": "PORTRAIT", "file": "images/tagatame/sirius/univ-main.png"}
+          ]
+        }
       }
     },
     {
@@ -116,10 +122,27 @@
         "documents": [
           {"key": "background", "text": "裕福な家庭で育ち知的探究心と好奇心が人一倍強かったため子供の頃から様々な書物を読み知識を蓄えていた。その後偏差値の高い大学に合格し、世界の平和を保つ為に日々能力の研究をしていると称えられていたジェネシスに憧れ大学卒業後は研究員に就職した。親からの援助もあり研究員として就職したが子供達を実験体として利用するジェネシスの実態を知る。今まで憧れていた存在が全て夢物語だった事を理解しジェネシスに失望した。そして実験体を救出する事を決意"},
           {"key": "other", "text": "実験体達を名前で呼ぶ。実験体達を救出する為にジェネシスの信用を得て、より上の立場へ行くつもり。表向きは優秀で信頼できる研究員だが裏では救出計画を進めている（その過程で実験体達に訓練を強いる事に深い罪悪感を感じている）。勝手に憧れ、勝手に失望し、勝手に憎んでいる自分勝手な性格である自覚は薄い"}
-        ]
+        ],
+        "images": {
+          "main": "images/tagatame/sirius/past-main.png",
+          "gallery": [
+            {"category": "PORTRAIT", "file": "images/tagatame/sirius/past-main.png"}
+          ]
+        }
       }
     },
-    {"id": "present", "label": "現在"},
+    {
+      "id": "present",
+      "label": "現在",
+      "override": {
+        "images": {
+          "main": "images/tagatame/sirius/present-main.png",
+          "gallery": [
+            {"category": "PORTRAIT", "file": "images/tagatame/sirius/present-main.png"}
+          ]
+        }
+      }
+    },
     {
       "id": "next",
       "label": "転生後（来世）",
@@ -152,7 +175,13 @@
         "documents": [
           {"key": "personality", "text": "優しく寛容、博識、観察眼が鋭く相手の望む言葉を与える、人身掌握と心理戦が得意、博愛主義、今世でも自然に人の中心に立つ明るく優しい無自覚の理想主義者（だがその理想を実現出来る知性とカリスマ性が備わっている）、人誑し"},
           {"key": "background", "text": "全世界のジェネシスを壊滅させた後、計画していた通りにレクイエムメンバーと心中した。今世ではボスとしての荷が下りた事もあり日々の学園生活を楽しんでいる"}
-        ]
+        ],
+        "images": {
+          "main": "images/tagatame/sirius/next-main.png",
+          "gallery": [
+            {"category": "PORTRAIT", "file": "images/tagatame/sirius/next-main.png"}
+          ]
+        }
       }
     }
   ]
