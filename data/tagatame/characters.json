@@ -4,11 +4,11 @@
       "id": "ruin",
       "no": "001",
       "name": "ルイン",
-      "affiliation": "",
-      "position": "",
-      "lead": "",
-      "image": "",
-      "thumbPosition": "center"
+      "affiliation": "レクイエム",
+      "position": "幹部￤拷問班",
+      "lead": "傲慢不遜なエゴイスト",
+      "image": "images/tagatame/ruin/present-main.png",
+      "thumbPosition": "1％ 1％"
     },
     {
       "id": "shade",
@@ -28,7 +28,7 @@
       "position": "首領",
       "lead": "無自覚の理想主義者",
       "image": "images/tagatame/sirius/present-main.png",
-      "thumbPosition": "1% 1%"
+      "thumbPosition": "1％ 1％"
     },
     {
       "id": "raven",
