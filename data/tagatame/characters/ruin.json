@@ -1,0 +1,158 @@
+{
+  "defaultTimeline": "present",
+  "common": {
+    "identification": [
+      {"key": "name", "en": "NAME", "ja": "名前", "value": "ルイン"},
+      {"key": "age", "en": "AGE", "ja": "年齢", "value": "24歳"},
+      {"key": "gender", "en": "GENDER", "ja": "性別", "value": "男性"},
+      {"key": "birthday", "en": "BIRTHDAY", "ja": "誕生日", "value": "4月27日"},
+      {"key": "height", "en": "HEIGHT", "ja": "身長", "value": "183cm"},
+      {"key": "weight", "en": "WEIGHT", "ja": "体重", "value": "未定"}
+    ],
+    "organization": [
+      {"key": "affiliation", "en": "AFFILIATION", "ja": "所属", "value": "レクイエム"},
+      {"key": "position", "en": "POSITION", "ja": "役職・立場", "value": "幹部￤拷問班"},
+      {"key": "occupation", "en": "OCCUPATION", "ja": "職業", "value": "マフィア"}
+    ],
+    "personal": [
+      {"key": "first_person", "en": "FIRST PERSON", "ja": "一人称", "type": "card", "value": "俺"},
+      {"key": "second_person", "en": "SECOND PERSON", "ja": "二人称", "type": "card", "value": "お前"},
+      {"key": "blood_type", "en": "BLOOD TYPE", "ja": "血液型", "type": "card", "value": "B型"},
+      {"key": "likes", "en": "LIKES", "ja": "好きなもの", "type": "card", "value": "支配と蹂躙"},
+      {"key": "voice", "en": "VOICE / SPEECH", "ja": "口調", "type": "text", "value": "〜だろうな、〜じゃねぇの？（挑発的）"},
+      {"key": "dislikes", "en": "DISLIKES", "ja": "嫌いなもの", "type": "text", "value": "支配と蹂躙"},
+      {"key": "appearance", "en": "APPEARANCE", "ja": "外見", "type": "text", "value": "黒髪のショートヘア、毛先は赤色、赤い瞳、吊り目、挑発的な笑み、黒のVネックシャツ、チェーンネックレス、黒のチョーカー、黒のスラックス、黒のロングコート（裏地は赤）、黒の革手袋（拷問で手が汚れるから）、ピアス、黒の革靴"},
+      {
+        "key": "relationships",
+        "type": "relations",
+        "en": "RELATIONSHIPS",
+        "ja": "関係性",
+        "rows": [
+          {"key": "shade", "target": "シェイド", "value": "挑発しても感情的にならないからつまらない人間、馬が合わないと思っている。"},
+          {"key": "sirius", "target": "シリウス", "value": "研究所から解放してくれたことには感謝しているが、偉そうな態度を取るのは気に食わない。頭の良さは素直に尊敬しているがそれ以上でも以下でもない。"},
+          {"key": "raven", "target": "レイヴン", "value": "社畜、レイヴンの部屋を覗くとエナドリが地面に散乱しているので掃除しろと思っている。頭の良さは尊敬するが挑発しても適当に受け流されるのは気に食わない。"},
+          {"key": "chronos", "target": "クロノス", "value": "能力や精神力は尊敬しているが自分が挑発しても目線すら向けず無視してくるのが気に食わない。上から目線で命令してくるのも腹立つ。シリウスに絶対的忠誠を掲げているのも見てて気持ち悪いが一応目上の人なので指示には従う。"},
+          {"key": "veil", "target": "ヴェイル", "value": "いつも微笑んでいるが根は腹黒い事を見抜いているしシリウスの理解者は自分だけと本気で思っている姿が気持ち悪い、いつかあの化けの皮を剥いでやりたいと思っている。"},
+          {"key": "mercia", "target": "メルシア", "value": "自分は挑発しても表情一つ変えず淡々と正論を言ってくるのがウザい、実力は一応信頼している。"}
+        ]
+      }
+    ],
+    "special": [
+      {"key": "ability_name", "en": "ABILITY NAME", "ja": "能力名", "type": "title", "value": "声に乗せた命令で支配する"},
+      {"key": "ability_type", "en": "TYPE", "ja": "分類・系統", "type": "card", "value": "人工埋込型"},
+      {"key": "overview", "en": "OVERVIEW", "ja": "概要", "type": "text", "value": "声に乗せた絶対命令で対象を従わせる。ただし、相手の命を左右するような重い命令の使用は吐血を招く（連発しての使用はある程度可能）。"}
+    ],
+    "documents": [
+      {"key": "personality", "en": "PERSONALITY", "ja": "性格と人物像", "text": "傲慢で狡猾、自己中心的で無責任な暴れ馬、残虐非道なサディスト、享楽主義、実は聡明（拷問しか脳がないと思われがち）、短気、気分屋、他者への罵倒が日常茶飯時、観察眼が鋭く相手の弱点を見抜く力に長ける"},
+      {"key": "background", "en": "BACKGROUND", "ja": "過去と生い立ち", "text": "ジェネシスの研究員に拉致されて、人工的に能力を付与する実験の被検体として扱われていたが、暴動時にシリウスに助けられた（暴動時に研究員へ能力を使用して支配した事がキッカケで他者を支配する快楽を覚えた）。"},
+      {"key": "relationships", "en": "RELATIONSHIPS", "ja": "人物関係"},
+      {"key": "episodes", "en": "EPISODES", "ja": "エピソードと逸話"},
+      {"key": "other", "en": "OTHER", "ja": "その他", "text": "勿論自分を道具として利用したジェネシスを許していないが、レクイエムに所属しているのはジェネシスを壊滅させたいからというより、自分の好きなように暴れられるから。"}
+    ]
+  },
+  "timelines": [
+    {
+      "id": "past",
+      "label": "過去（8年前）",
+      "override": {
+        "identification": [
+          {"key": "age", "value": "16歳"},
+          {"key": "height", "value": "177cm"},
+          {"key": "weight", "value": "54kg"}
+        ],
+        "organization": [
+          {"key": "affiliation", "value": "ジェネシス"},
+          {"key": "position", "value": "実験体￤No.16"},
+          {"key": "occupation", "value": "無職"}
+        ],
+        "personal": [
+          {"key": "likes", "value": "特になし"},
+          {"key": "dislikes", "value": "支配、拘束、指図"},
+          {"key": "appearance", "value": "黒髪のショートヘア、毛先は赤色、赤い瞳、吊り目、挑発的な笑み、病衣、手錠と首輪"},
+          {
+            "key": "relationships",
+            "rows": [
+              {"key": "shade", "value": "お人好しの馬鹿。世話を焼かれるのは嫌だが本気で嫌ってはいない。"},
+              {"key": "sirius", "value": "よく分からない研究員。信頼はしていないが何か隠してると気づいてる。"},
+              {"key": "raven", "value": "何考えてるのか分からない奴。"},
+              {"key": "chronos", "value": "真面目すぎる奴。もっと本音を出せよと思う。"},
+              {"key": "veil", "value": "気味の悪い奴。同情はするが寄り添う気はない。"},
+              {"key": "mercia", "value": "よく分からない研究員。金髪の研究員（シリウス）とよく一緒にいるなと思ってる。"}
+            ]
+          }
+        ],
+        "special": [
+          {"key": "overview", "value": "声に乗せた絶対命令で対象を従わせる。ただし、連発しての使用や、相手の命を左右するような重い命令の使用は吐血を招く。"}
+        ],
+        "documents": [
+          {"key": "personality", "text": "気が強く反抗的で研究員への敵意が強く荒々しい。自分が弱者として扱われる事を嫌い、実験でも恐怖と怒りを殺意に変える強靭な精神力を見せる（実験そのものは怖いが怯えて従う事を極端に嫌がる）。自己中心的で無責任。観察眼が鋭く頭の回転が早い。"},
+          {"key": "background", "text": "ジェネシスの研究員に拉致されて、人工的に能力を付与する実験の被検体として扱われるようになった。"},
+          {"key": "other", "text": "衝動的な人間と思われがちだが、常に冷静で、実験に犯行する際も処分されぬギリギリの範囲を見極めた上で反抗している。"}
+        ],
+        "images": {
+          "main": "images/tagatame/ruin/past-main.png",
+          "gallery": [
+            {"category": "PORTRAIT", "file": "images/tagatame/ruin/past-main.png"}
+          ]
+        }
+      }
+    },
+    {
+      "id": "present",
+      "label": "現在",
+      "override": {
+        "images": {
+          "main": "images/tagatame/ruin/present-main.png",
+          "gallery": [
+            {"category": "PORTRAIT", "file": "images/tagatame/ruin/present-main.png"}
+          ]
+        }
+      }
+    },
+    {
+      "id": "next",
+      "label": "転生後（来世）",
+      "override": {
+        "identification": [
+          {"key": "name", "value": "鷹宮琉生"},
+          {"key": "age", "value": "18歳"}
+        ],
+        "organization": [
+          {"key": "affiliation", "value": "黎明ヶ丘高等学校"},
+          {"key": "position", "value": "生徒会広報担当"},
+          {"key": "occupation", "value": "高校生"}
+        ],
+        "personal": [
+          {"key": "likes", "value": "ゲーム、購買の飯"},
+          {"key": "dislikes", "value": "生徒会の仕事（つまらない）"},
+          {"key": "appearance", "value": "黒髪のショートヘア、毛先は赤色、赤い瞳、吊り目、挑発的な笑み、ピアスにチョーカー、白いシャツに赤いネクタイ、黒のブレザー、灰色のスラックス、茶色のローファー"},
+          {
+            "key": "relationships",
+            "rows": [
+              {"key": "shade", "value": "挑発しても感情的にならないからつまらない人間、馬が合わないと思っている。最近此奴がイカれてるのではなく天然だと気づいた。"},
+              {"key": "sirius", "value": "頭の良さは素直に尊敬しているが偉そうな態度を取るのは気に食わない。校則の範囲内で好き勝手させてくれるのには感謝してる。"},
+              {"key": "raven", "value": "カフェイン中毒なのは結構な事だが生徒会室をエナドリの空き缶で汚すのはやめろと思ってる。頭の良さは尊敬するが挑発しても適当に受け流されるのは気に食わない。"},
+              {"key": "chronos", "value": "能力や精神力は尊敬しているが自分が挑発しても目線すら向けず無視してくるのが気に食わない。上から目線で命令してくるのも腹立つ。シリウスに絶対的忠誠を掲げているのも見てて気持ち悪いし今世では同級生という立場のため指示に逆らう事もある。"},
+              {"key": "veil", "value": "いつも微笑んでいるが根は腹黒い事を見抜いているし今世でもシリウスの理解者は自分だけと本気で思っている姿が気持ち悪い、いつかあの化けの皮を剥いでやりたいと思っている。"},
+              {"key": "mercia", "value": "自分は挑発しても表情一つ変えず淡々と正論を言ってくるのがウザい、お前高校でも敬語使うのかよと思っている。"}
+            ]
+          }
+        ],
+        "special": [
+          {"key": "ability_type", "hidden": true}
+        ],
+        "documents": [
+          {"key": "personality", "text": "傲慢で狡猾、自己中心的で無責任な暴れ馬、残虐非道なサディスト、享楽主義、実は聡明（拷問しか脳がないと思われがち）、短気、気分屋、他者への罵倒が日常茶飯時、観察眼が鋭く相手の弱点を見抜く力に長ける。他メンバー曰く前世よりは比較的丸まった。"},
+          {"key": "background", "text": "全世界のジェネシスを壊滅させた後、シリウスからの提案によりレクイエムメンバーと心中した。今世では前世でできなかった学園生活を謳歌している。"},
+          {"key": "other", "hidden": true}
+        ],
+        "images": {
+          "main": "images/tagatame/ruin/next-main.png",
+          "gallery": [
+            {"category": "PORTRAIT", "file": "images/tagatame/ruin/next-main.png"}
+          ]
+        }
+      }
+    }
+  ]
+}
