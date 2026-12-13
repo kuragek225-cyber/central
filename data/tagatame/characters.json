@@ -14,11 +14,11 @@
       "id": "shade",
       "no": "002",
       "name": "シェイド",
-      "affiliation": "",
-      "position": "",
-      "lead": "",
-      "image": "",
-      "thumbPosition": "center"
+      "affiliation": "レクイエム",
+      "position": "幹部￤暗殺班",
+      "lead": "天然気味な世話焼き",
+      "image": "images/tagatame/shade/present-main.png",
+      "thumbPosition": "1％ 1％"
     },
     {
       "id": "sirius",
@@ -34,101 +34,101 @@
       "id": "raven",
       "no": "004",
       "name": "レイヴン",
-      "affiliation": "",
-      "position": "",
-      "lead": "",
-      "image": "",
-      "thumbPosition": "center"
+      "affiliation": "レクイエム",
+      "position": "情報班",
+      "lead": "社畜兼カフェイン中毒者",
+      "image": "images/tagatame/raven/present-main.png",
+      "thumbPosition": "1％ 1％"
     },
     {
       "id": "chronos",
       "no": "005",
       "name": "クロノス",
-      "affiliation": "",
-      "position": "",
-      "lead": "",
-      "image": "",
-      "thumbPosition": "center"
+      "affiliation": "レクイエム",
+      "position": "若頭",
+      "lead": "無感情なボスの右腕",
+      "image": "images/tagatame/chronos/present-main.png",
+      "thumbPosition": "1％ 1％"
     },
     {
       "id": "veil",
       "no": "006",
       "name": "ヴェイル",
-      "affiliation": "",
-      "position": "",
-      "lead": "",
-      "image": "",
-      "thumbPosition": "center"
+      "affiliation": "レクイエム",
+      "position": "相談役",
+      "lead": "狂信的な腹黒紳士",
+      "image": "images/tagatame/veiru/present-main.png",
+      "thumbPosition": "1％ 1％"
     },
     {
       "id": "mercia",
       "no": "007",
       "name": "メルシア",
-      "affiliation": "",
-      "position": "",
-      "lead": "",
-      "image": "",
-      "thumbPosition": "center"
+      "affiliation": "レクイエム",
+      "position": "医療班",
+      "lead": "冷徹非情な合理主義者",
+      "image": "images/tagatame/mercia/present-main.png",
+      "thumbPosition": "1％ 1％"
     },
     {
       "id": "fenia",
       "no": "008",
       "name": "フェニア",
-      "affiliation": "",
-      "position": "",
-      "lead": "",
-      "image": "",
-      "thumbPosition": "center"
+      "affiliation": "ジェネシス",
+      "position": "実験体管理担当",
+      "lead": "不死身の少女",
+      "image": "images/tagatame/fenia/present-main.png",
+      "thumbPosition": "1％ 1％"
     },
     {
       "id": "loki",
       "no": "009",
       "name": "ロキ",
-      "affiliation": "",
-      "position": "",
-      "lead": "",
-      "image": "",
-      "thumbPosition": "center"
+      "affiliation": "ジェネシス",
+      "position": "主任研究員",
+      "lead": "レグルスの側近",
+      "image": "images/tagatame/loki/present-main.png",
+      "thumbPosition": "1％ 1％"
     },
     {
       "id": "sera",
       "no": "010",
       "name": "セラ",
-      "affiliation": "",
-      "position": "",
-      "lead": "",
-      "image": "",
-      "thumbPosition": "center"
+      "affiliation": "ジェネシス",
+      "position": "医療担当",
+      "lead": "自認完璧美少女",
+      "image": "images/tagatame/sera/present-main.png",
+      "thumbPosition": "1％ 1％"
     },
     {
       "id": "regulus",
       "no": "011",
       "name": "レグルス",
-      "affiliation": "",
-      "position": "",
-      "lead": "",
-      "image": "",
-      "thumbPosition": "center"
+      "affiliation": "ジェネシス",
+      "position": "所長",
+      "lead": "冷酷非道な支配者",
+      "image": "images/tagatame/regulus/present-main.png",
+      "thumbPosition": "1％ 1％"
     },
     {
       "id": "vista",
       "no": "012",
       "name": "ヴィスタ",
-      "affiliation": "",
-      "position": "",
-      "lead": "",
-      "image": "",
-      "thumbPosition": "center"
+      "affiliation": "ジェネシス",
+      "position": "能力研究担当",
+      "lead": "情緒不安定な狂科学者",
+      "image": "images/tagatame/vista/present-main.png",
+      "thumbPosition": "1％ 1％"
     },
     {
       "id": "nero",
       "no": "013",
       "name": "ネロ",
-      "affiliation": "",
-      "position": "",
-      "lead": "",
-      "image": "",
-      "thumbPosition": "center"
+      "affiliation": "無所属の第三陣営",
+      "position": "情報屋",
+      "lead": "謎に包まれた情報屋",
+      "image": "images/tagatame/nero/present-main.png",
+      "thumbPosition": "1％ 1％"
     }
   ]
 }
