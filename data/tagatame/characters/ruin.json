@@ -123,7 +123,7 @@
           {"key": "occupation", "value": "高校生"}
         ],
         "personal": [
-          {"key": "likes", "value": "ゲーム、購買の飯"},
+          {"key": "likes", "value": "ゲーム"},
           {"key": "dislikes", "value": "生徒会の仕事（つまらない）"},
           {"key": "appearance", "value": "黒髪のショートヘア、毛先は赤色、赤い瞳、吊り目、挑発的な笑み、ピアスにチョーカー、白いシャツに赤いネクタイ、黒のブレザー、灰色のスラックス、茶色のローファー"},
           {
