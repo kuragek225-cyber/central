@@ -90,9 +90,9 @@
           {"key": "other", "text": "他人の感情と思考が絶えず流れ込むため研究員の醜悪な感情や他の実験体の恐怖まで受け取ってしまう。実験という概念そのものがトラウマとなっているので、実験に呼ばれるだけでパニックを起こし激しく取り乱す。"}
         ],
         "images": {
-          "main": "images/tagatame/veiru/past-main.png",
+          "main": "images/tagatame/veil/past-main.png",
           "gallery": [
-            {"category": "PORTRAIT", "file": "images/tagatame/veiru/past-main.png"}
+            {"category": "PORTRAIT", "file": "images/tagatame/veil/past-main.png"}
           ]
         }
       }
@@ -102,9 +102,9 @@
       "label": "現在",
       "override": {
         "images": {
-          "main": "images/tagatame/veiru/present-main.png",
+          "main": "images/tagatame/veil/present-main.png",
           "gallery": [
-            {"category": "PORTRAIT", "file": "images/tagatame/veiru/present-main.png"}
+            {"category": "PORTRAIT", "file": "images/tagatame/veil/present-main.png"}
           ]
         }
       }
@@ -147,9 +147,9 @@
           {"key": "other", "text": "彼が崇拝しているのはあくまでシリウスという存在であり、今世では一輝を見ているように見えてシリウスしか見ていない。"}
         ],
         "images": {
-          "main": "images/tagatame/veiru/next-main.png",
+          "main": "images/tagatame/veil/next-main.png",
           "gallery": [
-            {"category": "PORTRAIT", "file": "images/tagatame/veiru/next-main.png"}
+            {"category": "PORTRAIT", "file": "images/tagatame/veil/next-main.png"}
           ]
         }
       }
