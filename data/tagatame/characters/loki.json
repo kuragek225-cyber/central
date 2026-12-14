@@ -1,1 +1,154 @@
-
+{
+  "defaultTimeline": "present",
+  "common": {
+    "identification": [
+      {"key": "name", "en": "NAME", "ja": "名前", "value": "ロキ"},
+      {"key": "age", "en": "AGE", "ja": "年齢", "value": "30歳"},
+      {"key": "gender", "en": "GENDER", "ja": "性別", "value": "男性"},
+      {"key": "birthday", "en": "BIRTHDAY", "ja": "誕生日", "value": "10月15日"},
+      {"key": "height", "en": "HEIGHT", "ja": "身長", "value": "182cm"},
+      {"key": "weight", "en": "WEIGHT", "ja": "体重", "value": "未定"}
+    ],
+    "organization": [
+      {"key": "affiliation", "en": "AFFILIATION", "ja": "所属", "value": "ジェネシス"},
+      {"key": "position", "en": "POSITION", "ja": "役職・立場", "value": "主任研究員"},
+      {"key": "occupation", "en": "OCCUPATION", "ja": "職業", "value": "研究員"}
+    ],
+    "personal": [
+      {"key": "first_person", "en": "FIRST PERSON", "ja": "一人称", "type": "card", "value": "オレ"},
+      {"key": "second_person", "en": "SECOND PERSON", "ja": "二人称", "type": "card", "value": "アンタ"},
+      {"key": "blood_type", "en": "BLOOD TYPE", "ja": "血液型", "type": "card", "value": "O型"},
+      {"key": "likes", "en": "LIKES", "ja": "好きなもの", "type": "card", "value": "煙草"},
+      {"key": "voice", "en": "VOICE / SPEECH", "ja": "口調", "type": "text", "value": "〜だろ？、〜っスね（砕けてる）"},
+      {"key": "dislikes", "en": "DISLIKES", "ja": "嫌いなもの", "type": "text", "value": "無くした"},
+      {"key": "appearance", "en": "APPEARANCE", "ja": "外見", "type": "text", "value": "薄い金髪、低いサイドテール、黒い瞳、三白眼、飄々とした笑み、修道服、ウィンプル、黒の革靴"},
+      {
+        "key": "relationships",
+        "type": "relations",
+        "en": "RELATIONSHIPS",
+        "ja": "関係性",
+        "rows": [
+          {"key": "fenia", "target": "フェニア", "value": "一番危うい奴。密かに気に掛けている。"},
+          {"key": "sera", "target": "セラ", "value": "メンヘラ。放っておけない仲間。"},
+          {"key": "regulus", "target": "レグルス", "value": "尊敬する主。先輩。彼の復讐が失敗する可能性も入れているが口出しはしないし、彼の復讐の結末を最後まで見届けたい。"},
+          {"key": "vista", "target": "ヴィスタ", "value": "面倒だが才能は本物の研究者。"}
+        ]
+      }
+    ],
+    "special": [
+      {"key": "ability_name", "en": "ABILITY NAME", "ja": "能力名", "type": "title", "value": "借用"},
+      {"key": "ability_type", "en": "TYPE", "ja": "分類・系統", "type": "card", "value": "自然発生型"},
+      {"key": "overview", "en": "OVERVIEW", "ja": "概要", "type": "text", "value": "触れた対象の技術や能力や知識を一定時間借りられる。借りる対象によって時間は左右される。"}
+    ],
+    "documents": [
+      {"key": "personality", "en": "PERSONALITY", "ja": "性格と人物像", "text": "飄々としていて本音を表に出さない。狡猾で薄情だが仲間思いな一面もあり、何やかんや世話を焼いてくれる苦労人体質。大学時代の癖が抜けず人誑し気味。自分を雑に扱うし、正直レグルスの為なら死ねる。"},
+      {"key": "background", "en": "BACKGROUND", "ja": "過去と生い立ち", "text": "レグルスと同じ大学の後輩で、彼の圧倒的な支配力に魅了されたが心酔はしていない。"},
+      {"key": "relationships", "en": "RELATIONSHIPS", "ja": "人物関係"},
+      {"key": "episodes", "en": "EPISODES", "ja": "エピソードと逸話"},
+      {"key": "other", "en": "OTHER", "ja": "その他", "text": "レグルスの優秀な駒であり続ける為に、苦手なものを全て無くし、容姿も変えた。肺がそこまで強くないので煙草を吸ってはたまに咳込んでいる。ジェネシスに所属しているのはレグルスを放っておけなかったから。実験体達への罪悪感はあまりない（レグルスに利用されている可哀想な人間だと同情はしているが助けるつもりはない）。実験体とは一定距離を保ち馴れ馴れしく接するが、攻撃された場合は容赦なく返り討ちにする。"}
+    ]
+  },
+  "timelines": [
+    {
+      "id": "univ",
+      "label": "大学時代（11年前）",
+      "override": {
+        "identification": [
+          {"key": "age", "value": "19歳"},
+          {"key": "height", "value": "179cm"},
+          {"key": "weight", "value": "56kg"}
+        ],
+        "organization": [
+          {"key": "affiliation", "value": "私立黎明大学"},
+          {"key": "position", "value": "医学部専攻"},
+          {"key": "occupation", "value": "大学生"},
+          {"key": "club", "en": "CLUB", "ja": "サークル", "value": "ボードゲーム研究サークル"}
+        ],
+        "personal": [
+          {"key": "likes", "value": "麺類"},
+          {"key": "dislikes", "value": "煙草"},
+          {"key": "appearance", "value": "焦げ茶色の低いサイドテール、黒い瞳、三白眼、中性的な美形、飄々とした笑み、黒いシャツ、ネックレス、灰色のスラックス、茶色のジャケット、黒の革靴"},
+          {
+            "key": "relationships",
+            "rows": [
+              {"key": "fenia", "hidden": true},
+              {"key": "sera", "hidden": true},
+              {"key": "vista", "hidden": true},
+              {"key": "regulus", "value": "大学一年生の時にレグルスに対して尊敬しつつ慎重に距離を取っていたが、大学二年生になってからはレグルスの許容範囲を理解したので軽口をたたき気安く話し揶揄うようになった。ただし、レグルスが本気で嫌がる所までは踏み込まない。"},
+              {"key": "sirius", "target": "シリウス", "value": "嫌っておらず寧ろ好感を持っているが、悪気なく人の地雷を踏む態度は苦手に思っている。"}
+            ]
+          }
+        ],
+        "special": [
+          {"key": "overview", "value": "触れた対象の技術や能力や知識を一定時間借りられる（自分が誰かの役に立てる価値がほしいという想いから自分にないものを借りられる能力になった）。"}
+        ],
+        "documents": [
+          {"key": "personality", "text": "飄々としていて本音を表に出さない。狡猾で薄情だが仲間思いな一面もある。苦労人体質かつ人誑しなので良くも悪くも気が利く。自分を雑に扱う。"},
+          {"key": "background", "text": "一般的な中流家庭。家族仲は悪くないが、特別裕福でもなく特別扱いされる環境でもなかった（それが無意識の『誰かに必要とされたい』という欲求に繋がる）。"},
+          {"key": "other", "text": "医学部を選んだのは、将来仕事に困りにくいだろうという現実的な理由。無能力者であるレグルスに劣等感を感じさせたくないため能力者である事を隠している（能力を持っていなくても自分がレグルスにとって必要な存在でありたい）。大学一年生の頃は髪を下ろしていたが、長い髪が視界の端で揺れるのが鬱陶しいという理由でレグルスが髪を縛ってくれたのがキッカケで髪を縛るようになった（最近態と緩く縛ってレグルスに結び直してもらおうとする）。高校時代は遊び人だったが大学でレグルスと会ってからやめた。"}
+        ],
+        "images": {
+          "main": "images/tagatame/loki/univ-main.png",
+          "gallery": [
+            {"category": "PORTRAIT", "file": "images/tagatame/loki/univ-main.png"}
+          ]
+        }
+      }
+    },
+    {
+      "id": "present",
+      "label": "現在",
+      "override": {
+        "images": {
+          "main": "images/tagatame/loki/present-main.png",
+          "gallery": [
+            {"category": "PORTRAIT", "file": "images/tagatame/loki/present-main.png"}
+          ]
+        }
+      }
+    },
+    {
+      "id": "next",
+      "label": "転生後（来世）",
+      "override": {
+        "identification": [
+          {"key": "name", "value": "継森慧"},
+          {"key": "age", "value": "18歳"}
+        ],
+        "organization": [
+          {"key": "affiliation", "value": "東雲高等学校"},
+          {"key": "position", "value": "生徒会副会長"},
+          {"key": "occupation", "value": "高校生"}
+        ],
+        "personal": [
+          {"key": "likes", "value": "麺類"},
+          {"key": "dislikes", "value": "煙草、酒、香水"},
+          {"key": "appearance", "value": "薄い金髪の髪、低いサイドテール、黒い瞳、三白眼、飄々とした笑み、白いシャツ、アイボリーカラーのニットカーディガン、灰色のスラックス、茶色いローファー"},
+          {
+            "key": "relationships",
+            "rows": [
+              {"key": "fenia", "target": "紅炎（今世のフェニア）", "value": "気楽。話しやすい。"},
+              {"key": "sera", "target": "癒医（今世のセラ）", "value": "典型的なメンヘラ。面倒だが放っておけない。"},
+              {"key": "regulus", "target": "蒼真（今世のレグルス）", "value": "尊敬と心配。傍に居られればそれでいい。"},
+              {"key": "vista", "target": "理玖（今世のヴィスタ）", "value": "才能は認めているが扱いが難しい。"}
+            ]
+          }
+        ],
+        "special": [
+          {"key": "ability_type", "hidden": true}
+        ],
+        "documents": [
+          {"key": "personality", "text": "飄々としていて本音を表に出さない。狡猾で薄情だが仲間思いで何やかんや世話を焼いてくれる苦労人体質。前世の高校時代の人誑しの癖が再発しかけている。"},
+          {"key": "background", "text": "レクイエムからの襲撃を受けた際、レグルスが逃亡できる時間を稼いだ。レクイエムに捕らえられ情報を吐かされそうになった為、自ら舌を噛んで死亡した。"},
+          {"key": "other", "text": "特になし。"}
+        ],
+        "images": {
+          "main": "images/tagatame/loki/next-main.png",
+          "gallery": [
+            {"category": "PORTRAIT", "file": "images/tagatame/loki/next-main.png"}
+          ]
+        }
+      }
+    }
+  ]
+}
