@@ -8,7 +8,7 @@
       "position": "幹部￤拷問班",
       "lead": "傲慢不遜なエゴイスト",
       "image": "images/tagatame/ruin/present-main.png",
-      "thumbPosition": "1% -20％"
+      "thumbPosition": "center"
     },
     {
       "id": "shade",
@@ -18,7 +18,7 @@
       "position": "幹部￤暗殺班",
       "lead": "天然気味な世話焼き",
       "image": "images/tagatame/shade/present-main.png",
-      "thumbPosition": "20% -20％"
+      "thumbPosition": "center"
     },
     {
       "id": "sirius",
@@ -28,7 +28,7 @@
       "position": "首領",
       "lead": "無自覚の理想主義者",
       "image": "images/tagatame/sirius/present-main.png",
-      "thumbPosition": "40％ -20％"
+      "thumbPosition": "center"
     },
     {
       "id": "raven",
@@ -38,7 +38,7 @@
       "position": "情報班",
       "lead": "社畜兼カフェイン中毒者",
       "image": "images/tagatame/raven/present-main.png",
-      "thumbPosition": "50％ -20％"
+      "thumbPosition": "center"
     },
     {
       "id": "chronos",
@@ -48,7 +48,7 @@
       "position": "若頭",
       "lead": "無感情なボスの右腕",
       "image": "images/tagatame/chronos/present-main.png",
-      "thumbPosition": "1％ 1％"
+      "thumbPosition": "center"
     },
     {
       "id": "veil",
@@ -58,7 +58,7 @@
       "position": "相談役",
       "lead": "狂信的な腹黒紳士",
       "image": "images/tagatame/veiru/present-main.png",
-      "thumbPosition": "1％ 1％"
+      "thumbPosition": "center"
     },
     {
       "id": "mercia",
