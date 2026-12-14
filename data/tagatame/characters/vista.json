@@ -1,1 +1,105 @@
-
+{
+  "defaultTimeline": "present",
+  "common": {
+    "identification": [
+      {"key": "name", "en": "NAME", "ja": "名前", "value": "ヴィスタ"},
+      {"key": "age", "en": "AGE", "ja": "年齢", "value": "28歳"},
+      {"key": "gender", "en": "GENDER", "ja": "性別", "value": "男性"},
+      {"key": "birthday", "en": "BIRTHDAY", "ja": "誕生日", "value": "8月18日"},
+      {"key": "height", "en": "HEIGHT", "ja": "身長", "value": "178cm"},
+      {"key": "weight", "en": "WEIGHT", "ja": "体重", "value": "54kg"}
+    ],
+    "organization": [
+      {"key": "affiliation", "en": "AFFILIATION", "ja": "所属", "value": "ジェネシス"},
+      {"key": "position", "en": "POSITION", "ja": "役職・立場", "value": "能力研究担当"},
+      {"key": "occupation", "en": "OCCUPATION", "ja": "職業", "value": "研究員"}
+    ],
+    "personal": [
+      {"key": "first_person", "en": "FIRST PERSON", "ja": "一人称", "type": "card", "value": "ボク"},
+      {"key": "second_person", "en": "SECOND PERSON", "ja": "二人称", "type": "card", "value": "君、お前"},
+      {"key": "blood_type", "en": "BLOOD TYPE", "ja": "血液型", "type": "card", "value": "A型"},
+      {"key": "likes", "en": "LIKES", "ja": "好きなもの", "type": "card", "value": "優位"},
+      {"key": "voice", "en": "VOICE / SPEECH", "ja": "口調", "type": "text", "value": "〜でしょ、〜だろ！（不安定）"},
+      {"key": "dislikes", "en": "DISLIKES", "ja": "嫌いなもの", "type": "text", "value": "無価値"},
+      {"key": "appearance", "en": "APPEARANCE", "ja": "外見", "type": "text", "value": "薄い紫色の髪、ウェーブのかかった無造作なロングヘア、紫色の髪、眼鏡、黒のＴシャツ、白衣、灰色のスラックス、黒の革靴"},
+      {
+        "key": "relationships",
+        "type": "relations",
+        "en": "RELATIONSHIPS",
+        "ja": "関係性",
+        "rows": [
+          {"key": "fenia", "target": "フェニア", "value": "融通が効かない奴。"},
+          {"key": "loki", "target": "ロキ", "value": "何を考えているのか分からない奴。"},
+          {"key": "sera", "target": "セラ", "value": "頭の悪い美人。"},
+          {"key": "regulus", "target": "レグルス", "value": "自分の才能を認めてくれる理解者。"}
+        ]
+      }
+    ],
+    "special": [
+      {"key": "ability_name", "en": "ABILITY NAME", "ja": "能力名", "type": "title", "value": "分析"},
+      {"key": "ability_type", "en": "TYPE", "ja": "分類・系統", "type": "card", "value": "自然発生型"},
+      {"key": "overview", "en": "OVERVIEW", "ja": "概要", "type": "text", "value": "視界内にある物体の構造と性質を瞬時に解析できる能力。"}
+    ],
+    "documents": [
+      {"key": "personality", "en": "PERSONALITY", "ja": "性格と人物像", "text": "自罰的で自己肯定感が極端に低い癖にプライドはエベレスト級に高い。自分の価値を証明する事に固執し、自分を否定されると子供のように癇癪を起こす。自尊心を保つために弱者を虐めて優位に立ちたがる。天才だが捻くれ者で、薄っすら全員を見下している。"},
+      {"key": "background", "en": "BACKGROUND", "ja": "過去と生い立ち", "text": "家族全員が優秀の中、自分だけは思うように成績が振るわず落ちこぼれとして扱われ続けてきた。医者になれるほどの医学知識量は持ち合わせていなかったが、能力も相まって対象を分析する力には長けていたのでジェネシスへと就職した（家族から見放されているので実質絶縁状態）。"},
+      {"key": "relationships", "en": "RELATIONSHIPS", "ja": "人物関係"},
+      {"key": "episodes", "en": "EPISODES", "ja": "エピソードと逸話"},
+      {"key": "other", "en": "OTHER", "ja": "その他", "text": "自分の才能を理解してくれているレグルスに心酔していて、レグルスに利用されているとは気づいていない。"}
+    ]
+  },
+  "timelines": [
+    {
+      "id": "present",
+      "label": "現在",
+      "override": {
+        "images": {
+          "main": "images/tagatame/vista/present-main.png",
+          "gallery": [
+            {"category": "PORTRAIT", "file": "images/tagatame/vista/present-main.png"}
+          ]
+        }
+      }
+    },
+    {
+      "id": "next",
+      "label": "転生後（来世）",
+      "override": {
+        "identification": [
+          {"key": "name", "value": "紫宮理玖"},
+          {"key": "age", "value": "18歳"}
+        ],
+        "organization": [
+          {"key": "affiliation", "value": "東雲高等学校"},
+          {"key": "position", "value": "生徒会会計担当"},
+          {"key": "occupation", "value": "高校生"}
+        ],
+        "personal": [
+          {"key": "likes", "value": "存在価値"},
+          {"key": "dislikes", "value": "無価値"},
+          {"key": "appearance", "value": "薄い紫色の髪、ウェーブのかかった無造作なロングヘア、紫色の瞳、眼鏡、白いシャツ、薄い紫色のニットカーディガン、灰色のスラックス、茶色いローファー"},
+          {
+            "key": "relationships",
+            "rows": [
+              {"key": "fenia", "target": "紅蓮（今世のフェニア）", "value": "融通が利かない美人。いい奴。"},
+              {"key": "loki", "target": "慧（今世のロキ）", "value": "何を考えているか分からない美形。腹が立つ。"},
+              {"key": "regulus", "target": "癒医（今世のセラ）", "value": "うるさい美人。阿呆。嫌いじゃない。"},
+              {"key": "vista", "target": "蒼真（今世のレグルス）", "value": "自分の才能を正当に評価してくれる人。認められたい。"}
+            ]
+          }
+        ],
+        "documents": [
+          {"key": "personality", "text": "自罰的で自己肯定感が極端に低い癖にプライドはエベレスト級に高い。自分の価値を証明する事に固執し、自分を否定されると子供のように癇癪を起こす。自尊心を保つために弱者を虐めて優位に立ちたがる。天才だが捻くれ者で、薄っすら全員を見下している。"},
+          {"key": "background", "text": "レクイエムからの襲撃を受けた際、研究資料（自分の価値そのもの）を持って逃げようとしたが、そのタイムロスによりレクイエムの構成員達に追いつかれ、後ろから撃ち殺されて死亡。"},
+          {"key": "other", "text": "割と女性に耐性がない。"}
+        ],
+        "images": {
+          "main": "images/tagatame/vista/next-main.png",
+          "gallery": [
+            {"category": "PORTRAIT", "file": "images/tagatame/vista/next-main.png"}
+          ]
+        }
+      }
+    }
+  ]
+}
