@@ -88,7 +88,7 @@
       "position": "主任研究員",
       "lead": "レグルスの側近",
       "image": "images/tagatame/loki/present-main.png",
-      "thumbPosition": "center"
+      "thumbPosition": "50% 1%"
     },
     {
       "id": "sera",
@@ -108,7 +108,7 @@
       "position": "所長",
       "lead": "冷酷非道な支配者",
       "image": "images/tagatame/regulus/present-main.png",
-      "thumbPosition": "center"
+      "thumbPosition": "50% 1%"
     },
     {
       "id": "vista",
@@ -118,7 +118,7 @@
       "position": "能力研究担当",
       "lead": "情緒不安定な狂科学者",
       "image": "images/tagatame/vista/present-main.png",
-      "thumbPosition": "center"
+      "thumbPosition": "50% 1%"
     },
     {
       "id": "nero",
