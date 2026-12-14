@@ -1,1 +1,158 @@
-
+{
+  "defaultTimeline": "present",
+  "common": {
+    "identification": [
+      {"key": "name", "en": "NAME", "ja": "名前", "value": "クロノス"},
+      {"key": "age", "en": "AGE", "ja": "年齢", "value": "27歳"},
+      {"key": "gender", "en": "GENDER", "ja": "性別", "value": "男性"},
+      {"key": "birthday", "en": "BIRTHDAY", "ja": "誕生日", "value": "10月20日"},
+      {"key": "height", "en": "HEIGHT", "ja": "身長", "value": "188cm"},
+      {"key": "weight", "en": "WEIGHT", "ja": "体重", "value": "未定"}
+    ],
+    "organization": [
+      {"key": "affiliation", "en": "AFFILIATION", "ja": "所属", "value": "レクイエム"},
+      {"key": "position", "en": "POSITION", "ja": "役職・立場", "value": "若頭"},
+      {"key": "occupation", "en": "OCCUPATION", "ja": "職業", "value": "マフィア"}
+    ],
+    "personal": [
+      {"key": "first_person", "en": "FIRST PERSON", "ja": "一人称", "type": "card", "value": "俺"},
+      {"key": "second_person", "en": "SECOND PERSON", "ja": "二人称", "type": "card", "value": "あんた"},
+      {"key": "blood_type", "en": "BLOOD TYPE", "ja": "血液型", "type": "card", "value": "A型"},
+      {"key": "likes", "en": "LIKES", "ja": "好きなもの", "type": "card", "value": "猫"},
+      {"key": "voice", "en": "VOICE / SPEECH", "ja": "口調", "type": "text", "value": "〜だろ、〜か？（冷徹で無口）"},
+      {"key": "dislikes", "en": "DISLIKES", "ja": "嫌いなもの", "type": "text", "value": "ジェネシス"},
+      {"key": "appearance", "en": "APPEARANCE", "ja": "外見", "type": "text", "value": "紺色のオールバック、青い瞳、無表情、黒のタートルネック、チェーンネックレス、黒のロングコート、黒のスラックス、黒の革靴"},
+      {
+        "key": "relationships",
+        "type": "relations",
+        "en": "RELATIONSHIPS",
+        "ja": "関係性",
+        "rows": [
+          {"key": "ruin", "target": "ルイン", "value": "身の程を弁えずボスへ挑発的な態度を取る事が気に食わないものの、実力は確かなので信頼はしている。"},
+          {"key": "shade", "target": "シェイド", "value": "お互い無口だし気楽ではあるが、急にぶっ飛んだ事を言うのでそこだけどうにかしてほしい。"},
+          {"key": "sirius", "target": "シリウス", "value": "己を救ってくれた恩人、その感情を言葉にする事すら烏滸がましい(敬愛)。"},
+          {"key": "raven", "target": "レイヴン", "value": "仕事の出来る人間。"},
+          {"key": "veil", "target": "ヴェイル", "value": "自分はボスを警戒しているだけなのに時折敵視されるから地味に困る、話の分かる人間だから一応信頼している。"},
+          {"key": "mercia", "target": "メルシア", "value": "冷徹で理知的な医者、仕事の出来る人間なので評価している。"}
+        ]
+      }
+    ],
+    "special": [
+      {"key": "ability_name", "en": "ABILITY NAME", "ja": "能力名", "type": "title", "value": "時間の停止と逆行"},
+      {"key": "ability_type", "en": "TYPE", "ja": "分類・系統", "type": "card", "value": "人工埋込型"},
+      {"key": "overview", "en": "OVERVIEW", "ja": "概要", "type": "text", "value": "数分以内の時間の停止と逆行が可能、時を進める事はできない。あくまで世界全体の時間を操っているため、部分的な使用は原則不可。停止した時間の中で動けるのは自身だけであり、逆行する際も他者を巻き込む事はできない。"}
+    ],
+    "documents": [
+      {"key": "personality", "en": "PERSONALITY", "ja": "性格と人物像", "text": "計画的で誠実。ボスであるシリウスに絶対的な忠誠を掲げているが、それは心酔ではなくあくまで尊敬であり、彼の意思を全肯定するような真似はしない。根はお人好しのため、他メンバーの仕事をこっそり手伝ったりしている。"},
+      {"key": "background", "en": "BACKGROUND", "ja": "過去と生い立ち", "text": "ジェネシスの研究員に拉致されて、人工的に能力を付与する実験の被検体として扱われていたが、暴動時にシリウスに助けられた。"},
+      {"key": "relationships", "en": "RELATIONSHIPS", "ja": "人物関係"},
+      {"key": "episodes", "en": "EPISODES", "ja": "エピソードと逸話"},
+      {"key": "other", "en": "OTHER", "ja": "その他", "text": "シリウスの身勝手さを理解した上で、彼に最期まで着いていく事を決めていた。事前にシリウスから心中の件を聞かされた際も、それが妥当だと感じたため何も言わずただ従った。"}
+    ]
+  },
+  "timelines": [
+    {
+      "id": "past",
+      "label": "過去（8年前）",
+      "override": {
+        "identification": [
+          {"key": "age", "value": "19歳"},
+          {"key": "height", "value": "180cm"},
+          {"key": "weight", "value": "58kg"}
+        ],
+        "organization": [
+          {"key": "affiliation", "value": "ジェネシス"},
+          {"key": "position", "value": "実験体￤No.19"},
+          {"key": "occupation", "value": "無職"}
+        ],
+        "personal": [
+          {"key": "likes", "value": "分からない"},
+          {"key": "dislikes", "value": "ジェネシス"},
+          {"key": "appearance", "value": "深い紺色のショートヘア、青い瞳、無表情、病衣、手錠と首輪"},
+          {
+            "key": "relationships",
+            "rows": [
+              {"key": "ruin", "value": "危なっかしい奴。"},
+              {"key": "shade", "value": "自分より他人を優先する奴。"},
+              {"key": "sirius", "value": "理解不能な研究員。"},
+              {"key": "raven", "value": "静かだが周囲をよく見てる奴。"},
+              {"key": "veil", "value": "不安定な奴。密かに気にかけている。"},
+              {"key": "mercia", "value": "信用できる医者、ただし信頼はしていない。"}
+            ]
+          }
+        ],
+        "special": [
+          {"key": "overview", "value": "数分以内の時間の停止と逆行が可能。操作された時間軸の中を動けるのは自身だけであり、時間の停止も精々数十秒が限界。"}
+        ],
+        "documents": [
+          {"key": "personality", "text": "真面目で責任感が強く、周囲をよく見ている。怒りや不安を完全には隠せずとも、心だけは折らぬようにしている。計画的で誠実だが、根はお人好しで密かに他の実験体を気にかけている。"},
+          {"key": "background", "text": "ジェネシスの研究員に拉致されて、人工的に能力を付与する実験の被検体として扱われるようになった。"},
+          {"key": "other", "text": "実験が怖くても取り乱さず、恐怖や怒りを押し殺して耐える姿が印象的。しかしその内側では研究員への怒りや憎しみを蓄積していて、軽蔑の対象として認識している。"}
+        ],
+        "images": {
+          "main": "images/tagatame/chronos/past-main.png",
+          "gallery": [
+            {"category": "PORTRAIT", "file": "images/tagatame/chronos/past-main.png"}
+          ]
+        }
+      }
+    },
+    {
+      "id": "present",
+      "label": "現在",
+      "override": {
+        "images": {
+          "main": "images/tagatame/chronos/present-main.png",
+          "gallery": [
+            {"category": "PORTRAIT", "file": "images/tagatame/chronos/present-main.png"}
+          ]
+        }
+      }
+    },
+    {
+      "id": "next",
+      "label": "転生後（来世）",
+      "override": {
+        "identification": [
+          {"key": "name", "value": "九条玲司"},
+          {"key": "age", "value": "18歳"}
+        ],
+        "organization": [
+          {"key": "affiliation", "value": "黎明ヶ丘高等学校"},
+          {"key": "position", "value": "生徒会副会長"},
+          {"key": "occupation", "value": "高校生"}
+        ],
+        "personal": [
+          {"key": "likes", "value": "猫"},
+          {"key": "dislikes", "value": "騒がしい奴"},
+          {"key": "appearance", "value": "深い紺色のオールバック、青い瞳、無表情、白いシャツ、青いネクタイ、紺色のブレザー、灰色のスラックス、茶色のローファー"},
+          {
+            "key": "relationships",
+            "rows": [
+              {"key": "ruin", "target": "琉生（今世のルイン）", "value": "校則の範囲内で騒いでいる人間。犬みたいだなと薄っすら思ってる。"},
+              {"key": "shade", "target": "朔（今世のシェイド）", "value": "気楽な人間。急にぶっ飛んだ発言をされると反応に困る。"},
+              {"key": "sirius", "target": "一輝（今世のシリウス）", "value": "未だ前世の癖が抜けず忠誠を掲げている相手。友愛か敬愛か分からず時折一人で葛藤している。"},
+              {"key": "raven", "target": "零（今世のレイヴン）", "value": "仕事の出来る人間。自分の飲んだ缶ぐらい捨ててくれ。"},
+              {"key": "veil", "target": "紫苑（今世のヴェイル）", "value": "敵視されてる自覚はある。もう少し仲良くしたい。"},
+              {"key": "mercia", "target": "透（今世のメルシア）", "value": "冷徹で理知的。此奴は本当に前世と何も変わらない。"}
+            ]
+          }
+        ],
+        "special": [
+          {"key": "ability_type", "hidden": true}
+        ],
+        "documents": [
+          {"key": "personality", "text": "計画的で誠実。無感情に思われがちだが根はお人好しで密かに生徒会メンバーの仕事を手伝っている。前世の癖が未だ抜けず一輝に絶対的忠誠を掲げている。"},
+          {"key": "background", "text": "全世界のジェネシスを壊滅させた後、シリウスからの提案によりレクイエムメンバーと心中した。今世では学園生活をそれなりに楽しんでいる。"},
+          {"key": "other", "text": "特になし。"}
+        ],
+        "images": {
+          "main": "images/tagatame/chronos/next-main.png",
+          "gallery": [
+            {"category": "PORTRAIT", "file": "images/tagatame/chronos/next-main.png"}
+          ]
+        }
+      }
+    }
+  ]
+}
