@@ -1,0 +1,44 @@
+{
+  "common": {
+    "identification": [
+      {"key": "name", "en": "NAME", "ja": "名前", "value": "ネロ"},
+      {"key": "age", "en": "AGE", "ja": "年齢", "value": "24歳"},
+      {"key": "gender", "en": "GENDER", "ja": "性別", "value": "男性"},
+      {"key": "birthday", "en": "BIRTHDAY", "ja": "誕生日", "value": "8月5日"},
+      {"key": "height", "en": "HEIGHT", "ja": "身長", "value": "174cm"},
+      {"key": "weight", "en": "WEIGHT", "ja": "体重", "value": "54kg"}
+    ],
+    "organization": [
+      {"key": "affiliation", "en": "AFFILIATION", "ja": "所属", "value": "無所属"},
+      {"key": "position", "en": "POSITION", "ja": "役職・立場", "value": "第三陣営"},
+      {"key": "occupation", "en": "OCCUPATION", "ja": "職業", "value": "情報屋"}
+    ],
+    "personal": [
+      {"key": "first_person", "en": "FIRST PERSON", "ja": "一人称", "type": "card", "value": "ボク"},
+      {"key": "second_person", "en": "SECOND PERSON", "ja": "二人称", "type": "card", "value": "キミ"},
+      {"key": "blood_type", "en": "BLOOD TYPE", "ja": "血液型", "type": "card", "value": "O型"},
+      {"key": "likes", "en": "LIKES", "ja": "好きなもの", "type": "card", "value": "飴"},
+      {"key": "voice", "en": "VOICE / SPEECH", "ja": "口調", "type": "text", "value": "〜やん、〜やろ？（関西弁）"},
+      {"key": "dislikes", "en": "DISLIKES", "ja": "嫌いなもの", "type": "text", "value": "本名、過去、パクチー"},
+      {"key": "appearance", "en": "APPEARANCE", "ja": "外見", "type": "text", "value": "灰色のショートヘア、髪に一本だけ黒メッシュ、糸目（白い瞳）、右目が髪で隠れている、飄々とした笑み、モノクル、白いシャツ、黒いネクタイ、灰色のフード付きジャージ風アウター、黒スラックス、黒スニーカー、黒のハーフ・パーム・グローブ"}
+    ],
+    "special": [
+      {"key": "ability_name", "en": "ABILITY NAME", "ja": "能力名", "type": "title", "value": "視界内の情報の数値化"},
+      {"key": "ability_type", "en": "TYPE", "ja": "分類・系統", "type": "card", "value": "人工埋込型"},
+      {"key": "overview", "en": "OVERVIEW", "ja": "概要", "type": "text", "value": "視界内の情報を全て数値化できる。抽象的な情報を直接読み取る事は出来ないが具体的な情報であれば有機物無機物問わず数値化が可能。"}
+    ],
+    "documents": [
+      {"key": "personality", "en": "PERSONALITY", "ja": "性格と人物像", "text": "明るいお調子者で、ブラックジョークと悪戯が大好きなワンコ系。人付き合いが上手く基本的に優しい。軽薄そうに見えて面倒見が良い。嘘をついている時と本当の事を言っている時で口数や態度が変わらないので区別がつかない。秘匿主義で、本名等を聞かれると話を濁す。"},
+      {"key": "background", "en": "BACKGROUND", "ja": "過去と生い立ち", "text": "ジェネシスの研究施設で電気系能力を持つ実験体が暴走し、施設全体に電気系統の異常が発生した。それにより首輪を遠隔操作するシステムも一時的に機能しなくなり、実験体達が脱走を試みた。再拘束された者、殺された者、施設に取り残された者などもいたがネロは混乱に乗じて脱走できた。ジェネシスは実験体の存在そのものを公にできないため、事故を公表できず研究員側の事故として処理（ネロはジェネシス内部で死亡した実験体扱いになっている）。脱走後、正規の学歴も身元保証人も職歴もなく、表社会で働けばジェネシスに存在を把握される危険性もあると考えたため、社会に馴染まず日本各地を旅しながら情報屋として仕事をしている。"},
+      {"key": "relationships", "en": "RELATIONSHIPS", "ja": "人物関係"},
+      {"key": "episodes", "en": "EPISODES", "ja": "エピソードと逸話"},
+      {"key": "other", "en": "OTHER", "ja": "その他", "text": "非力だが柔軟性と俊敏性に優れている。反射神経と状況判断力が高い。正面から力で戦うタイプではなく、「当たらなければどうということはない」という戦い方をする。狭い場所を抜けたり相手の攻撃を躱したり地形を利用して逃げたりする事を得意とする。懐に様々な小道具を隠し持っていて、情報屋として必要なものを常備している。本名はノア、一人称は俺で本来は標準語を使用する（ノア＝ジェネシスに管理されていた過去の自分だから、ノアを捨ててネロと名乗る事で過去を切り離した）。"}
+    ],
+    "images": {
+      "main": "images/tagatame/nero/present-main.png",
+      "gallery": [
+        {"category": "PORTRAIT", "file": "images/tagatame/nero/present-main.png"}
+      ]
+    }
+  }
+}
