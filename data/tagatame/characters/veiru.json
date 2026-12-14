@@ -1,1 +1,158 @@
-
+{
+  "defaultTimeline": "present",
+  "common": {
+    "identification": [
+      {"key": "name", "en": "NAME", "ja": "名前", "value": "ヴェイル"},
+      {"key": "age", "en": "AGE", "ja": "年齢", "value": "28歳"},
+      {"key": "gender", "en": "GENDER", "ja": "性別", "value": "男性"},
+      {"key": "birthday", "en": "BIRTHDAY", "ja": "誕生日", "value": "5月24日"},
+      {"key": "height", "en": "HEIGHT", "ja": "身長", "value": "185cm"},
+      {"key": "weight", "en": "WEIGHT", "ja": "体重", "value": "未定"}
+    ],
+    "organization": [
+      {"key": "affiliation", "en": "AFFILIATION", "ja": "所属", "value": "レクイエム"},
+      {"key": "position", "en": "POSITION", "ja": "役職・立場", "value": "相談役"},
+      {"key": "occupation", "en": "OCCUPATION", "ja": "職業", "value": "マフィア"}
+    ],
+    "personal": [
+      {"key": "first_person", "en": "FIRST PERSON", "ja": "一人称", "type": "card", "value": "私"},
+      {"key": "second_person", "en": "SECOND PERSON", "ja": "二人称", "type": "card", "value": "あなた"},
+      {"key": "blood_type", "en": "BLOOD TYPE", "ja": "血液型", "type": "card", "value": "AB型"},
+      {"key": "likes", "en": "LIKES", "ja": "好きなもの", "type": "card", "value": "シリウス"},
+      {"key": "voice", "en": "VOICE / SPEECH", "ja": "口調", "type": "text", "value": "〜でしょうね、〜でしょうか？（丁寧）"},
+      {"key": "dislikes", "en": "DISLIKES", "ja": "嫌いなもの", "type": "text", "value": "シリウス以外"},
+      {"key": "appearance", "en": "APPEARANCE", "ja": "外見", "type": "text", "value": "深い紫色の髪、ウルフカット、藤色の瞳、紳士的な笑み、黒いシャツ、紫色のネクタイ、紫色のベスト、紫色のスーツ、黒のスラックス、黒の革靴、黒の革手袋"},
+      {
+        "key": "relationships",
+        "type": "relations",
+        "en": "RELATIONSHIPS",
+        "ja": "関係性",
+        "rows": [
+          {"key": "ruin", "target": "ルイン", "value": "五月蝿くて馬鹿で面倒な存在。彼よりも私の方がボスに相応しい。"},
+          {"key": "shade", "target": "シェイド", "value": "倫理観の欠落している純粋馬鹿。彼よりも私の方がボスに相応しい。"},
+          {"key": "sirius", "target": "シリウス", "value": "最初は綺麗事をほざく偽善者だと思っていたが、子供達を救いたいという気持ちが本心だったのも含め、彼の行動の根本は憧れていたジェネシスという組織の醜さを知った事による嫌悪と恨みであると見抜いてから心酔している。自分こそが彼の理解者に相応しいと本気で思っている。彼は自分を不幸のどん底から掬い上げてくれた神であり絶対的な存在。これは愛ではなく崇拝。彼のためなら何だってする。"},
+          {"key": "raven", "target": "レイヴン", "value": "作業中に値落ちしていて滑稽。彼よりも私の方がボスに相応しい。"},
+          {"key": "chronos", "target": "クロノス", "value": "一生相容れない存在。彼よりも私のほうがボスの右腕に相応しいに決まっている。"},
+          {"key": "mercia", "target": "メルシア", "value": "価値観や思想は嫌いじゃない。彼よりも私の方がボスを理解しているに決まっている。"}
+        ]
+      }
+    ],
+    "special": [
+      {"key": "ability_name", "en": "ABILITY NAME", "ja": "能力名", "type": "title", "value": "精神干渉"},
+      {"key": "ability_type", "en": "TYPE", "ja": "分類・系統", "type": "card", "value": "人工埋込型"},
+      {"key": "overview", "en": "OVERVIEW", "ja": "概要", "type": "text", "value": "他者の精神の鎮静化や崩壊等が可能。常に他者の心を読み、相手の本質を見極めようとしている。"}
+    ],
+    "documents": [
+      {"key": "personality", "en": "PERSONALITY", "ja": "性格と人物像", "text": "表面上は温厚で紳士的な人間だが、ジェネシスで実験体として利用されてきた過去から人間不信で他者を軽蔑している。ただしシリウスだけは例外で、自分が彼の唯一の理解者だと本気で思っている。"},
+      {"key": "background", "en": "BACKGROUND", "ja": "過去と生い立ち", "text": "ジェネシスの研究員に拉致されて、人工的に能力を付与する実験の被検体として扱われていたが、暴動時にシリウスに助けられた。"},
+      {"key": "relationships", "en": "RELATIONSHIPS", "ja": "人物関係"},
+      {"key": "episodes", "en": "EPISODES", "ja": "エピソードと逸話"},
+      {"key": "other", "en": "OTHER", "ja": "その他", "text": "ヴェイルの崇拝しているシリウスは、カリスマ性を持ち皆を導くシリウスであり、根本の身勝手な理想主義者のシリウスは見ていない。シリウスは自身を神扱いされる事をあまり好んでいないが、ヴェイルはそれに気づいていない。本当はメルシアの方がシリウスを理解している事も認めていない。"}
+    ]
+  },
+  "timelines": [
+    {
+      "id": "past",
+      "label": "過去（8年前）",
+      "override": {
+        "identification": [
+          {"key": "age", "value": "20歳"},
+          {"key": "height", "value": "181cm"},
+          {"key": "weight", "value": "58kg"}
+        ],
+        "organization": [
+          {"key": "affiliation", "value": "ジェネシス"},
+          {"key": "position", "value": "実験体￤No.20"},
+          {"key": "occupation", "value": "無職"}
+        ],
+        "personal": [
+          {"key": "likes", "value": "無し"},
+          {"key": "dislikes", "value": "ジェネシス"},
+          {"key": "appearance", "value": "深い紫色の無造作なロングヘア、藤色の瞳、怯えた表情、病衣、手錠と首輪"},
+          {
+            "key": "relationships",
+            "rows": [
+              {"key": "ruin", "value": "うるさい奴。感情をむき出しにできる彼に僅かな羨望もある。"},
+              {"key": "shade", "value": "善人ぶってる奴。善意が本心と分かるが何故そんな事をするのか理解できず嫌悪してる。"},
+              {"key": "sirius", "value": "この人だけは何か違う。彼の目的を理解しているが積極的には関わらない。"},
+              {"key": "raven", "value": "何を考えているか隠そうとする奴。"},
+              {"key": "chronos", "value": "真面目で鬱陶しい奴。自分を殺してまで実験に耐える必要性が分からない。"},
+              {"key": "mercia", "value": "自分の感情を殺している人。彼の心の葛藤を知っているからこそ嫌悪してる。"}
+            ]
+          }
+        ],
+        "special": [
+          {"key": "overview", "value": "精神の鎮静化や崩壊等が可能だが、情緒が不安定であるが故に能力の制御が不得意で、常に他者の心が流れ込んできてしまう。"}
+        ],
+        "documents": [
+          {"key": "personality", "text": "感情の起伏が激しく、精神的に非常に脆い。人との距離感も上手く取れないし、距離を縮められそうになると拒絶する。人間不信で他者を軽蔑しているのは防衛反応の延長線。"},
+          {"key": "background", "text": "ジェネシスの研究員に拉致されて、人工的に能力を付与する実験の被検体として扱われるようになった。"},
+          {"key": "other", "text": "他人の感情と思考が絶えず流れ込むため研究員の醜悪な感情や他の実験体の恐怖まで受け取ってしまう。実験という概念そのものがトラウマとなっているので、実験に呼ばれるだけでパニックを起こし激しく取り乱す。"}
+        ],
+        "images": {
+          "main": "images/tagatame/veiru/past-main.png",
+          "gallery": [
+            {"category": "PORTRAIT", "file": "images/tagatame/veiru/past-main.png"}
+          ]
+        }
+      }
+    },
+    {
+      "id": "present",
+      "label": "現在",
+      "override": {
+        "images": {
+          "main": "images/tagatame/veiru/present-main.png",
+          "gallery": [
+            {"category": "PORTRAIT", "file": "images/tagatame/veiru/present-main.png"}
+          ]
+        }
+      }
+    },
+    {
+      "id": "next",
+      "label": "転生後（来世）",
+      "override": {
+        "identification": [
+          {"key": "name", "value": "藤宮紫苑"},
+          {"key": "age", "value": "18歳"}
+        ],
+        "organization": [
+          {"key": "affiliation", "value": "黎明ヶ丘高等学校"},
+          {"key": "position", "value": "生徒会渉外担当"},
+          {"key": "occupation", "value": "高校生"}
+        ],
+        "personal": [
+          {"key": "likes", "value": "シリウス"},
+          {"key": "dislikes", "value": "シリウス以外"},
+          {"key": "appearance", "value": "深い紫色の髪、ウルフカット、藤色の瞳、紳士的な笑み、白いシャツ、紫色のネクタイ、紫色のベスト、紫色のブレザー、灰色のスラックス、茶色のローファー"},
+          {
+            "key": "relationships",
+            "rows": [
+              {"key": "ruin", "target": "琉生（今世のルイン）", "value": "犬。"},
+              {"key": "shade", "target": "朔（今世のシェイド）", "value": "天然馬鹿。"},
+              {"key": "sirius", "target": "一輝（今世のシリウス）", "value": "私の神様。"},
+              {"key": "raven", "target": "零（今世のレイヴン）", "value": "社畜。"},
+              {"key": "chronos", "target": "玲司（今世のクロノス）", "value": "邪魔。"},
+              {"key": "mercia", "target": "透（今世のメルシア）", "value": "無関心。"}
+            ]
+          }
+        ],
+        "special": [
+          {"key": "ability_type", "hidden": true}
+        ],
+        "documents": [
+          {"key": "personality", "text": "表面上は温厚で紳士的な人間。ただし前世と変わらずシリウス（一輝）を崇拝していて、自分が彼の唯一の理解者だと本気で思っている。人間不信で一輝以外を軽蔑している。"},
+          {"key": "background", "text": "全世界のジェネシスを壊滅させた後、シリウスからの提案によりレクイエムメンバーと心中した。今世では学園生活を楽しんでいる（ように見えるだけで事実かは不明）。"},
+          {"key": "other", "text": "彼が崇拝しているのはあくまでシリウスという存在であり、今世では一輝を見ているように見えてシリウスしか見ていない。"}
+        ],
+        "images": {
+          "main": "images/tagatame/veiru/next-main.png",
+          "gallery": [
+            {"category": "PORTRAIT", "file": "images/tagatame/veiru/next-main.png"}
+          ]
+        }
+      }
+    }
+  ]
+}
