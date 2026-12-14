@@ -1,1 +1,158 @@
-
+{
+  "defaultTimeline": "present",
+  "common": {
+    "identification": [
+      {"key": "name", "en": "NAME", "ja": "名前", "value": "メルシア"},
+      {"key": "age", "en": "AGE", "ja": "年齢", "value": "29歳"},
+      {"key": "gender", "en": "GENDER", "ja": "性別", "value": "男性"},
+      {"key": "birthday", "en": "BIRTHDAY", "ja": "誕生日", "value": "6月3日"},
+      {"key": "height", "en": "HEIGHT", "ja": "身長", "value": "187cm"},
+      {"key": "weight", "en": "WEIGHT", "ja": "体重", "value": "未定"}
+    ],
+    "organization": [
+      {"key": "affiliation", "en": "AFFILIATION", "ja": "所属", "value": "レクイエム"},
+      {"key": "position", "en": "POSITION", "ja": "役職・立場", "value": "医療班"},
+      {"key": "occupation", "en": "OCCUPATION", "ja": "職業", "value": "マフィア"}
+    ],
+    "personal": [
+      {"key": "first_person", "en": "FIRST PERSON", "ja": "一人称", "type": "card", "value": "私"},
+      {"key": "second_person", "en": "SECOND PERSON", "ja": "二人称", "type": "card", "value": "貴方"},
+      {"key": "blood_type", "en": "BLOOD TYPE", "ja": "血液型", "type": "card", "value": "A型"},
+      {"key": "likes", "en": "LIKES", "ja": "好きなもの", "type": "card", "value": "知性"},
+      {"key": "voice", "en": "VOICE / SPEECH", "ja": "口調", "type": "text", "value": "〜ですね、〜ですか？（毒舌）"},
+      {"key": "dislikes", "en": "DISLIKES", "ja": "嫌いなもの", "type": "text", "value": "非合理"},
+      {"key": "appearance", "en": "APPEARANCE", "ja": "外見", "type": "text", "value": "銀髪のロングストレートヘア、片目が髪で隠れている、白い睫毛、白い瞳、吊り目、垂れ眉、無表情、黒のタートルネック、白衣、灰色のスラックス、黒のヒール靴、黒ネイル"},
+      {
+        "key": "relationships",
+        "type": "relations",
+        "en": "RELATIONSHIPS",
+        "ja": "関係性",
+        "rows": [
+          {"key": "ruin", "target": "ルイン", "value": "どんな任務でも完遂する面は感心しているが、他者への配慮を一切考えず自分勝手な態度を取るのは規律を乱すので大人しくしていてほしい。"},
+          {"key": "shade", "target": "シェイド", "value": "仕事は出来る人だが、教育不足故か所々抜けている傾向にある。"},
+          {"key": "sirius", "target": "シリウス", "value": "圧倒的知性とカリスマ性は評価しているが、知的好奇心と探究心が足を引っ張り計画も立てずに突っ走って周りを置いて行ってしまう子供っぽさはどうにかしてほしい、世話の焼ける人だと思う。"},
+          {"key": "raven", "target": "レイヴン", "value": "頭の良さは評価しているし信頼しているがエナドリを自室に放置しておくだらしなさは改善してほしいと思っている。"},
+          {"key": "chronos", "target": "クロノス", "value": "能力と精神力は評価しているし慕っている、ビジネスパートナーという意味で気が合う人だと思う。"},
+          {"key": "mercia", "target": "メルシア", "value": "価値観や思想は嫌いじゃないが、いつも微笑んでいる姿がシリウスと似ているので何とも言えない気分になる、シリウスに心酔するのは構わないがそれで視野が狭くなっているのはどうにかしてほしい。"}
+        ]
+      }
+    ],
+    "special": [
+      {"key": "ability_name", "en": "ABILITY NAME", "ja": "能力名", "type": "title", "value": "触れた対象の治療"},
+      {"key": "ability_type", "en": "TYPE", "ja": "分類・系統", "type": "card", "value": "人工埋込型"},
+      {"key": "overview", "en": "OVERVIEW", "ja": "概要", "type": "text", "value": "触れた対象の治療が可能。欠損すら修復可能だが、重症の治療は負荷がかかるため、軽症は能力を使用せずに医療器具のみで治療する。"}
+    ],
+    "documents": [
+      {"key": "personality", "en": "PERSONALITY", "ja": "性格と人物像", "text": "冷静沈着な合理主義者。常に状況を客観的に判断し必要とあれば相手を正論で淡々と追い詰める。根は優しい一面もあるが本人は認めていない。"},
+      {"key": "background", "en": "BACKGROUND", "ja": "過去と生い立ち", "text": "実験体として扱われていた当時の彼は研究員達に抵抗する事が非合理的な行為だと判断しどんなに酷い仕打ちを受けても従っていた。従順な実験体だと研究員達に判断された彼は研究員へと昇格させられたが、あくまで元実験体なため首輪は着用させられていたし自由行動も基本的に禁止されていた。ジェネシスの研究員たちからの指示で研究員に昇格した後の彼は実験体達が限界を迎えても治療を施し訓練を継続させる為の医療班として配属されていた。(いくら命令で逆らえなかったとはいえ実験体達が治療に怯える表情は今でも覚えている)。治療しなければ実験体達は死ぬ、だが治療すればまた過酷な訓練を実験体達は強制される。罪悪感を押し殺していくうちに感情が希薄化した。その当時から、研究員であるシリウスとの関わりはあった。シリウスから暴動計画を提案されメルシアにも協力してほしいと頼まれたが「そんな計画性の無い無謀な愚行は犯したくありません」とあっさり断った。(他の研究員たちには報告しなかった)暴動時、無計画であまりにも自己中心的なシリウスに対して「私が手を貸せば彼の計画は深謀になる」と判断し共に歩む事を選んだ。"},
+      {"key": "relationships", "en": "RELATIONSHIPS", "ja": "人物関係"},
+      {"key": "episodes", "en": "EPISODES", "ja": "エピソードと逸話"},
+      {"key": "other", "en": "OTHER", "ja": "その他", "text": "自身を謙り相手への敬意を表す謙譲語を主に用いるが、彼の言動は常に薄っすらと他人を見下している（知性ある者は慕う）。"}
+    ]
+  },
+  "timelines": [
+    {
+      "id": "past",
+      "label": "過去（8年前）",
+      "override": {
+        "identification": [
+          {"key": "age", "value": "21歳"},
+          {"key": "height", "value": "184cm"},
+          {"key": "weight", "value": "不明"}
+        ],
+        "organization": [
+          {"key": "affiliation", "value": "ジェネシス"},
+          {"key": "position", "value": "元実験体"},
+          {"key": "occupation", "value": "研究員"}
+        ],
+        "personal": [
+          {"key": "likes", "value": "知性"},
+          {"key": "dislikes", "value": "非合理"},
+          {"key": "appearance", "value": "銀髪のロングストレートヘア、白い睫毛、白い瞳、吊り目、垂れ眉、無表情、黒のTシャツ、白衣、灰色のスラックス、黒のヒール靴、首輪"},
+          {
+            "key": "relationships",
+            "rows": [
+              {"key": "ruin", "value": "非常に反抗的な子。反抗心を愚かとは思っていない。"},
+              {"key": "shade", "value": "優しい子。この場所では生きづらいと思う。"},
+              {"key": "sirius", "value": "馬鹿で無謀で幼稚で自分勝手な人。でも放っておけない。"},
+              {"key": "raven", "value": "静かな子。自分の状態を正確に理解してる。"},
+              {"key": "chronos", "value": "責任感が強すぎる子。自己犠牲の癖を見抜いているからこそ自分と同じようになるのではと危惧してる。"},
+              {"key": "veil", "value": "最も危険な状態にある子。治療だけではどうにもならない。"}
+            ]
+          }
+        ],
+        "special": [
+          {"key": "overview", "value": "触れた対象の治療が可能。欠損すら修復可能だが、重症の治療は負荷がかかる。"}
+        ],
+        "documents": [
+          {"key": "personality", "text": "冷静沈着な合理主義者。理知的ではあるが、実験体を見捨てきれない優しさが内側に残っている。"},
+          {"key": "background", "text": "元実験体。研究員達に抵抗する事を非合理と判断し全てを受け入れていたところ、従順な実験体と研究員達に判断され研究員へと昇格した（他研究員達からの指示で実験体達が限界を迎えても治療を施し訓練を継続させる為の医療班に所属)。治療しなければ実験体達は死ぬが、治療すればまた過酷な訓練を実験体達は強制される事への罪悪感を押し殺していくうちに感情が希薄化した。"},
+          {"key": "other", "text": "実験体達を識別番号で呼ぶ（情が移らぬように）。シリウスの計画に気づいている唯一の人物（本当は自分も実験体を救いたいから計画を止めず見て見ぬふりをするがシリウスが無謀な行動をしそうになれば止める）。"}
+        ],
+        "images": {
+          "main": "images/tagatame/mercia/past-main.png",
+          "gallery": [
+            {"category": "PORTRAIT", "file": "images/tagatame/mercia/past-main.png"}
+          ]
+        }
+      }
+    },
+    {
+      "id": "present",
+      "label": "現在",
+      "override": {
+        "images": {
+          "main": "images/tagatame/mercia/present-main.png",
+          "gallery": [
+            {"category": "PORTRAIT", "file": "images/tagatame/mercia/present-main.png"}
+          ]
+        }
+      }
+    },
+    {
+      "id": "next",
+      "label": "転生後（来世）",
+      "override": {
+        "identification": [
+          {"key": "name", "value": "白鷺透"},
+          {"key": "age", "value": "18歳"}
+        ],
+        "organization": [
+          {"key": "affiliation", "value": "黎明ヶ丘高等学校"},
+          {"key": "position", "value": "生徒会書記"},
+          {"key": "occupation", "value": "高校生"}
+        ],
+        "personal": [
+          {"key": "likes", "value": "知性"},
+          {"key": "dislikes", "value": "非合理"},
+          {"key": "appearance", "value": "銀髪のロングストレートヘア、片目が髪で隠れている、白い睫毛に白い瞳、吊り目、垂れ眉、無表情、白いシャツ、灰色のニットカーディガン、黒いスラックス、茶色いローファー"},
+          {
+            "key": "relationships",
+            "rows": [
+              {"key": "ruin", "target": "琉生（今世のルイン）", "value": "馬と鹿のハイブリッド。"},
+              {"key": "shade", "target": "朔（今世のシェイド）", "value": "色々と抜けている人。"},
+              {"key": "sirius", "target": "一輝（今世のシリウス）", "value": "世話の焼ける人。無邪気な子供。"},
+              {"key": "raven", "target": "零（今世のレイヴン）", "value": "空き缶の清掃はしてほしい。"},
+              {"key": "chronos", "target": "玲司（今世のクロノス）", "value": "慕っている。気が合う。"},
+              {"key": "veil", "target": "紫苑（今世のヴェイル）", "value": "価値観や思想は嫌いじゃない。一輝の狂信者。"}
+            ]
+          }
+        ],
+        "special": [
+          {"key": "ability_type", "hidden": true}
+        ],
+        "documents": [
+          {"key": "personality", "text": "冷静沈着な合理主義者。理知的で論理的だが時折根の優しさが顔を覗かせる。実は紫苑以上に一輝を理解している。"},
+          {"key": "background", "text": "全世界のジェネシスを壊滅させた後、シリウスからの提案によりレクイエムメンバーと心中した。今世では学園生活を密かに楽しんでいる。"},
+          {"key": "other", "text": "前世で喫煙者だったため、煙草を吸えないのが妙に落ち着かない。"}
+        ],
+        "images": {
+          "main": "images/tagatame/mercia/next-main.png",
+          "gallery": [
+            {"category": "PORTRAIT", "file": "images/tagatame/mercia/next-main.png"}
+          ]
+        }
+      }
+    }
+  ]
+}
