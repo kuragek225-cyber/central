@@ -3,7 +3,7 @@
   "common": {
     "identification": [
       {"key": "name", "en": "NAME", "ja": "名前", "value": "セラ"},
-      {"key": "age", "en": "AGE", "ja": "年齢", "value": "自称の18歳"},
+      {"key": "age", "en": "AGE", "ja": "年齢", "value": "自称18歳"},
       {"key": "gender", "en": "GENDER", "ja": "性別", "value": "女性"},
       {"key": "birthday", "en": "BIRTHDAY", "ja": "誕生日", "value": "6月8日"},
       {"key": "height", "en": "HEIGHT", "ja": "身長", "value": "168cm"},
@@ -18,7 +18,7 @@
       {"key": "first_person", "en": "FIRST PERSON", "ja": "一人称", "type": "card", "value": "私"},
       {"key": "second_person", "en": "SECOND PERSON", "ja": "二人称", "type": "card", "value": "君"},
       {"key": "blood_type", "en": "BLOOD TYPE", "ja": "血液型", "type": "card", "value": "A型"},
-      {"key": "likes", "en": "LIKES", "ja": "好きなもの", "type": "card", "value": "美形"},
+      {"key": "likes", "en": "LIKES", "ja": "好きなもの", "type": "card", "value": "美男美女"},
       {"key": "voice", "en": "VOICE / SPEECH", "ja": "口調", "type": "text", "value": "〜じゃね？、〜じゃん！（予測不能）"},
       {"key": "dislikes", "en": "DISLIKES", "ja": "嫌いなもの", "type": "text", "value": "無い物ねだり"},
       {"key": "appearance", "en": "APPEARANCE", "ja": "外見", "type": "text", "value": "白髪のロングストレートヘア、毛先は緑色のグラデーション、試験管の形を模した二本のヘアピン、緑色の瞳、無邪気な笑み、モノクル、白いショート丈のシャツ、緑色のネクタイ、着崩した黒のジャケット、緑色のチョーカー、緑色のスカート、ガーターベルト、白い靴下、茶色いローファー、腰にはポーチや試験管"},
@@ -28,8 +28,8 @@
         "en": "RELATIONSHIPS",
         "ja": "関係性",
         "rows": [
-          {"key": "loki", "target": "ロキ", "value": "気軽に絡めるし話しやすい美形。"},
           {"key": "fenia", "target": "フェニア", "value": "大好きな女友達。美人。"},
+          {"key": "loki", "target": "ロキ", "value": "気軽に絡めるし話しやすい美形。"},
           {"key": "regulus", "target": "レグルス", "value": "愛する人。私の唯一。"},
           {"key": "vista", "target": "ヴィスタ", "value": "顔が好みの美形。"}
         ]
@@ -81,17 +81,20 @@
           {
             "key": "relationships",
             "rows": [
-              {"key": "fenia", "target": "紅蓮（今世のフェニア）", "value": "親友。とっても可愛い女の子。大好き。"},
+              {"key": "fenia", "target": "紅炎（今世のフェニア）", "value": "親友。とっても可愛い女の子。大好き。"},
               {"key": "loki", "target": "慧（今世のロキ）", "value": "話を聞いてくれる便利なイケメン。好き。"},
               {"key": "regulus", "target": "蒼真（今世のレグルス）", "value": "愛してるよ。"},
               {"key": "vista", "target": "理玖（今世のヴィスタ）", "value": "顔は良いが面倒くさい。好き。"}
             ]
           }
         ],
+        "special": [
+          {"key": "ability_type", "hidden": true}
+        ],
         "documents": [
           {"key": "personality", "text": "天真爛漫なナルシストでハイテンションなお転婆ガール。極度の面食いで阿呆っぽい言動が多いが、実は常に冷静で物事を冷めた目で見ている。突然笑顔で物騒な事を言い出したかと思えば真顔になって淡々と話し始めたりもする。極度のマゾヒストであると同時に愛される事に優越感を感じるサディスト。よくボケるしよくツッコむ。自称完璧美少女だが倫理観が欠落していて、何の躊躇いもなく下ネタを言うオタク気質なメンヘラ。世界中の人間に愛されたいという渇望を内に秘めているが、心から愛しているのは蒼真だけ。"},
           {"key": "background", "text": "レクイエムからの襲撃を受けた際、レグルスが自分達を置いて逃げようとしている事に気づき必死に引き留めようとした。それを邪魔に感じたレグルスは、セラに能力を発動し、セラの能力を暴走させる事でセラを殺害した（セラの身体が過剰に細胞活性され身体が保たずに破裂）。"},
-          {"key": "other", "text": "前世で蒼真に殺された事は気にしていないフリをしている。未だ蒼真を愛しているし猛アタック中。"}
+          {"key": "other","text":"前世で蒼真に殺された事は気にしていないフリをしている。未だ蒼真を愛しているし猛アタック中。"}
         ],
         "images": {
           "main": "images/tagatame/sera/next-main.png",
