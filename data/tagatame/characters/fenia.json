@@ -1,1 +1,105 @@
-
+{
+  "defaultTimeline": "present",
+  "common": {
+    "identification": [
+      {"key": "name", "en": "NAME", "ja": "名前", "value": "フェニア"},
+      {"key": "age", "en": "AGE", "ja": "年齢", "value": "不明（不死）"},
+      {"key": "gender", "en": "GENDER", "ja": "性別", "value": "女性"},
+      {"key": "birthday", "en": "BIRTHDAY", "ja": "誕生日", "value": "2月10日"},
+      {"key": "height", "en": "HEIGHT", "ja": "身長", "value": "172cm"},
+      {"key": "weight", "en": "WEIGHT", "ja": "体重", "value": "51kg"}
+    ],
+    "organization": [
+      {"key": "affiliation", "en": "AFFILIATION", "ja": "所属", "value": "ジェネシス"},
+      {"key": "position", "en": "POSITION", "ja": "役職・立場", "value": "実験管理担当"},
+      {"key": "occupation", "en": "OCCUPATION", "ja": "職業", "value": "研究員"}
+    ],
+    "personal": [
+      {"key": "first_person", "en": "FIRST PERSON", "ja": "一人称", "type": "card", "value": "私"},
+      {"key": "second_person", "en": "SECOND PERSON", "ja": "二人称", "type": "card", "value": "貴方"},
+      {"key": "blood_type", "en": "BLOOD TYPE", "ja": "血液型", "type": "card", "value": "A型"},
+      {"key": "likes", "en": "LIKES", "ja": "好きなもの", "type": "card", "value": "分からない"},
+      {"key": "voice", "en": "VOICE / SPEECH", "ja": "口調", "type": "text", "value": "〜のね、〜でしょ（凛々しい）"},
+      {"key": "dislikes", "en": "DISLIKES", "ja": "嫌いなもの", "type": "text", "value": "分からない"},
+      {"key": "appearance", "en": "APPEARANCE", "ja": "外見", "type": "text", "value": "黒い髪、毛先は赤色のグラデーション、高めのポニーテール、赤い紐リボンの髪留め、赤い瞳、無表情、白いTシャツ、黒と赤を基調としたフード付きの和風なジャケット、赤いスカート、ガーターベルト、黒い靴下、赤いヒール"},
+      {
+        "key": "relationships",
+        "type": "relations",
+        "en": "RELATIONSHIPS",
+        "ja": "関係性",
+        "rows": [
+          {"key": "loki", "target": "ロキ", "value": "気が利いてて話しやすい仕事仲間。"},
+          {"key": "sera", "target": "セラ", "value": "騒がしいけど大切な友人。"},
+          {"key": "regulus", "target": "レグルス", "value": "怖い人。逆らう気はない。"},
+          {"key": "vista", "target": "ヴィスタ", "value": "面倒だけど放っておけない仲間。"}
+        ]
+      }
+    ],
+    "special": [
+      {"key": "ability_name", "en": "ABILITY NAME", "ja": "能力名", "type": "title", "value": "不死鳥"},
+      {"key": "ability_type", "en": "TYPE", "ja": "分類・系統", "type": "card", "value": "人工埋込型"},
+      {"key": "overview", "en": "OVERVIEW", "ja": "概要", "type": "text", "value": "どんな攻撃を受けても瞬時に肉体が再生する不死性を持つ。また、紅蓮の炎を操り汎用性が非常に高い。"}
+    ],
+    "documents": [
+      {"key": "personality", "en": "PERSONALITY", "ja": "性格と人物像", "text": "冷静沈着で自分に無頓着。倫理観が欠落しているのではなく天然気味で、本人にはその自覚が薄い。自分を殺せる能力者を探し続けていて、極稀に感情的になると声を荒げる。"},
+      {"key": "background", "en": "BACKGROUND", "ja": "過去と生い立ち", "text": "元実験体。人工的に能力を投与された事により死ぬ事すらできなくなってしまった。訓練を受け入れ続けた結果メルシアと同様研究員へと昇格した。自身の能力は強力なため研究所から逃げるという選択肢もあったが、逃げたとて自分が死ねない事を分かっているので逃げるつもりはない。"},
+      {"key": "relationships", "en": "RELATIONSHIPS", "ja": "人物関係"},
+      {"key": "episodes", "en": "EPISODES", "ja": "エピソードと逸話"},
+      {"key": "other", "en": "OTHER", "ja": "その他", "text": "ジェネシスに留まり続ければ、いつか自分を殺せる能力者が現れるかもしれないという微かな希望を抱いている。実験体達を道具として扱う事への罪悪感があるからこそ管理不足で死ぬ子を増やしたくなくて健康管理を欠かさない（ただし、実験体に接する時は感情を介さず義務的に接し、攻撃されてもどうせ死ねないという理由から無抵抗）。シリウスについて話には聞いているが面識はない（能力を無効化出来るなら自分を殺せるかもしれないし興味はある）。"}
+    ]
+  },
+  "timelines": [
+    {
+      "id": "present",
+      "label": "現在",
+      "override": {
+        "images": {
+          "main": "images/tagatame/fenia/present-main.png",
+          "gallery": [
+            {"category": "PORTRAIT", "file": "images/tagatame/fenia/present-main.png"}
+          ]
+        }
+      }
+    },
+    {
+      "id": "next",
+      "label": "転生後（来世）",
+      "override": {
+        "identification": [
+          {"key": "name", "value": "不死宮紅炎"},
+          {"key": "age", "value": "18歳"}
+        ],
+        "organization": [
+          {"key": "affiliation", "value": "東雲高等学校"},
+          {"key": "position", "value": "生徒会書記"},
+          {"key": "occupation", "value": "高校生"}
+        ],
+        "personal": [
+          {"key": "likes", "value": "可愛いもの"},
+          {"key": "dislikes", "value": "不死身"},
+          {"key": "appearance", "value": "黒い髪、毛先は赤色のグラデーション、高めのポニーテール、赤い紐リボンの髪留め、赤い瞳、無表情、白いシャツ、赤いリボン、黒のブレザー、灰色のスカート、白い靴下、茶色いローファー"},
+          {
+            "key": "relationships",
+            "rows": [
+              {"key": "loki", "target": "慧（今世のロキ）", "value": "気が利くし話しやすい人。"},
+              {"key": "sera", "target": "癒医（今世のセラ）", "value": "騒がしいけど大切なお友達。"},
+              {"key": "regulus", "target": "蒼真（今世のレグルス）", "value": "相変わらず怖い人。大人しく従ってる。"},
+              {"key": "vista", "target": "理玖（今世のヴィスタ）", "value": "面倒だけど放っておけない人。"}
+            ]
+          }
+        ],
+        "documents": [
+          {"key": "personality", "text": "冷静沈着で自分に無頓着。倫理観が欠落しているのではなく天然気味で、本人にはその自覚が薄い。自分を殺せる能力者を探し続けていて、極稀に感情的になると声を荒げる。今世では時折感情の起伏が見られる。"},
+          {"key": "background", "text": "レクイエムからの襲撃を受けた際、シリウスと接触し自身の能力を無効化された事で一時的に無能力者となり、その間に殺害された。"},
+          {"key": "other", "text": "待望の死に歓喜していたのに、今世がある事に少し落ち込んでいる。"}
+        ],
+        "images": {
+          "main": "images/tagatame/fenia/next-main.png",
+          "gallery": [
+            {"category": "PORTRAIT", "file": "images/tagatame/fenia/next-main.png"}
+          ]
+        }
+      }
+    }
+  ]
+}
