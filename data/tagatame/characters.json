@@ -68,7 +68,7 @@
       "position": "医療班",
       "lead": "冷徹非情な合理主義者",
       "image": "images/tagatame/mercia/present-main.png",
-      "thumbPosition": "center"
+      "thumbPosition": "50% 1%"
     },
     {
       "id": "fenia",
@@ -78,7 +78,7 @@
       "position": "実験体管理担当",
       "lead": "不死身の少女",
       "image": "images/tagatame/fenia/present-main.png",
-      "thumbPosition": "center"
+      "thumbPosition": "50% 1%"
     },
     {
       "id": "loki",
@@ -98,7 +98,7 @@
       "position": "医療担当",
       "lead": "自認完璧美少女",
       "image": "images/tagatame/sera/present-main.png",
-      "thumbPosition": "center"
+      "thumbPosition": "50% 1%"
     },
     {
       "id": "regulus",
