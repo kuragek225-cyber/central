@@ -20,7 +20,7 @@
       <h1>CENTRAL</h1>
       <p class="sub-en">CREATIVE DATABASE</p>
       <p class="sub-ja">創作資料データベース</p>
-      <p class="intro ph">(ここにサイトの短い紹介文が入ります。作者が決めた文章に差し替えます)</p>
+      <p class="intro" id="site-intro" hidden></p>
     </div>
   </section>
 
@@ -114,6 +114,18 @@ function render(works){
     list.appendChild(li);
   });
 }
+
+/* サイトの紹介文は data/site.json の "intro" に書きます(なければ、紹介文の欄は出ません) */
+fetch("data/site.json")
+  .then(function(res){ return res.ok ? res.json() : null; })
+  .then(function(site){
+    const p = document.getElementById("site-intro");
+    if (site && typeof site.intro === "string" && site.intro.trim() !== "") {
+      p.textContent = site.intro;
+      p.hidden = false;
+    }
+  })
+  .catch(function(){ /* 紹介文が読めなくても、作品一覧の表示には影響しない */ });
 
 fetch("data/works.json")
   .then(function(res){
