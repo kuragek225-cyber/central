@@ -76,7 +76,7 @@ function renderMarkdown(text){
       return;
     }
     function cells(l){ return l.trim().replace(/^\||\|$/g, "").split("|").map(function(c){ return c.trim(); }); }
-    const imgM = lines.length === 1 && block.match(/^!\[(.*?)\]\((.+?)\)$/);
+    const imgM = lines.length === 1 && block.match(/^!\[(.*?)\]\((.+?)\)(?:\{(?:width|幅)=(\d+)(?:px)?\})?$/);
     if (/^##\s/.test(block)) {
       box.appendChild(mk("h3", "", block.replace(/^##\s+/, "")));
     } else if (imgM) {
@@ -85,6 +85,7 @@ function renderMarkdown(text){
       const im = mk("img");
       im.src = imgM[2].trim();
       im.alt = imgM[1];
+      if (imgM[3]) { im.style.width = imgM[3] + "px"; im.style.maxWidth = "100%"; }   /* 末尾の {width=200} で、表示する幅(px)を指定 */
       im.loading = "lazy";
       fig.appendChild(im);
       if (imgM[1]) fig.appendChild(mk("figcaption", "", imgM[1]));
