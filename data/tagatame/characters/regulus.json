@@ -80,18 +80,9 @@
           }
         ],
         "special": [
-          {
-            "key": "ability_name",
-            "value": "無能力"
-          },
-          {
-            "key": "ability_type",
-            "value": "該当なし"
-          },
-          {
-            "key": "overview",
-            "value": "この時点では能力が発現しておらず、特殊な能力を一切有していない。"
-          }
+          {"key": "ability_name", "en": "ABILITY", "ja": "能力", "type": "title", "value": "無能力"}
+          {"key": "ability_type", "hidden": true},
+          {"key": "overview", "type": "text", "value": "この時点では能力は発現しておらず、無能力者である。"}
         ],
         "documents": [
           {"key": "personality", "text": "冷徹非道で聡明。人を恐怖で支配し全てを駒として認識している。プライドが高く短気な自覚があるのでなるべく表に出さないようにはしている。心理戦と人身掌握術に長け、必要とあれば相手の望む言葉を与えて自身に心酔させる。能力を「自分が手にしてはいけない強力な道具」と認識している。シリウスに劣等感を感じていて心の底から嫌っている。"},
