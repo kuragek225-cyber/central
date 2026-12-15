@@ -6,8 +6,8 @@
       "title": "誰が為にシリーズ",
       "en": "tagatame series",
       "tags": ["現代", "マフィア", "異能力"],
-      "lead": "非人道的な研究所と、それに抗うマフィア組織。",
-      "warning": "\n人体実験・児童虐待等の過激な描写を含みます。",
+      "lead": [],
+      "warning": "\n人体実験・児童虐待等の過激描写",
       "image": "",
       "available": ["overview", "character-files", "world-setting", "terminology"],
       "special": []
