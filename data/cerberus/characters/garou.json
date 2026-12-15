@@ -43,8 +43,8 @@
       "label": "囚人（別世界）",
       "override": {
         "organization": [
-          {"key": "position", "value": "S級囚人"},
-          {"key": "occupation", "value": "(仮)囚人"},
+          {"key": "position", "value": "S級"},
+          {"key": "occupation", "value": "囚人"},
           {"key": "prisoner_no", "en": "PRISONER NO.", "ja": "囚人番号", "value": "0427"},
           {"key": "charge", "en": "CHARGE", "ja": "罪状", "value": "内乱罪の予備・陰謀、特殊能力を用いた未曾有の集団洗脳の首謀者"}
         ],
