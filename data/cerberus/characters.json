@@ -1,22 +1,72 @@
 {
   "characters": [
     {
-      "id": "sample-a",
+      "id": "garou",
       "no": "001",
-      "name": "(仮)キャラクターA",
-      "affiliation": "(仮)所属",
-      "position": "(仮)役職",
-      "lead": "(仮)短い紹介文が入ります。",
+      "name": "ガロウ",
+      "affiliation": "ケルベロス",
+      "position": "現場実行者",
+      "lead": "愛をも利用する支配者",
       "image": "",
       "thumbPosition": "center"
     },
     {
-      "id": "sample-b",
+      "id": "lazaro",
       "no": "002",
-      "name": "(仮)キャラクターB",
-      "affiliation": "(仮)所属",
-      "position": "",
-      "lead": "",
+      "name": "ラザロ",
+      "affiliation": "ケルベロス",
+      "position": "現場補助",
+      "lead": "献身的なアルトルイスト",
+      "image": "",
+      "thumbPosition": "center"
+    },
+    {
+      "id": "noah",
+      "no": "003",
+      "name": "ノア",
+      "affiliation": "ケルベロス",
+      "position": "仲裁・調節担当",
+      "lead": "自認お笑い担当",
+      "image": "",
+      "thumbPosition": "center"
+    },
+    {
+      "id": "dante",
+      "no": "004",
+      "name": "ダンテ",
+      "affiliation": "ケルベロス",
+      "position": "更生担当",
+      "lead": "更生した元囚人",
+      "image": "",
+      "thumbPosition": "center"
+    },
+    {
+      "id": "orphe",
+      "no": "005",
+      "name": "オルフェ",
+      "affiliation": "ケルベロス",
+      "position": "分析・記録担当",
+      "lead": "無感情な観察者",
+      "image": "",
+      "thumbPosition": "center"
+    },
+    {
+      "id": "sirius",
+      "no": "006",
+      "name": "シリウス",
+      "affiliation": "ケルベロス",
+      "position": "現場指揮官",
+      "lead": "無自覚の理想主義者",
+      "image": "",
+      "thumbPosition": "center"
+    },
+    {
+      "id": "naga",
+      "no": "007",
+      "name": "ナーガ",
+      "affiliation": "ケルベロス",
+      "position": "医療・鎮静担当",
+      "lead": "冷徹非情な合理主義者",
       "image": "",
       "thumbPosition": "center"
     }
