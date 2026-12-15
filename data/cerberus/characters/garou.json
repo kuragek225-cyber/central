@@ -1,0 +1,112 @@
+{
+  "defaultTimeline": "guard",
+  "common": {
+    "identification": [
+      {"key": "name", "en": "NAME", "ja": "名前", "value": "ガロウ"},
+      {"key": "age", "en": "AGE", "ja": "年齢", "value": "22歳"},
+      {"key": "gender", "en": "GENDER", "ja": "性別", "value": "男性"},
+      {"key": "birthday", "en": "BIRTHDAY", "ja": "誕生日", "value": "4月27日"},
+      {"key": "height", "en": "HEIGHT", "ja": "身長", "value": "183cm"},
+      {"key": "weight", "en": "WEIGHT", "ja": "体重", "value": "未定"}
+    ],
+    "organization": [
+      {"key": "affiliation", "en": "AFFILIATION", "ja": "所属", "value": "ケルベロス"},
+      {"key": "position", "en": "POSITION", "ja": "役職・立場", "value": "現場実行者"},
+      {"key": "occupation", "en": "OCCUPATION", "ja": "職業", "value": "看守"}
+    ],
+    "personal": [
+      {"key": "first_person", "en": "FIRST PERSON", "ja": "一人称", "type": "card", "value": "俺"},
+      {"key": "second_person", "en": "SECOND PERSON", "ja": "二人称", "type": "card", "value": "お前"},
+      {"key": "blood_type", "en": "BLOOD TYPE", "ja": "血液型", "type": "card", "value": "B型"},
+      {"key": "likes", "en": "LIKES", "ja": "好きなもの", "type": "card", "value": "ジャンクフード"},
+      {"key": "voice", "en": "VOICE / SPEECH", "ja": "口調", "type": "text", "value": "〜だろうな、〜ねぇの？（挑発的）"},
+      {"key": "dislikes", "en": "DISLIKES", "ja": "嫌いなもの", "type": "text", "value": "希望"},
+      {"key": "appearance", "en": "APPEARANCE", "ja": "容姿", "type": "text", "value": "黒髪ショートヘア、赤い瞳、吊り目、挑発的な笑み、黒と赤を基調とした軍服と軍帽、黒の革手袋、黒の軍靴"}
+    ],
+    "special": [
+      {"key": "ability_name", "en": "ABILITY NAME", "ja": "能力名", "type": "title", "value": "絶対命令"},
+      {"key": "overview", "en": "OVERVIEW", "ja": "概要", "type": "text", "value": "声に乗せた命令で対象と従わせる能力。複数人への同時使用。"}
+    ],
+    "documents": [
+      {"key": "personality", "en": "PERSONALITY", "ja": "性格と人物像", "text": "傲慢で狡猾。自己中で無責任な暴れ馬。残虐非道なサディスト。娯楽を求める享楽主義者。他者への罵倒が日常茶飯時。短気で気分屋。娯楽しか脳がないと思われがちだが実は聡明。"},
+      {"key": "background", "en": "BACKGROUND", "ja": "過去と生い立ち", "text": "能力者という理由だけで犯罪者予備軍として扱われる社会に疑問を持っていたが、自分が動いたとて社会が変わらないと理解していたので何もせず自身の疑問を飲み込み続けていた。自分の中にある苛立ちや疑問を押さえて社会に合わせていたが、能力者として覚醒した事で押さえていた欲求が解放され理不尽な社会を娯楽として利用し遊ぶ事にした。"},
+      {"key": "treatment", "en": "TREATMENT OF PRISONERS", "ja": "囚人への対応", "text": "飴と鞭を巧妙に使いこなし相手を自身に心酔させる、その為ならば自他の愛をも利用する。抵抗する素振りを見せれば容赦なく能力で命令し組み伏せる。"},
+      {"key": "arrest", "en": "ARREST", "ja": "逮捕の瞬間"},
+      {"key": "relationships", "en": "RELATIONSHIPS", "ja": "人物関係"},
+      {"key": "episodes", "en": "EPISODES", "ja": "エピソードと逸話"},
+      {"key": "other", "en": "OTHER", "ja": "その他", "text": "衝動的に見えて常に思考は冷静なので、規則に反した行動のギリギリを攻めている。"}
+    ]
+  },
+  "timelines": [
+    {
+      "id": "prisoner",
+      "label": "囚人（別世界）",
+      "override": {
+        "organization": [
+          {"key": "position", "value": "S級囚人"},
+          {"key": "occupation", "value": "(仮)囚人"},
+          {"key": "prisoner_no", "en": "PRISONER NO.", "ja": "囚人番号", "value": "0427"},
+          {"key": "charge", "en": "CHARGE", "ja": "罪状", "value": "内乱罪の予備・陰謀、特殊能力を用いた未曾有の集団洗脳の首謀者"}
+        ],
+        "personal": [
+          {"key": "appearance", "value": "黒髪ショートヘア、赤い瞳、吊り目、挑発的な笑み、囚人服、首輪と手錠"}
+        ],
+        "documents": [
+          {"key": "personality", "text": "傲慢で狡猾。自己中で無責任な暴れ馬。残虐非道なサディスト。娯楽を求める享楽主義者。他者への罵倒が日常茶飯時。短気で気分屋。娯楽しか脳がないと思われがちだが実は聡明。観察眼が鋭く常に看守の言動を観察している。"},
+          {"key": "background", "text": "思春期に能力が発現した瞬間から、家族や友人、周囲の大人たちに「化け物」「犯罪者予備軍」と激しく罵倒され、日常的に石を投げられるような環境で育った。人々の悪意に辟易した彼は、「嫌悪される側が支配者になればいい」という極端な支配欲を抱くようになる。「声での絶対遵守」を使い、まずは自分を虐げた街の住人を全員奴隷化。さらに警察や政治家を芋づる式に洗脳し、己を拒絶した社会への復讐として、自らが頂点に立つ「王国」を築き上げた。"},
+          {"key": "treatment", "hidden": true},
+          {"key": "arrest", "text": "彼が支配する地域を国家が危険視し、軍を投入した大規模な包囲網を形成。ガロウは奴隷化した一般市民を「人間の盾」として肉壁にし、お互いに殺し合いをさせて軍を翻弄した。しかし、一切の通信・音声を遮断する特殊防音装備を固めた特殊部隊に、声を届ける術を絶たれる。最後は四方から無音で放たれた麻酔弾と高電圧の電撃を受け、声を出す隙すら与えられないまま、口を強固に拘束されて逮捕された。"},
+          {"key": "other", "text": "特になし"}
+        ],
+        "images": {
+          "main": "images/cerberus/garou/prisoner-main.png",
+          "gallery": [
+            {"category": "PORTRAIT", "file": "images/cerberus/garou/prisoner-main.png"}
+          ]
+        }
+      }
+    },
+    {
+      "id": "guard",
+      "label": "看守",
+      "override": {
+        "images": {
+          "main": "images/cerberus/garou/guard-main.png",
+          "gallery": [
+            {"category": "PORTRAIT", "file": "images/cerberus/garou/guard-main.png"}
+          ]
+        }
+      }
+    },
+    {
+      "id": "next",
+      "label": "転生後（来世）",
+      "override": {
+        "identification": [
+          {"key": "name", "value": "赤城蓮"},
+          {"key": "age", "value": "18歳"}
+        ],
+        "organization": [
+          {"key": "affiliation", "value": "黎明学園"},
+          {"key": "position", "value": "生徒会副会長"},
+          {"key": "occupation", "value": "高校三年生"}
+        ],
+        "personal": [
+          {"key": "appearance", "value": "黒髪ショートヘア、赤い瞳、吊り目、挑発的な笑み、白いシャツ、赤いネクタイ、黒いブレザー、灰色のスラックス、茶色いローファー"}
+        ],
+        "documents": [
+          {"key": "personality", "text": "傲慢で狡猾。自己中で無責任な暴れ馬。残虐非道なサディスト。娯楽を求める享楽主義者。他者への罵倒が日常茶飯時。短気で気分屋。娯楽しか脳がないと思われがちだが実は聡明。今世は少し丸まった。"},
+          {"key": "background", "text": "政府軍に最後まで抵抗したが、圧倒的な数の政府軍に押し切られ死亡。くだらない理由で殺される事への苛立ちを抱いていた。"},
+          {"key": "treatment", "hidden": true},
+          {"key": "other", "text": "能力者差別がなくなったため、今世では箍が外れ青春を全力で謳歌している。"}
+        ],
+        "images": {
+          "main": "images/cerberus/garou/next-main.png",
+          "gallery": [
+            {"category": "PORTRAIT", "file": "images/cerberus/garou/next-main.png"}
+          ]
+        }
+      }
+    }
+  ]
+}
