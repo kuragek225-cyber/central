@@ -349,3 +349,6 @@ a.log-title:hover{color:var(--accent);text-decoration-color:var(--accent)}
 .pi-image .keyvisual .kv-ph{width:100%;flex:1 1 auto;aspect-ratio:auto}
 .pi-image .gtabs,.pi-image .gstrip{max-width:calc(78vh * 0.6);margin-left:auto;margin-right:auto}
 @media (max-width:720px){.pi-image{max-width:440px;margin:0 auto}}
+
+/* WARNING: 改行を反映する */
+.warn{white-space:pre-line}
