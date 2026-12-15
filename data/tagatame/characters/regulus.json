@@ -1,1 +1,153 @@
-
+{
+  "defaultTimeline": "present",
+  "common": {
+    "identification": [
+      {"key": "name", "en": "NAME", "ja": "名前", "value": "レグルス"},
+      {"key": "age", "en": "AGE", "ja": "年齢", "value": "31歳"},
+      {"key": "gender", "en": "GENDER", "ja": "性別", "value": "男性"},
+      {"key": "birthday", "en": "BIRTHDAY", "ja": "誕生日", "value": "9月18日"},
+      {"key": "height", "en": "HEIGHT", "ja": "身長", "value": "186cm"},
+      {"key": "weight", "en": "WEIGHT", "ja": "体重", "value": "未定"}
+    ],
+    "organization": [
+      {"key": "affiliation", "en": "AFFILIATION", "ja": "所属", "value": "ジェネシス"},
+      {"key": "position", "en": "POSITION", "ja": "役職・立場", "value": "所長"},
+      {"key": "occupation", "en": "OCCUPATION", "ja": "職業", "value": "研究員"}
+    ],
+    "personal": [
+      {"key": "first_person", "en": "FIRST PERSON", "ja": "一人称", "type": "card", "value": "俺"},
+      {"key": "second_person", "en": "SECOND PERSON", "ja": "二人称", "type": "card", "value": "お前"},
+      {"key": "blood_type", "en": "BLOOD TYPE", "ja": "血液型", "type": "card", "value": "A型"},
+      {"key": "likes", "en": "LIKES", "ja": "好きなもの", "type": "card", "value": "チェス"},
+      {"key": "voice", "en": "VOICE / SPEECH", "ja": "口調", "type": "text", "value": "〜だろ、〜か？（支配的）"},
+      {"key": "dislikes", "en": "DISLIKES", "ja": "嫌いなもの", "type": "text", "value": "シリウス"},
+      {"key": "appearance", "en": "APPEARANCE", "ja": "外見", "type": "text", "value": "深い紺色の低いサイドテール、青い瞳、無表情、胸元を軽く開けた黒いシャツ、紺色のスーツを肩に羽織っている、黒のスラックス、黒の革靴"},
+      {
+        "key": "relationships",
+        "type": "relations",
+        "en": "RELATIONSHIPS",
+        "ja": "関係性",
+        "rows": [
+          {"key": "fenia", "target": "フェニア", "value": "感情に左右されず壊れにくい駒。"},
+          {"key": "loki", "target": "ロキ", "value": "最も信用できる替えがきかない駒"},
+          {"key": "sera", "target": "セラ", "value": "愛情を利用できる非常に扱いやすい駒。"},
+          {"key": "vista", "target": "ヴィスタ", "value": "研究のために必要な駒。"}
+        ]
+      }
+    ],
+    "special": [
+      {"key": "ability_name", "en": "ABILITY NAME", "ja": "能力名", "type": "title", "value": "能力の暴走を誘発させる"},
+      {"key": "ability_type", "en": "TYPE", "ja": "分類・系統", "type": "card", "value": "人工埋込型"},
+      {"key": "overview", "en": "OVERVIEW", "ja": "概要", "type": "text", "value": "視界内の能力者の能力を暴走させる能力。瞬き、もしくは対象が視界から外れる事で解除される。対象によっては能力の暴走により死に至る場合もあるほどの効力を持つ。"}
+    ],
+    "documents": [
+      {"key": "personality", "en": "PERSONALITY", "ja": "性格と人物像", "text": "冷徹非道で聡明。人を恐怖で支配し全てを物として認識している。プライドが高く短気であると自覚しているため、それが復讐の妨げにならぬよう表に出さないようにはしている。心理戦と人身掌握術に長けていて、必要とあれば相手の望む言葉を意図的に与えて自身に心酔させる。能力を「人間が手にしてはいけない強力な道具」と認識しているが、有効な道具として日常生活で利用する。},
+      {"key": "background", "en": "BACKGROUND", "ja": "過去と生い立ち", "text": "かつてはシリウスと同じ大学に所属していたが、頭脳もカリスマ性もシリウスに及ばず常に二番目だった。人々の中心にはいつもシリウスがいて、シリウスの存在そのものに深い嫉妬と憎悪を抱くようになった。"},
+      {"key": "relationships", "en": "RELATIONSHIPS", "ja": "人物関係"},
+      {"key": "episodes", "en": "EPISODES", "ja": "エピソードと逸話", "text": "本来思春期を終えているレグルスは薬に適合しないはずだが、自ら薬を投与しシリウスへの執念だけで人工埋込型の能力者へと覚醒した。"},
+      {"key": "other", "en": "OTHER", "ja": "その他", "text": "未だシリウスの行方を追っていて、シリウスを見つけた暁には彼を自身の支配下に置き全てを奪うつもり。もし研究所壊滅の危機に陥ればレグルスは仲間を見捨てて自分だけ逃げるだろう。実験体への罪悪感はなく、死んだら廃棄し新たな駒を調達するだけという認識をしている。"}
+    ]
+  },
+  "timelines": [
+    {
+      "id": "univ",
+      "label": "大学時代（11年前）",
+      "override": {
+        "identification": [
+          {"key": "age", "value": "20歳"},
+          {"key": "height", "value": "186cm"},
+          {"key": "weight", "value": "未定"}
+        ],
+        "organization": [
+          {"key": "affiliation", "value": "私立黎明大学"},
+          {"key": "position", "value": "医学部専攻"},
+          {"key": "occupation", "value": "大学生"},
+          {"key": "club", "en": "CLUB", "ja": "サークル", "value": "ボードゲーム研究サークル"}
+        ],
+        "personal": [
+          {"key": "likes", "value": "チェス"},
+          {"key": "dislikes", "value": "シリウス"},
+          {"key": "appearance", "value": "深い紺色の低いサイドテール、青い瞳、無表情、黒のタートルネック、ネックレス、紺色のロングジャケット、黒のスラックス、黒の革靴"},
+          {
+            "key": "relationships",
+            "rows": [
+              {"key": "fenia", "hidden": true},
+              {"key": "sera", "hidden": true},
+              {"key": "vista", "hidden": true},
+              {"key": "loki", "value": "鬱陶しい後輩だと思っていたが、使える優秀な後輩へと認識が変化した。今は価値のある人間として傍に置いている。"},
+              {"key": "sirius", "target": "シリウス", "value": "友人とすら思っていない。自分の前に立ちはだかる障害であり何よりも邪魔な存在。"}
+            ]
+          }
+        ],
+        "special": [
+    ],
+        "documents": [
+          {"key": "personality", "text": "冷徹非道で聡明。人を恐怖で支配し全てを駒として認識している。プライドが高く短気な自覚があるのでなるべく表に出さないようにはしている。心理戦と人身掌握術に長け、必要とあれば相手の望む言葉を与えて自身に心酔させる。能力を「自分が手にしてはいけない強力な道具」と認識している。シリウスに劣等感を感じていて心の底から嫌っている。"},
+          {"key": "background", "text": "孤児。不妊で子供を欲しがってた夫婦に養子として引き取られた。家庭は貧困ではないものの、シリウスの家庭ほど裕福ではない。養父母はレグルスを本当に愛していたが「成功してほしい」「立派な人間になってほしい」という期待も強くレグルスの中には「自分の価値は結果や能力によって証明しなければならない」という価値観が形成された。"},
+          {"key": "other", "text": "この時点では無能力者。医学部を選んっだのは金になる＋社会的地位が得られる＋将来が安定するという現実的な理由。"}
+        ],
+        "images": {
+          "main": "images/tagatame/regulus/univ-main.png",
+          "gallery": [
+            {"category": "PORTRAIT", "file": "images/tagatame/regulus/univ-main.png"}
+          ]
+        }
+      }
+    },
+    {
+      "id": "present",
+      "label": "現在",
+      "override": {
+        "images": {
+          "main": "images/tagatame/regulus/present-main.png",
+          "gallery": [
+            {"category": "PORTRAIT", "file": "images/tagatame/regulus/present-main.png"}
+          ]
+        }
+      }
+    },
+    {
+      "id": "next",
+      "label": "転生後（来世）",
+      "override": {
+        "identification": [
+          {"key": "name", "value": "皇蒼真"},
+          {"key": "age", "value": "18歳"}
+        ],
+        "organization": [
+          {"key": "affiliation", "value": "東雲高等学校"},
+          {"key": "position", "value": "生徒会長"},
+          {"key": "occupation", "value": "高校生"}
+        ],
+        "personal": [
+          {"key": "likes", "value": "チェス"},
+          {"key": "dislikes", "value": "シリウス"},
+          {"key": "appearance", "value": "深い紺色の低いサイドテール、青い瞳、無表情、白いシャツ、青いネクタイ、紺色のブレザー、灰色のスラックス、茶色いローファー"},
+          {
+            "key": "relationships",
+            "rows": [
+              {"key": "fenia", "target": "紅炎（今世のフェニア）", "value": "従順な人間。壊れないので便利。"},
+              {"key": "loki", "target": "慧（今世のロキ）", "value": "最も信頼できる自分の傍に置いておきたい人間。"},
+              {"key": "sera", "target": "癒医（今世のセラ）", "value": "従順な意味では便利だが鬱陶しい人間。"},
+              {"key": "vista", "target": "理玖（今世のヴィスタ）", "value": "才能は評価しているが面倒な人間。"}
+            ]
+          }
+        ],
+        "special": [
+          {"key": "ability_type", "hidden": true}
+        ],
+        "documents": [
+          {"key": "personality", "text": "冷徹非道で聡明。人を恐怖で支配し全てを物として認識している。プライドが高く短気な自覚があるため表に出さないようにしている。心理戦と人身掌握が得意で必要とあれば相手の望む言葉を与えて自身に心酔させる。"},
+          {"key": "background", "text": "レクイエムからの襲撃を受けた際、仲間を捨てて一人で逃亡したが、逃亡中に不慮の事故で死亡した。ざまあみろ。"},
+          {"key": "other", "text": "今世ではシリウスを見つけるという目的を失ったからか少し丸まった（ただし、シリウスも転生している可能性を視野に入れているため未だ探している）。前世はセラを利用するために甘い言葉を囁いたりしていたが、今世では嫌悪感を全面に出しているし鬱陶しく感じている。"}
+        ],
+        "images": {
+          "main": "images/tagatame/regulus/next-main.png",
+          "gallery": [
+            {"category": "PORTRAIT", "file": "images/tagatame/regulus/next-main.png"}
+          ]
+        }
+      }
+    }
+  ]
+}
