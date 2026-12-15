@@ -1,11 +1,8 @@
 {
-  "image": "",
+  "image": "images/tagatame/key-visual.png",
   "basic": [
-    { "en": "GENRE",   "ja": "ジャンル", "value": "(仮)ジャンルが入ります" },
-    { "en": "SETTING", "ja": "舞台",     "value": "(仮)舞台が入ります" },
-    { "en": "FORMAT",  "ja": "形態",     "value": "(仮)形態が入ります" }
+    { "en": "GENRE",   "ja": "ジャンル", "value": "異能力バトルアクション" },
+    { "en": "SETTING", "ja": "舞台",     "value": "現代社会" }
   ],
-  "related": [
-    { "title": "(仮)関連情報のタイトル", "text": "(仮)この欄は、関連情報がある作品だけに表示されます。不要なときは related を [] にしてください。" }
-  ]
+  "related": []
 }
