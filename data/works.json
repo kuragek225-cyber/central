@@ -7,7 +7,7 @@
       "en": "tagatame series",
       "tags": ["現代", "マフィア", "異能力"],
       "lead": [],
-      "warning": [],
+      "warning": ["過激な描写を含みます"],
       "image": "images/tagatame/card.png",
       "available": ["overview", "character-files", "world-setting", "terminology"],
       "special": []
