@@ -1,1 +1,112 @@
-
+{
+  "defaultTimeline": "guard",
+  "common": {
+    "identification": [
+      {"key": "name", "en": "NAME", "ja": "名前", "value": "ラザロ"},
+      {"key": "age", "en": "AGE", "ja": "年齢", "value": "23歳"},
+      {"key": "gender", "en": "GENDER", "ja": "性別", "value": "男性"},
+      {"key": "birthday", "en": "BIRTHDAY", "ja": "誕生日", "value": "3月9日"},
+      {"key": "height", "en": "HEIGHT", "ja": "身長", "value": "186cm"},
+      {"key": "weight", "en": "WEIGHT", "ja": "体重", "value": "未定"}
+    ],
+    "organization": [
+      {"key": "affiliation", "en": "AFFILIATION", "ja": "所属", "value": "ケルベロス"},
+      {"key": "position", "en": "POSITION", "ja": "役職・立場", "value": "現場補助"},
+      {"key": "occupation", "en": "OCCUPATION", "ja": "職業", "value": "看守"}
+    ],
+    "personal": [
+      {"key": "first_person", "en": "FIRST PERSON", "ja": "一人称", "type": "card", "value": "俺"},
+      {"key": "second_person", "en": "SECOND PERSON", "ja": "二人称", "type": "card", "value": "お前"},
+      {"key": "blood_type", "en": "BLOOD TYPE", "ja": "血液型", "type": "card", "value": "O型"},
+      {"key": "likes", "en": "LIKES", "ja": "好きなもの", "type": "card", "value": "温かい料理"},
+      {"key": "voice", "en": "VOICE / SPEECH", "ja": "口調", "type": "text", "value": "〜ねぇよ、〜だろ？（無愛想）"},
+      {"key": "dislikes", "en": "DISLIKES", "ja": "嫌いなもの", "type": "text", "value": "ホラー映画"},
+      {"key": "appearance", "en": "APPEARANCE", "ja": "容姿", "type": "text", "value": "薄い橙色の髪、ふわふわなショートヘア、黄緑色の瞳、仏頂面、白に近いクリーム色の軍服、軍帽、黒い軍靴"}
+    ],
+    "special": [
+      {"key": "ability_name", "en": "ABILITY NAME", "ja": "能力名", "type": "title", "value": "肩代わり"},
+      {"key": "overview", "en": "OVERVIEW", "ja": "概要", "type": "text", "value": "触れた対象の苦痛を自分に移せる能力。肉体的・精神的苦痛を問わず、他者から他者へと移す事は不可。"}
+    ],
+    "documents": [
+      {"key": "personality", "en": "PERSONALITY", "ja": "性格と人物像", "text": "自己犠牲的な理想主義者。感受性豊かで人懐っこく、心から囚人皆を救いたいと思っている。実はピュアで、純粋故にガロウやノアに揶揄われている。"},
+      {"key": "background", "en": "BACKGROUND", "ja": "過去と生い立ち", "text": "母子家庭で母親と二人で暮らしていた。母親は能力者だったが、ごく普通の優しい女性で人を思いやる気持ちをラザロに教えてくれた。とある事件が自宅付近で起こった事から犯人は能力者だと考えられ物的証拠がなかったにも関わらず「能力者だから」という理由で母親は容疑者として逮捕された。母親は無実を訴えたが機構側から抵抗かつ更生への拒絶と見なされ処分された。母親を失ってもラザロは冷徹にも復讐者にもならず母親から受け取った優しさをそのまま持ち続けた。自身も思春期に能力を発現させた事で「能力を持っている事と人間としてどういう人間なのかは別」と実感する。そして収容機構を壊そうとするのではなく「だったら自分が、囚人から信頼される看守になればいい」と考えるようになる。"},
+      {"key": "treatment", "en": "TREATMENT OF PRISONERS", "ja": "囚人への対応", "text": "精神的距離が非常に近く、友人のように馴れ馴れしく接する。何度拒絶されても手を差し伸べ、決して諦めようとしない。例えその自己犠牲的な優しさが囚人にとっての負担になっていても、救いたいという感情が勝り気付けない時がある。囚人の負荷が高ければ自身の負担を顧みず直ちに能力を発動する。"},
+      {"key": "arrest", "en": "ARREST", "ja": "逮捕の瞬間"},
+      {"key": "relationships", "en": "RELATIONSHIPS", "ja": "人物関係"},
+      {"key": "episodes", "en": "EPISODES", "ja": "エピソードと逸話"},
+      {"key": "other", "en": "OTHER", "ja": "その他", "text": "家でひなたという名前の柴犬を飼っている（名前の由来は日向ぼっこが好きだかららしい）。"}
+    ]
+  },
+  "timelines": [
+    {
+      "id": "prisoner",
+      "label": "囚人（別世界）",
+      "override": {
+        "organization": [
+          {"key": "position", "value": "A級"},
+          {"key": "occupation", "value": "囚人"},
+          {"key": "prisoner_no", "en": "PRISONER NO.", "ja": "囚人番号", "value": "0309"},
+          {"key": "charge", "en": "CHARGE", "ja": "罪状", "value": "自殺教唆の実行犯。救済を名目とした連続同意殺人（救済＝善思考で自分が犯罪者だと認めていない）"}
+        ],
+        "personal": [
+          {"key": "appearance", "value": "薄い橙色の髪、ふわふわなショートヘア、黄緑色の瞳、仏頂面、囚人服、首輪と手錠"}
+        ],
+        "documents": [
+          {"key": "personality", "text": "自己犠牲的な理想主義者。感受性豊かで人懐っこい。死を救済と認識する思考とは裏腹にかなり純粋なピュアボーイ。"},
+          {"key": "background", "text": "一般人からゴミのように扱われ、精神を病んでいく未登録の能力者たちを放っておけず、彼らの苦痛を能力で肩代わりし続けた。しかし、どれだけ助けても社会からの迫害は終わらず、能力者たちの絶望の総量は増すばかりだった。膨大な「他人の狂気とトラウマ」を脳に流し込み続けた結果、ラザロの精神は徐々に摩耗し、歪んでいく。社会が変わらない以上、「苦痛を取り除き続ける唯一の方法は、彼らの命を奪い、完全に楽にさせてあげること（死）」という狂った結論に達し、救済という名の大量安楽死（精神破壊）を始めた。"},
+          {"key": "treatment", "hidden": true},
+          {"key": "arrest", "text": "彼を「苦痛から解放してくれる神」と崇める能力者たちの中に機構の部隊がスパイとして潜入（ラザロは一切疑わず快く受け入れた）。機構の部隊が突入した際、ラザロは自分を崇めてくれる能力者たちを必死に逃がしていたが、内部に潜入していたスパイたちに囲まれてしまう。「俺は彼奴等を救いたかっただけだ」と訴え続けるも、自分の能力では機構の部隊達に太刀打ちできる手段がなく連行された。"},
+          {"key": "other", "text": "特になし"}
+        ],
+        "images": {
+          "main": "images/cerberus/lazaro/prisoner-main.png",
+          "gallery": [
+            {"category": "PORTRAIT", "file": "images/cerberus/lazaro/prisoner-main.png"}
+          ]
+        }
+      }
+    },
+    {
+      "id": "guard",
+      "label": "看守",
+      "override": {
+        "images": {
+          "main": "images/cerberus/lazaro/guard-main.png",
+          "gallery": [
+            {"category": "PORTRAIT", "file": "images/cerberus/lazaro/guard-main.png"}
+          ]
+        }
+      }
+    },
+    {
+      "id": "next",
+      "label": "転生後（来世）",
+      "override": {
+        "identification": [
+          {"key": "name", "value": "朝倉陽向"},
+          {"key": "age", "value": "18歳"}
+        ],
+        "organization": [
+          {"key": "affiliation", "value": "黎明学園"},
+          {"key": "position", "value": "生徒会副会長"},
+          {"key": "occupation", "value": "高校三年生"}
+        ],
+        "personal": [
+          {"key": "appearance", "value": "薄い橙色の髪、ふわふわなショートヘア、黄緑色の瞳、白いシャツ、アイボリーカラーのニットカーディガン、灰色のスラックス、茶色いローファー"}
+        ],
+        "documents": [
+          {"key": "personality", "text": "自己犠牲的な理想主義者。感受性豊かで人懐っこく、かなり純粋なピュアボーイ。"},
+          {"key": "background", "text": "政府軍を前に、最後まで逃げ切れなかった囚人たちを庇い続けた。政府軍に何度も「こんなの間違ってる」と訴えたが、誰にも聞き入れられぬまま死亡した。仲間が逃げられたかを心配していた。。"},
+          {"key": "treatment", "hidden": true},
+          {"key": "other", "text": "根本的な優しさと献身性は前世と変わらないが、誰かを救うべきという切迫感がなくなり、今世では面倒見のいい高校生になっている。"}
+        ],
+        "images": {
+          "main": "images/cerberus/lazaro/next-main.png",
+          "gallery": [
+            {"category": "PORTRAIT", "file": "images/cerberus/lazaro/next-main.png"}
+          ]
+        }
+      }
+    }
+  ]
+}
