@@ -1,8 +1,8 @@
 {
-  "image": "images/cerberus/key-visual.png",
+  "image": "images/military/key-visual.png",
   "basic": [
-    { "en": "GENRE",   "ja": "ジャンル", "value": "異能ディストピア" },
-    { "en": "SETTING", "ja": "舞台",     "value": "現代社会" }
+    { "en": "GENRE",   "ja": "ジャンル", "value": "異能力ミリタリー" },
+    { "en": "SETTING", "ja": "舞台",     "value": "中世ヨーロッパ" }
   ],
   "related": []
 }
