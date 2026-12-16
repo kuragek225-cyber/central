@@ -1,4 +1,4 @@
-![Libertaの風景](images/military/liberta.png)
+![](images/military/liberta.png)
 
 国家理念：自由意志の尊重／国家は個人を守るために存在する
 能力政策：基本自由。能力は人格の一部として扱われ、軍への所属・能力使用ともに個人の判断を尊重
