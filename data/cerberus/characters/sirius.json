@@ -1,1 +1,112 @@
-
+{
+  "defaultTimeline": "guard",
+  "common": {
+    "identification": [
+      {"key": "name", "en": "NAME", "ja": "名前", "value": "シリウス"},
+      {"key": "age", "en": "AGE", "ja": "年齢", "value": "30歳"},
+      {"key": "gender", "en": "GENDER", "ja": "性別", "value": "男性"},
+      {"key": "birthday", "en": "BIRTHDAY", "ja": "誕生日", "value": "12月25日"},
+      {"key": "height", "en": "HEIGHT", "ja": "身長", "value": "176cm"},
+      {"key": "weight", "en": "WEIGHT", "ja": "体重", "value": "未定"}
+    ],
+    "organization": [
+      {"key": "affiliation", "en": "AFFILIATION", "ja": "所属", "value": "ケルベロス"},
+      {"key": "position", "en": "POSITION", "ja": "役職・立場", "value": "指揮官"},
+      {"key": "occupation", "en": "OCCUPATION", "ja": "職業", "value": "看守"}
+    ],
+    "personal": [
+      {"key": "first_person", "en": "FIRST PERSON", "ja": "一人称", "type": "card", "value": "僕"},
+      {"key": "second_person", "en": "SECOND PERSON", "ja": "二人称", "type": "card", "value": "君"},
+      {"key": "blood_type", "en": "BLOOD TYPE", "ja": "血液型", "type": "card", "value": "AB型"},
+      {"key": "likes", "en": "LIKES", "ja": "好きなもの", "type": "card", "value": "甘い物"},
+      {"key": "voice", "en": "VOICE / SPEECH", "ja": "口調", "type": "text", "value": "〜だね、〜かい？（柔らか）"},
+      {"key": "dislikes", "en": "DISLIKES", "ja": "嫌いなもの", "type": "text", "value": "差別"},
+      {"key": "appearance", "en": "APPEARANCE", "ja": "容姿", "type": "text", "value": "白髪のショートヘア、白い睫毛、金色の瞳、柔らかな笑み、白の革手袋（日によっては着用していない）、藍色の軍服、軍帽、黒い厚底の軍靴"}
+    ],
+    "special": [
+      {"key": "ability_name", "en": "ABILITY NAME", "ja": "能力名", "type": "title", "value": "能力無効化"},
+      {"key": "overview", "en": "OVERVIEW", "ja": "概要", "type": "text", "value": "視界内の対象の能力を無効化する能力。瞬き、または対象者が視界から外れる事で解除される。"}
+    ],
+    "documents": [
+      {"key": "personality", "en": "PERSONALITY", "ja": "性格と人物像", "text": "心優しく寛容。博識で落ち着きのある博愛主義者。相手の望む言葉を与える観察眼とカリスマ性がある一方、実は人身掌握術に長けていて、心理戦が得意。別に身長が低いわけではないが、ケルベロスの中では自分が一番身長が低いので若干気にしている。"},
+      {"key": "background", "en": "BACKGROUND", "ja": "過去と生い立ち", "text": "この社会の根本にある醜悪な差別により、人としての扱いをされていない能力者達の心の支えと成るべく看守となった。"},
+      {"key": "treatment", "en": "TREATMENT OF PRISONERS", "ja": "囚人への対応", "text": "常に穏やか。対話内で選択肢を提示する事によって相手に決断させる。相手が暴れた時のみ能力を発動する。"},
+      {"key": "arrest", "en": "ARREST", "ja": "逮捕の瞬間"},
+      {"key": "relationships", "en": "RELATIONSHIPS", "ja": "人物関係"},
+      {"key": "episodes", "en": "EPISODES", "ja": "エピソードと逸話"},
+      {"key": "other", "en": "OTHER", "ja": "その他", "text": "無自覚の理想主義者だが、ラザロとは違って、その理想を実現できる知性とカリスマ性がある。身長を少しでも盛るために厚底を履いている。"}
+    ]
+  },
+  "timelines": [
+    {
+      "id": "prisoner",
+      "label": "囚人（別世界）",
+      "override": {
+        "organization": [
+          {"key": "position", "value": "S級"},
+          {"key": "occupation", "value": "囚人"},
+          {"key": "prisoner_no", "en": "PRISONER NO.", "ja": "囚人番号", "value": "1225"},
+          {"key": "charge", "en": "CHARGE", "ja": "罪状", "value": "教祖的カリスマ性で地下組織を操り、国家への反逆を計画した「最重要組織犯罪者の首謀者」。ただし、自身は一切手を汚していない。"}
+        ],
+        "personal": [
+          {"key": "appearance", "value": "白髪、ショートヘア、白い睫毛、金色の瞳、柔らかな笑み、囚人服、首輪と手錠"}
+        ],
+        "documents": [
+          {"key": "personality", "text": "心優しく寛容。博識で落ち着きのある博愛主義者。人身掌握術に長けていて、心理戦が得意。決して低身長なわけではないが、ケルベロスの中では一番背が低い事を少しだけ気にしている。"},
+          {"key": "background", "text": "かつては一般社会で能力を隠してひっそりと暮らしていたが、周囲の人間が「能力者は見つけ次第殺すべきだ」「収容機構は生ぬるい、全員処分しろ」と平然と口にするのを聞き、この社会の根底にある醜悪な差別に気づく。「強制登録制度は、能力者の尊厳を奪い、一般人の家畜にするための奴i隷制度だ」と考えた彼は、徹底的な地下潜伏を決意。高い知性と博愛主義的なカリスマ性を使い、社会から爪弾きにされた未登録能力者たちを保護し、巨大な地下コミュニティ（ギルド）を組織した。彼らに生きる目的と衣食住を与え、「神」として崇められながら、政府の機能を麻痺させる計画を裏で淡々と進めていた。"},
+          {"key": "treatment", "hidden": true},
+          {"key": "arrest", "text": "彼自身は一度も前線に立たず、一切の手を汚さなかったため、機構側も長年尻尾を掴めずにいた。しかし、彼の思想に心酔したコミュニティの内部に、機構が送り込んだ巧妙なスパイ（一般人に擬態した能力者）が潜入。信頼していた仲間の「裏切り」によって、完全に退路を断たれた密室へと誘い込まれる。突入した看守たちに銃口を向けられてもシリウスは一切動じることなく、穏やかに微笑んだまま静かに捕まった。"},
+          {"key": "other", "text": "無自覚の理想主義者で、ラザロとは違って、その理想を実現できる知性とカリスマ性を持つ。"}
+        ],
+        "images": {
+          "main": "images/cerberus/sirius/prisoner-main.png",
+          "gallery": [
+            {"category": "PORTRAIT", "file": "images/cerberus/sirius/prisoner-main.png"}
+          ]
+        }
+      }
+    },
+    {
+      "id": "guard",
+      "label": "看守",
+      "override": {
+        "images": {
+          "main": "images/cerberus/sirius/guard-main.png",
+          "gallery": [
+            {"category": "PORTRAIT", "file": "images/cerberus/sirius/guard-main.png"}
+          ]
+        }
+      }
+    },
+    {
+      "id": "next",
+      "label": "転生後（来世）",
+      "override": {
+        "identification": [
+          {"key": "name", "value": "神々廻一輝"},
+          {"key": "age", "value": "18歳"}
+        ],
+        "organization": [
+          {"key": "affiliation", "value": "黎明学園"},
+          {"key": "position", "value": "生徒会長"},
+          {"key": "occupation", "value": "高校三年生"}
+        ],
+        "personal": [
+          {"key": "appearance", "value": "白髪のショートヘア、白い睫毛、金色の瞳、穏やかな笑み、白いシャツ、灰色のニットカーディガン、灰色のスラックス、茶色いローファー"}
+        ],
+        "documents": [
+          {"key": "personality", "text": "心優しく寛容。博識で落ち着きのある博愛主義者。人身掌握術に長けていて心理戦が得意。低身長なわけではないが、生徒会の中で自分が一番身長が低い事を気にしている。"},
+          {"key": "background", "text": "政府軍を前にして、最後まで政府軍を説得しようとしていたが、何を言っても無意味な事を悟り、その場に残って死亡した。"},
+          {"key": "treatment", "hidden": true},
+          {"key": "other", "text": "前世で背負っていた指揮官としての責任がなくなり、年相応の高校生らしい一面が出ている。意外と子供っぽい。"}
+        ],
+        "images": {
+          "main": "images/cerberus/sirius/next-main.png",
+          "gallery": [
+            {"category": "PORTRAIT", "file": "images/cerberus/sirius/next-main.png"}
+          ]
+        }
+      }
+    }
+  ]
+}
