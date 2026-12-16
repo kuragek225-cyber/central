@@ -1,4 +1,4 @@
-![](images/cerberus/facility-emblem.png){width=200}
+![](images/cerberus/facility-emblem.png){width=1200}
 
 能力者達を収容し教育する施設(刑務所)。全国に複数の収容施設が存在しており地域単体で管理する。施設で囚人を観察し更生させるか、軍事利用するか、処分するかを判断する。
 
