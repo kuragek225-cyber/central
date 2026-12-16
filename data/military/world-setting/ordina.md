@@ -1,4 +1,4 @@
-![Ordinaの風景](images/military/ordina.png)
+![](images/military/ordina.png)
 
 国家理念：秩序こそが正義／国家＝絶対
 能力政策：完全登録制。無許可使用は処刑。能力者は幼少期から選別・教育され、能力は国家・軍の資産として管理される
