@@ -31,7 +31,7 @@
       "tags": ["現代", "刑務所", "異能力"],
       "lead": "異能力ディストピア",
       "image": "images/cerberus/card.png",
-      "available": ["overview", "character-files", "world-setting", "terminology"],
+      "available": ["overview", "character-files", "world-setting"],
       "special": []
     }
   ]
