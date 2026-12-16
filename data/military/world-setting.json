@@ -1,6 +1,9 @@
 {
   "items": [
-    { "key": "item1", "title": "(仮)項目1", "text": "(仮)ここに世界観の文章が入ります。短い文章は、このように直接書けます。" },
-    { "key": "item2", "title": "(仮)項目2", "sub": "(仮)補足", "text": "(仮)2つ目の項目です。\n改行したいときは、このように書きます。" }
+    {"key": "world", "title": "世界観", "file": "world.md"},
+    {"key": "ordina", "title": "統制の国：Ordina", "file": "ordina.md"},
+    {"key": "liberta", "title": "自由の国：Liberta（リベルタ）", "file": "liberta.md"},
+    {"key": "conflict", "title": "両国の対立理由", "file": "conflict.md"},
+    {"key": "slum", "title": "Ordinaのスラム街", "file": "slum.md"}
   ]
 }
