@@ -1,1 +1,113 @@
+{
+  "defaultTimeline": "guard",
+  "common": {
+    "identification": [
+      {"key": "name", "en": "NAME", "ja": "名前", "value": "オルフェ"},
+      {"key": "age", "en": "AGE", "ja": "年齢", "value": "32歳"},
+      {"key": "gender", "en": "GENDER", "ja": "性別", "value": "男性"},
+      {"key": "birthday", "en": "BIRTHDAY", "ja": "誕生日", "value": "5月26日"},
+      {"key": "height", "en": "HEIGHT", "ja": "身長", "value": "182cm"},
+      {"key": "weight", "en": "WEIGHT", "ja": "体重", "value": "未定"}
+    ],
+    "organization": [
+      {"key": "affiliation", "en": "AFFILIATION", "ja": "所属", "value": "ケルベロス"},
+      {"key": "position", "en": "POSITION", "ja": "役職・立場", "value": "記録・分析担当"},
+      {"key": "occupation", "en": "OCCUPATION", "ja": "職業", "value": "看守"}
+    ],
+    "personal": [
+      {"key": "first_person", "en": "FIRST PERSON", "ja": "一人称", "type": "card", "value": "俺"},
+      {"key": "second_person", "en": "SECOND PERSON", "ja": "二人称", "type": "card", "value": "あんた"},
+      {"key": "blood_type", "en": "BLOOD TYPE", "ja": "血液型", "type": "card", "value": "A型"},
+      {"key": "likes", "en": "LIKES", "ja": "好きなもの", "type": "card", "value": "猫"},
+      {"key": "voice", "en": "VOICE / SPEECH", "ja": "口調", "type": "text", "value": "〜だろ、〜か？（冷徹）"},
+      {"key": "dislikes", "en": "DISLIKES", "ja": "嫌いなもの", "type": "text", "value": "愛"},
+      {"key": "appearance", "en": "APPEARANCE", "ja": "容姿", "type": "text", "value": "深い紺色の髪、ショートヘア、青い瞳、無表情、黒の革手袋、紺色の軍服、、軍帽、黒い軍靴"}
+    ],
+    "special": [
+      {"key": "ability_name", "en": "ABILITY NAME", "ja": "能力名", "type": "title", "value": "視界内の情報の数値化"},
+      {"key": "overview", "en": "OVERVIEW", "ja": "概要", "type": "text", "value": "視界内の対象の情報を全て数値化する能力。心拍数、体温、体調等の数値化が可能。"}
+    ],
+    "documents": [
+      {"key": "personality", "en": "PERSONALITY", "ja": "性格と人物像", "text": "無感情。無口で冷徹。計画的で誠実。データを何よりも優先し、そのためならば無慈悲な判断を下す。"},
+      {"key": "background", "en": "BACKGROUND", "ja": "過去と生い立ち", "text": "不明（本人が明かそうとしない）。"},
+      {"key": "treatment", "en": "TREATMENT OF PRISONERS", "ja": "囚人への対応", "text": "感情を一切介さず必要最低限の会話のみをする。常時能力を発動し、囚人の情報を全て数値化し続けている。"},
+      {"key": "arrest", "en": "ARREST", "ja": "逮捕の瞬間"},
+      {"key": "relationships", "en": "RELATIONSHIPS", "ja": "人物関係"},
+      {"key": "episodes", "en": "EPISODES", "ja": "エピソードと逸話"},
+      {"key": "other", "en": "OTHER", "ja": "その他", "text": "特になし。"}
+    ]
+  },
+  "timelines": [
+    {
+      "id": "prisoner",
+      "label": "囚人（別世界）",
+      "override": {
+        "organization": [
+          {"key": "position", "value": "A級"},
+          {"key": "occupation", "value": "囚人"},
+          {"key": "prisoner_no", "en": "PRISONER NO.", "ja": "囚人番号", "value": "0526"},
+          {"key": "charge", "en": "CHARGE", "ja": "罪状", "value": "国家中枢・収容機構へのサイバーテロ。国家機密・膨大な個人情報の窃盗と拡散。"}
+        ],
+        "personal": [
+          {"key": "appearance", "value": "深い紺色の髪、ショートヘア、青い瞳、無表情、囚人服、首輪と手錠"}
+        ],
+        "documents": [
+          {"key": "personality", "text": "無感情。無口で冷徹。計画的で誠実。何よりもデータを優先し、全てを観察している。"},
+          {"key": "background", "text": "幼い頃から「万物を数値化・データ化して視認する」という能力のせいで、周囲の人間の「嘘」「悪意」「差別感情」がすべて明確なデータ（バイタルや脳波の乱れ）として見えてしまっていた。一般人たちが口では「能力者も同じ人間だ」と言いながら、裏では「隔離しろ、化け物」と思っている欺瞞に強い嫌悪感を抱く。「感情という不確定なバグが、人間を醜くする。すべてをデータとして白日の下に晒し、この社会の嘘を暴いてやる」という冷徹な義務感から、国家や機構のネットワークにハッキングを開始した。"},
+          {"key": "treatment", "hidden": true},
+          {"key": "arrest", "text": "数々の地方施設を爆破・脱獄させて回ったのち、ある大規模施設での犯行中に逮捕された。彼の神出鬼没な瞬間移動を封じるため、機構側は「ノアが侵入した瞬間に、そのエリア一帯の空気を完全に遮断し、急速に気圧を下げる」という罠を張っていた。施設内に転送した直後、急激な酸欠と減圧によって意識を失い、指を鳴らす（能力を発動する）力すら奪われて崩れ落ちる。駆けつけた看守たちに踏みつけられても、酸素マスクを嵌められながら「あは、今回は機構の勝ちやね。」と、不敵に笑いながら意識を失った。"},
+          {"key": "other", "text": "肉体的な戦闘力を持たないため、完全に特定不能なセーフハウスからリモートでテロを行っていた。然し、どれだけ完璧に足跡を消しても彼自身の能力が「常時発動していること（脳から発せられる微弱な特異電波）」を機構の最新鋭の索敵システムに捕捉され、居場所を完全特定される。突入部隊がドアを爆破して部屋に入ったとき、オルフェはキーボードを叩く手を止めず、冷徹な目で画面を見つめたままだった。現代社会への不満を訴えたが人格や感情を完全に無視されデバイスを全て破壊された上で逮捕された。"}
+        ],
+        "images": {
+          "main": "images/cerberus/orphe/prisoner-main.png",
+          "gallery": [
+            {"category": "PORTRAIT", "file": "images/cerberus/orphe/prisoner-main.png"}
+          ]
+        }
+      }
+    },
+    {
+      "id": "guard",
+      "label": "看守",
+      "override": {
+        "images": {
+          "main": "images/cerberus/orphe/guard-main.png",
+          "gallery": [
+            {"category": "PORTRAIT", "file": "images/cerberus/orphe/guard-main.png"}
+          ]
+        }
+      }
+    },
+    {
+      "id": "next",
+      "label": "転生後（来世）",
+      "override": {
+        "identification": [
+          {"key": "name", "value": "青柳修"},
+          {"key": "age", "value": "18歳"}
+        ],
+        "organization": [
+          {"key": "affiliation", "value": "黎明学園"},
+          {"key": "position", "value": "生徒会会計担当"},
+          {"key": "occupation", "value": "高校三年生"}
+        ],
+        "personal": [
+          {"key": "appearance", "value": "深い紺色のショートヘア、青い瞳、無表情、白いシャツ、青いネクタイ、紺色のブレザー、灰色のスラックス、茶色いローファー"}
+        ],
+        "documents": [
+          {"key": "personality", "text": "無感情。無口で冷徹。計画的で誠実。前世より少しだけ感情の起伏が見られる。"},
+          {"key": "background", "text": "政府軍を前にして、この事件の真実を未来に残すために最期まで事件の記録を取り続けたまま死亡した。"},
+          {"key": "treatment", "hidden": true},
+          {"key": "other", "text": "密かに高校生活を楽しんでいるが、本人は断じて認めない。"}
+        ],
+        "images": {
+          "main": "images/cerberus/orphe/next-main.png",
+          "gallery": [
+            {"category": "PORTRAIT", "file": "images/cerberus/orphe/next-main.png"}
+          ]
+        }
+      }
+    }
+  ]
+}
 
