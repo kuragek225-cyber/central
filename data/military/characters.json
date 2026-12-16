@@ -1,20 +1,60 @@
 {
   "characters": [
     {
-      "id": "sample-a",
+      "id": "ruin",
       "no": "001",
-      "name": "(仮)キャラクターA",
-      "affiliation": "(仮)所属",
-      "position": "(仮)役職",
-      "lead": "(仮)短い紹介文が入ります。",
+      "name": "ルイン・ヴェルク",
+      "affiliation": "",
+      "position": "",
+      "lead": "",
       "image": "",
       "thumbPosition": "center"
     },
     {
-      "id": "sample-b",
+      "id": "rachel",
       "no": "002",
-      "name": "(仮)キャラクターB",
-      "affiliation": "(仮)所属",
+      "name": "レイチェル・ローレライ",
+      "affiliation": "",
+      "position": "",
+      "lead": "",
+      "image": "",
+      "thumbPosition": "center"
+    },
+    {
+      "id": "cain",
+      "no": "003",
+      "name": "カイン",
+      "affiliation": "",
+      "position": "",
+      "lead": "",
+      "image": "",
+      "thumbPosition": "center"
+    },
+    {
+      "id": "luluwa",
+      "no": "004",
+      "name": "ルルワ",
+      "affiliation": "",
+      "position": "",
+      "lead": "",
+      "image": "",
+      "thumbPosition": "center"
+    },
+    {
+      "id": "anise",
+      "no": "005",
+      "name": "アニス・カルネ",
+      "affiliation": "",
+      "position": "",
+      "lead": "",
+      "image": "",
+      "thumbPosition": "center"
+    },
+    {
+      "id": "grey",
+      "no": "006",
+      "name": "グレイ",
+      "affiliation": "",
       "position": "",
       "lead": "",
       "image": "",
