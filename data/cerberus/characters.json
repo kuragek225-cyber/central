@@ -8,7 +8,7 @@
       "position": "現場実行者",
       "lead": "愛をも利用する支配者",
       "image": "images/cerberus/garou/guard-main.png",
-      "thumbPosition": "center"
+      "thumbPosition": "50% 1%"
     },
     {
       "id": "lazaro",
@@ -18,7 +18,7 @@
       "position": "現場補助",
       "lead": "献身的なアルトルイスト",
       "image": "images/cerberus/lazaro/guard-main.png",
-      "thumbPosition": "center"
+      "thumbPosition": "50% 1%"
     },
     {
       "id": "noah",
@@ -28,7 +28,7 @@
       "position": "仲裁・調節担当",
       "lead": "自認お笑い担当",
       "image": "images/cerberus/noah/guard-main.png",
-      "thumbPosition": "center"
+      "thumbPosition": "50% 1%"
     },
     {
       "id": "dante",
