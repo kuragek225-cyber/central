@@ -1,0 +1,112 @@
+{
+  "defaultTimeline": "guard",
+  "common": {
+    "identification": [
+      {"key": "name", "en": "NAME", "ja": "名前", "value": "ダンテ"},
+      {"key": "age", "en": "AGE", "ja": "年齢", "value": "43歳"},
+      {"key": "gender", "en": "GENDER", "ja": "性別", "value": "男性"},
+      {"key": "birthday", "en": "BIRTHDAY", "ja": "誕生日", "value": "8月14日"},
+      {"key": "height", "en": "HEIGHT", "ja": "身長", "value": "191cm"},
+      {"key": "weight", "en": "WEIGHT", "ja": "体重", "value": "未定"}
+    ],
+    "organization": [
+      {"key": "affiliation", "en": "AFFILIATION", "ja": "所属", "value": "ケルベロス"},
+      {"key": "position", "en": "POSITION", "ja": "役職・立場", "value": "更生担当"},
+      {"key": "occupation", "en": "OCCUPATION", "ja": "職業", "value": "看守"}
+    ],
+    "personal": [
+      {"key": "first_person", "en": "FIRST PERSON", "ja": "一人称", "type": "card", "value": "俺"},
+      {"key": "second_person", "en": "SECOND PERSON", "ja": "二人称", "type": "card", "value": "お前さん"},
+      {"key": "blood_type", "en": "BLOOD TYPE", "ja": "血液型", "type": "card", "value": "O型"},
+      {"key": "likes", "en": "LIKES", "ja": "好きなもの", "type": "card", "value": "お菓子"},
+      {"key": "voice", "en": "VOICE / SPEECH", "ja": "口調", "type": "text", "value": "〜だな、〜だろ？（威圧的）"},
+      {"key": "dislikes", "en": "DISLIKES", "ja": "嫌いなもの", "type": "text", "value": "なめたけ"},
+      {"key": "appearance", "en": "APPEARANCE", "ja": "容姿", "type": "text", "value": "アッシュグレーのミディアムハーフアップ、灰色の瞳、穏やかな笑み、深緑色の軍服、軍帽、黒い軍靴"}
+    ],
+    "special": [
+      {"key": "ability_name", "en": "ABILITY NAME", "ja": "能力名", "type": "title", "value": "身体強化"},
+      {"key": "overview", "en": "OVERVIEW", "ja": "概要", "type": "text", "value": "身体能力の強化。強化されている間だけ知能が低下する。"}
+    ],
+    "documents": [
+      {"key": "personality", "en": "PERSONALITY", "ja": "性格と人物像", "text": "穏やかで包容力のある心優しい人物。"},
+      {"key": "background", "en": "BACKGROUND", "ja": "過去と生い立ち", "text": "元囚人だが、更生して看守になった数少ない人物。囚人時代はかなり凶暴だったが、当時のシリウスによって更生した。"},
+      {"key": "treatment", "en": "TREATMENT OF PRISONERS", "ja": "囚人への対応", "text": "共感で距離を詰めて信頼を深める。相手が暴れた時のみ能力を発動し、時々懐に隠し持っているお菓子をくれる。"},
+      {"key": "arrest", "en": "ARREST", "ja": "逮捕の瞬間"},
+      {"key": "relationships", "en": "RELATIONSHIPS", "ja": "人物関係"},
+      {"key": "episodes", "en": "EPISODES", "ja": "エピソードと逸話"},
+      {"key": "other", "en": "OTHER", "ja": "その他", "text": "お菓子は大体飴かグミ（チョコレートは溶けるという理由から、冬のみ持ち歩いている）。"}
+    ]
+  },
+  "timelines": [
+    {
+      "id": "prisoner",
+      "label": "囚人（別世界）",
+      "override": {
+        "organization": [
+          {"key": "position", "value": "S級"},
+          {"key": "occupation", "value": "囚人"},
+          {"key": "prisoner_no", "en": "PRISONER NO.", "ja": "囚人番号", "value": "0814"},
+          {"key": "charge", "en": "CHARGE", "ja": "罪状", "value": "極限状態における能力暴走に伴う単独での都市破壊および無差別大量殺傷。"}
+        ],
+        "personal": [
+          {"key": "appearance", "value": "アッシュグレーのミディアムハーフアップ、灰色の瞳、威圧的な無愛想、囚人服、首輪と手錠"}
+        ],
+        "documents": [
+          {"key": "personality", "text": "短気で利己的。警戒心が強く、距離を詰められそうになれば威圧する。"},
+          {"key": "background", "text": "能力者であることが発覚した瞬間、長年勤めていた職場を理不尽に解雇され、家族からも縁を切られた。家を借りることもできず、職を探そうにも「危険潜在者」のレッテルが邪魔をして、まともな仕事には一切就けなかった。飢えと寒さの中、一般人からは「薄汚い能力者が視界に入るな」と罵倒され、ゴミを投げつけられる日々。ある日、数日間何も食べていない極限状態のなか、パンを盗んだと濡れ衣を着せられ、集団リンチに遭う。その瞬間、「どれだけ正しく生きようとしても、この世界は俺を人間として扱わない」と、社会への絶望と生存本能が爆発。「身体強化」を暴走させ、理性を失った獣となって周囲の人間を文字通り肉塊へと変え始めた。"},
+          {"key": "treatment", "hidden": true},
+          {"key": "arrest", "text": "理性を失い、血に飢えた怪物と化したダンテは、出動した警察の装甲車を素手で引きちぎり、街を地獄絵図に変えた。最終的に特異個体収容機構本部から派遣された複数のA級対応看守たちによって、街一帯を巻き込む激しい肉弾戦の末に制圧される。何十本もの鎮静剤を打ち込まれ、意識を失う間際、彼は悲しいほど静かな涙を流していた。"},
+          {"key": "other", "text": "昔は真面目な人間だったが、この世界の不条理さに諦めを感じてからは飄々と振る舞うようになった。実は生まれも育ちも東京で、関西弁は仮面を被るためのもの。東京弄りをされると怒る。"}
+        ],
+        "images": {
+          "main": "images/cerberus/dante/prisoner-main.png",
+          "gallery": [
+            {"category": "PORTRAIT", "file": "images/cerberus/dante/prisoner-main.png"}
+          ]
+        }
+      }
+    },
+    {
+      "id": "guard",
+      "label": "看守",
+      "override": {
+        "images": {
+          "main": "images/cerberus/dante/guard-main.png",
+          "gallery": [
+            {"category": "PORTRAIT", "file": "images/cerberus/dante/guard-main.png"}
+          ]
+        }
+      }
+    },
+    {
+      "id": "next",
+      "label": "転生後（来世）",
+      "override": {
+        "identification": [
+          {"key": "name", "value": "森川暖人"},
+          {"key": "age", "value": "18歳"}
+        ],
+        "organization": [
+          {"key": "affiliation", "value": "黎明学園"},
+          {"key": "position", "value": "生徒会渉外担当"},
+          {"key": "occupation", "value": "高校三年生"}
+        ],
+        "personal": [
+          {"key": "appearance", "value": "アッシュグレーのミディアムハーフアップ、灰色の瞳、穏やかな表情、白いシャツ、淡い緑色のニットカーディガン、灰色のスラックス、茶色いローファー"}
+        ],
+        "documents": [
+          {"key": "personality", "text": "穏やかで面倒見が良く、包容力のある優しい人物。前世と変わらず懐にお菓子を隠し持っていて、時々同級生に配っている。"},
+          {"key": "background", "text": "政府軍を前にして、囚人や職員を守りながら死亡した。最期まで「自分はシリウスのような看守になれていただろうか」という思いを抱えていた。"},
+          {"key": "treatment", "hidden": true},
+          {"key": "other", "text": "精神的には前世の43歳としての感覚が残っているため、現代文化の流行りに疎い。"}
+        ],
+        "images": {
+          "main": "images/cerberus/dante/next-main.png",
+          "gallery": [
+            {"category": "PORTRAIT", "file": "images/cerberus/dante/next-main.png"}
+          ]
+        }
+      }
+    }
+  ]
+}
