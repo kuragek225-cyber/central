@@ -1,0 +1,102 @@
+{
+  "defaultTimeline": "present",
+  "common": {
+    "identification": [
+      {"key": "name", "en": "NAME", "ja": "名前", "value": "ルイン・ヴェルク"},
+      {"key": "age", "en": "AGE", "ja": "年齢", "value": "26歳"},
+      {"key": "gender", "en": "GENDER", "ja": "性別", "value": "男性"},
+      {"key": "birthday", "en": "BIRTHDAY", "ja": "誕生日", "value": "4月27日"},
+      {"key": "height", "en": "HEIGHT", "ja": "身長", "value": "186cm"},
+      {"key": "weight", "en": "WEIGHT", "ja": "体重", "value": "73kg"}
+    ],
+    "organization": [
+      {"key": "affiliation", "en": "AFFILIATION", "ja": "所属", "value": "Ordina"},
+      {"key": "position", "en": "POSITION", "ja": "役職・立場", "value": "国家直属・尋問執行官"},
+      {"key": "occupation", "en": "OCCUPATION", "ja": "職業", "value": "軍人"}
+    ],
+    "personal": [
+      {"key": "first_person", "en": "FIRST PERSON", "ja": "一人称", "type": "card", "value": "俺"},
+      {"key": "second_person", "en": "SECOND PERSON", "ja": "二人称", "type": "card", "value": "お前"},
+      {"key": "blood_type", "en": "BLOOD TYPE", "ja": "血液型", "type": "card", "value": "B型"},
+      {"key": "likes", "en": "LIKES", "ja": "好きなもの", "type": "card", "value": "壊れない玩具"},
+      {"key": "voice", "en": "VOICE / SPEECH", "ja": "口調", "type": "text", "value": "〜だろうな、〜じゃねぇの？（挑発的）"},
+      {"key": "dislikes", "en": "DISLIKES", "ja": "嫌いなもの", "type": "text", "value": "壊れる玩具"},
+      {"key": "appearance", "en": "APPEARANCE", "ja": "外見", "type": "text", "value": "黒髪のショートヘア、赤い吊り目、痩せ型だが無駄のない筋肉、黒と赤をベースにした軍服、軍帽、金色のエポレット、黒のマント（裏地は赤）、黒の革手袋、挑発的な笑み"},
+      {
+        "key": "relationships",
+        "type": "relations",
+        "en": "RELATIONSHIPS",
+        "ja": "関係性",
+        "rows": [
+          {"key": "rachel", "target": "レイチェル", "value": "俺の所有物。壊れない玩具。恋愛感情はないが執着している。"},
+          {"key": "cain", "target": "カイン", "value": "実は同時期に実験体だったので接点はあるが、カインが実験施設から逃亡して以来は会っていない。会いたいと思うほどの興味もない。"},
+          {"key": "luluwa", "target": "ルルワ", "value": "誰。なんかOrdinaの王様とツラが似てんな、半分ぐらい。"},
+          {"key": "grey", "target": "グレイ", "value": "つまんねー奴。"}
+        ]
+      }
+    ],
+    "special": [
+      {"key": "ability_name", "en": "ABILITY NAME", "ja": "能力名", "type": "title", "value": "絶対命令"},
+      {"key": "overview", "en": "OVERVIEW", "ja": "概要", "type": "text", "value": "声に乗せた命令を下す事で他者を支配できる。射程圏内は声が届く範囲全域。軽い命令ならば連続して可能だが、相手の命を左右する思い命令は連続して使用すると咳込んだり吐血したりする。"}
+    ],
+    "documents": [
+      {"key": "personality", "en": "PERSONALITY", "ja": "性格と人物像", "text": "残虐無慈悲な享楽主義者。自己中心的。傲慢で狡猾。極度のサディストで、他者を服従させて支配する事を好む。人を所有物のように扱い、観察眼で相手の弱点を見抜き反応を楽しむ。暴力＝愛思考で、何度壊しても壊れないレイチェルに深く執着している。独占欲が強く、一度執着したものを絶対に逃さない。"},
+      {"key": "background", "en": "BACKGROUND", "ja": "過去と生い立ち", "text": "幼少期は実験体として育成され、過酷な訓練と支配下で成長。常に従う側の人間だったが、自身の能力で他者を従わせる快楽を知り、支配欲が肥大化した。そこからずっと、捕虜を拷問しては壊してを繰り返していたが、それだけでは満たされなくなり「壊れない玩具」を欲するように。そこで、Libertaの前線で戦うレイチェルと接触し、何度致命傷を受けても肉体が修復される姿に一目惚れした（ただし恋愛感情ではない）。レイチェルを自身の独断で捕虜として拘束し、数週間にも渡る調教の末、レイチェルを自分の所有物（部下）とした。"},
+      {"key": "relationships", "en": "RELATIONSHIPS", "ja": "人物関係"},
+      {"key": "episodes", "en": "EPISODES", "ja": "エピソードと逸話"},
+      {"key": "other", "en": "OTHER", "ja": "その他", "text": "戦闘時はナイフと銃を使用し、苦痛を与える戦い方を好むが、能力に頼らずとも高い戦闘能力を有している。Ordinaへの忠誠心は壊滅的で、国家の権力を利用して他人を支配できるから従っているだけ（本質的には国家そのものすら見下している）。"}
+    ]
+  },
+  "timelines": [
+    {
+      "id": "present",
+      "label": "現代",
+      "override": {
+        "images": {
+          "main": "images/military/ruin/present-main.png",
+          "gallery": [
+            {"category": "PORTRAIT", "file": "images/military/ruin/present-main.png"}
+          ]
+        }
+      }
+    },
+    {
+      "id": "next",
+      "label": "転生後（来世）",
+      "override": {
+        "identification": [
+          {"key": "name", "value": "神崎琉生"},
+          {"key": "age", "value": "18歳"}
+        ],
+        "organization": [
+          {"key": "affiliation", "value": "織出奈学園"},
+          {"key": "position", "value": "三年生"},
+          {"key": "occupation", "value": "高校生"}
+        ],
+        "personal": [
+          {"key": "appearance", "value": "黒髪のショートヘア、赤い吊り目、痩せ型だが無駄のない筋肉、白いシャツ、赤いネクタイ、黒いブレザー、灰色のスラックス、茶色いローファー、挑発的な笑み"},
+          {
+            "key": "relationships",
+            "rows": [
+              {"key": "rachel", "value": "俺の所有物。壊れない玩具。恋愛感情はないが根源的な所有欲や支配欲を向けているし壊れたら甘やかす。対等な関係になる事を求めていないので恋人になるつもりはない。"},
+              {"key": "cain", "value": "悪友。気が合う奴。なんか前世で見た時より丸まったなお前。"},
+              {"key": "luluwa", "value": "カインの女。髪長い方が似合ってたぞ。"},
+              {"key": "grey", "value": "マジでつまんねー奴。"}
+            ]
+          }
+        ],
+        "documents": [
+          {"key": "personality", "text": "残虐無慈悲な享楽主義者。自己中心的。傲慢で狡猾。極度のサディストで、他者を服従させて支配する事を好む。人を所有物のように扱い、観察眼で相手の弱点を見抜き反応を楽しむ。暴力＝愛思考で、何度壊しても壊れない玲衣に深く執着している。独占欲が強く、一度執着したものを絶対に逃さない。"},
+          {"key": "background", "text": "戦争末期頃、ルインを最終兵器ではなく危険個体と判断した上層部がルインの処分を決定した。ルインはその決定を察知し、本気で逃げれば逃げられるほどの実力を持ちながらレイチェルに「俺を殺せ」と能力で命令し、自身を殺させた。これはルインにとっての最後の支配であり、レイチェルに残す最後の呪い。ルインは自分が死ねばレイチェルが生き続ける事を知っているから、自分の死をレイチェルの記憶に刻み込んだ。"},
+          {"key": "other", "text": "今世では軍も国家もないので青春を全力で謳歌している。成績も良く、運動神経も抜群のため優等生ではあるが問題行動が多いため教師から警戒されている（本人はあまり気にしていない）。"}
+        ],
+        "images": {
+          "main": "images/military/ruin/next-main.png",
+          "gallery": [
+            {"category": "PORTRAIT", "file": "images/military/ruin/next-main.png"}
+          ]
+        }
+      }
+    }
+  ]
+}
