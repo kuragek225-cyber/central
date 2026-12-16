@@ -27,7 +27,7 @@
       "affiliation": "ケルベロス",
       "position": "仲裁・調節担当",
       "lead": "自認お笑い担当",
-      "image": "",
+      "image": "images/cerberus/noah/guard-main.png",
       "thumbPosition": "center"
     },
     {
@@ -37,7 +37,7 @@
       "affiliation": "ケルベロス",
       "position": "更生担当",
       "lead": "更生した元囚人",
-      "image": "",
+      "image": "images/cerberus/dante/guard-main.png",
       "thumbPosition": "center"
     },
     {
@@ -47,7 +47,7 @@
       "affiliation": "ケルベロス",
       "position": "分析・記録担当",
       "lead": "無感情な観察者",
-      "image": "",
+      "image": "images/cerberus/orphe/guard-main.png",
       "thumbPosition": "center"
     },
     {
@@ -57,7 +57,7 @@
       "affiliation": "ケルベロス",
       "position": "現場指揮官",
       "lead": "無自覚の理想主義者",
-      "image": "",
+      "image": "images/cerberus/sirius/guard-main.png",
       "thumbPosition": "center"
     },
     {
@@ -67,7 +67,7 @@
       "affiliation": "ケルベロス",
       "position": "医療・鎮静担当",
       "lead": "冷徹非情な合理主義者",
-      "image": "",
+      "image": "images/cerberus/naga/guard-main.png",
       "thumbPosition": "center"
     }
   ]
