@@ -49,4 +49,100 @@
     fw.appendChild(mk("p", "", "\u00a9 2026 Apple\u03c0"));
     footer.appendChild(fw);
   }
+
+  /* ---- BGM(サイトを開いている間、繰り返し流す。再生・停止は右下のボタン) ----
+     ・最初は止まっていて、ボタンを押すと流れ始めます(ブラウザの決まりで、自動再生はできません)
+     ・ページを移動しても、同じ位置から続けて流れます(移動の瞬間に、少し音が切れます)
+     ・「ON」の状態は、このタブを閉じるまで覚えています
+     曲のファイルは BGM_SRC の場所に置きます。ファイルがなければ、ボタンは出ません。 */
+  var BGM_SRC = "audio/bgm.mp3";
+  var BGM_VOLUME = 0.3;       /* 音量(0〜1)。小さめの固定 */
+  var BGM_KEY = "centralBgm";
+
+  function bgmLoad(){ try { return JSON.parse(sessionStorage.getItem(BGM_KEY)) || {}; } catch (e) { return {}; } }
+  function bgmSave(o){ try { sessionStorage.setItem(BGM_KEY, JSON.stringify(o)); } catch (e) {} }
+
+  (function(){
+    var state = bgmLoad();               /* { on: true/false, t: 再生位置(秒) } */
+    var audio = new Audio();
+    audio.loop = true;
+    audio.volume = BGM_VOLUME;
+    audio.preload = "none";              /* 押すまでは、曲を読み込まない(通信量を節約) */
+    audio.src = BGM_SRC;
+
+    var btn = mk("button", "bgm");
+    btn.type = "button";
+    btn.appendChild(mk("span", "bgm-note", "\u266a BGM"));
+    var stText = mk("span", "bgm-st", "OFF");
+    btn.appendChild(stText);
+    document.body.appendChild(btn);
+
+    var pendingSeek = null;
+    var waiting = false;
+    var lastSave = 0;
+
+    function render(){
+      var on = !!state.on;
+      btn.setAttribute("aria-pressed", on ? "true" : "false");
+      btn.setAttribute("aria-label", on ? "BGMを停止する" : "BGMを再生する");
+      stText.textContent = on ? "ON" : "OFF";
+      var waitingTap = on && audio.paused;
+      btn.classList.toggle("pending", waitingTap);
+      btn.title = waitingTap ? "画面を一度タップすると、BGMが再開します" : "";
+    }
+
+    function waitForGesture(){
+      if (waiting) return;
+      waiting = true;
+      var events = ["pointerdown", "keydown", "touchstart"];
+      function go(){
+        events.forEach(function(ev){ document.removeEventListener(ev, go, true); });
+        waiting = false;
+        if (state.on && audio.paused) play();
+      }
+      events.forEach(function(ev){ document.addEventListener(ev, go, true); });
+    }
+
+    function play(){
+      var p = audio.play();
+      if (p && p.catch) p.catch(function(){ render(); waitForGesture(); });   /* 自動再生がブロックされたとき */
+    }
+
+    audio.addEventListener("loadedmetadata", function(){
+      if (pendingSeek !== null && audio.duration) {
+        audio.currentTime = pendingSeek % audio.duration;
+        pendingSeek = null;
+      }
+    });
+    audio.addEventListener("playing", render);
+    audio.addEventListener("pause", render);
+    audio.addEventListener("timeupdate", function(){
+      var now = Date.now();
+      if (now - lastSave > 1000) { state.t = audio.currentTime; bgmSave(state); lastSave = now; }
+    });
+    audio.addEventListener("error", function(){ btn.hidden = true; });   /* 曲のファイルがないときは、ボタンを出さない */
+    window.addEventListener("pagehide", function(){
+      if (state.on) { state.t = audio.currentTime || state.t || 0; bgmSave(state); }
+    });
+
+    btn.addEventListener("click", function(){
+      if (state.on) {
+        state.on = false;
+        audio.pause();
+        bgmSave(state);
+      } else {
+        state.on = true;
+        if (audio.readyState < 1) pendingSeek = state.t || 0;
+        bgmSave(state);
+        play();
+      }
+      render();
+    });
+
+    render();
+    if (state.on) {            /* 前のページで ON にしていたら、同じ位置から再開する */
+      pendingSeek = state.t || 0;
+      play();
+    }
+  })();
 })();
