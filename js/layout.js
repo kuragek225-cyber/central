@@ -56,7 +56,7 @@
      ・「ON」の状態は、このタブを閉じるまで覚えています
      曲のファイルは BGM_SRC の場所に置きます。ファイルがなければ、ボタンは出ません。 */
   var BGM_SRC = "audio/bgm.mp3";
-  var BGM_VOLUME = 1;       /* 音量(0〜1)。小さめの固定 */
+  var BGM_VOLUME = 1.0;         /* 音量(0〜1)。音源本来の音量 */
   var BGM_KEY = "centralBgm";
 
   function bgmLoad(){ try { return JSON.parse(sessionStorage.getItem(BGM_KEY)) || {}; } catch (e) { return {}; } }
