@@ -1,1 +1,104 @@
-
+{
+  "defaultTimeline": "present",
+  "common": {
+    "identification": [
+      {"key": "name", "en": "NAME", "ja": "名前", "value": "レイチェル・ローレライ"},
+      {"key": "age", "en": "AGE", "ja": "年齢", "value": "24歳"},
+      {"key": "gender", "en": "GENDER", "ja": "性別", "value": "女性"},
+      {"key": "birthday", "en": "BIRTHDAY", "ja": "誕生日", "value": "未定"},
+      {"key": "height", "en": "HEIGHT", "ja": "身長", "value": "172cm"},
+      {"key": "weight", "en": "WEIGHT", "ja": "体重", "value": "52kg"}
+    ],
+    "organization": [
+      {"key": "affiliation", "en": "AFFILIATION", "ja": "所属", "value": "Ordina"},
+      {"key": "position", "en": "POSITION", "ja": "役職・立場", "value": "ルイン直属の部下"},
+      {"key": "occupation", "en": "OCCUPATION", "ja": "職業", "value": "軍人"}
+    ],
+    "personal": [
+      {"key": "first_person", "en": "FIRST PERSON", "ja": "一人称", "type": "card", "value": "私"},
+      {"key": "second_person", "en": "SECOND PERSON", "ja": "二人称", "type": "card", "value": "貴方"},
+      {"key": "blood_type", "en": "BLOOD TYPE", "ja": "血液型", "type": "card", "value": "B型"},
+      {"key": "likes", "en": "LIKES", "ja": "好きなもの", "type": "card", "value": "ルイン"},
+      {"key": "voice", "en": "VOICE / SPEECH", "ja": "口調", "type": "text", "value": "〜よね、〜かしら？（お嬢様）"},
+      {"key": "dislikes", "en": "DISLIKES", "ja": "嫌いなもの", "type": "text", "value": "構われないこと"},
+      {"key": "appearance", "en": "APPEARANCE", "ja": "外見", "type": "text", "value": "黒髪の艶のあるロングヘア、青い瞳、美人、白い軍服、軍帽、白の革手袋、銀色のエポレット、腰にレイピア、白いヒール型の軍靴、白いマント（裏地は青）、妖艶な笑み"},
+      {
+        "key": "relationships",
+        "type": "relations",
+        "en": "RELATIONSHIPS",
+        "ja": "関係性",
+        "rows": [
+          {"key": "ruin", "target": "ルイン", "value": "私のご主人様。愛してるし服従も誓ってるけど私に雑用押し付けてくるのはやめて。"},
+          {"key": "cain", "target": "カイン", "value": "面識なし。"},
+          {"key": "luluwa", "target": "ルルワ", "value": "面識なし。"},
+          {"key": "anise", "target": "アニス", "value": "ちょっと変わり者だけどいつも美味しい料理をありがとね。"},
+          {"key": "grey", "target": "グレイ", "value": "たまに軍で見かける人。どんな髪のケアしてるのか聞きたい。"}
+        ]
+      }
+    ],
+    "special": [
+      {"key": "ability_name", "en": "ABILITY NAME", "ja": "能力名", "type": "title", "value": "終焉拒絶"},
+      {"key": "overview", "en": "OVERVIEW", "ja": "概要", "type": "text", "value": "不死の能力で何をされても死なず、肉体が再生する。不老ではないので死ぬ方法は寿命のみ。要は半不死身。"}
+    ],
+    "documents": [
+      {"key": "personality", "en": "PERSONALITY", "ja": "性格と人物像", "text": "表面上は妖艶なお姉さん（猫かぶり）。天性の人誑し且つ魔性の女。能力故に自分を雑に扱う傾向にある。ルインに振り回されている苦労人だが世話焼き気質なので放っておけない。自称常識人だが、素は快楽主義。普段は凛々しいお嬢様口調を維持しているが素は口が悪く、表に出ていないだけでルイン以外には薄情で狡猾。"},
+      {"key": "background", "en": "BACKGROUND", "ja": "過去と生い立ち", "text": "元Libertaの国家直属・特務指揮官。死なないからという理由で普通ならば一人では不可能な任務を任されたり（人々に悪気はなくレイチェルの実力を信頼しているだけ）、望んでもいないのに神格化されたりした事で精神的に不安定となり、自分よりも実力のある人間に全て委ねてしまいたいという従属欲求が肥大化した。ルインに捕らえられた後、Ordinaの最恐れと謳われているルインと深く関わった自分を、Libertaが以前と同じように受け入れてくれる保証はなく、最悪の場合裏切り者と疑われる可能性すらある事に対して諦観を感じ、徐々にルインに命令される事に奇妙な安心感を感じるようになる。ルインが命令してくれる限り、自分は何をするべきなのか考えなくていいと考えるようになり、長い葛藤の末に自らルインに膝をついた。"},
+      {"key": "relationships", "en": "RELATIONSHIPS", "ja": "人物関係"},
+      {"key": "episodes", "en": "EPISODES", "ja": "エピソードと逸話"},
+      {"key": "other", "en": "OTHER", "ja": "その他", "text": "戦闘時は切っ先に毒を塗ったレイピアを使用する（人を斬れるほどの腕力を持ち合わせていないから）。Ordinaへの忠誠心は皆無で、あくまでルインに忠誠を誓っているため（そもそもLibertaにも忠誠を誓っていなかった）。軽い傷ではすぐに再生してしまう身体故に自己破壊欲求が強く、壊されないと満たされない。"}
+    ]
+  },
+  "timelines": [
+    {
+      "id": "present",
+      "label": "現代",
+      "override": {
+        "images": {
+          "main": "images/military/rachel/present-main.png",
+          "gallery": [
+            {"category": "PORTRAIT", "file": "images/military/rachel/present-main.png"}
+          ]
+        }
+      }
+    },
+    {
+      "id": "next",
+      "label": "転生後（来世）",
+      "override": {
+        "identification": [
+          {"key": "name", "value": "水瀬玲衣"},
+          {"key": "age", "value": "18歳"}
+        ],
+        "organization": [
+          {"key": "affiliation", "value": "織出奈学園"},
+          {"key": "position", "value": "三年生"},
+          {"key": "occupation", "value": "高校生"}
+        ],
+        "personal": [
+          {"key": "appearance", "value": "艶のある黒髪のロングヘア、青い瞳、美人、白いシャツ、青と灰色のストライプリボン、黒に近いチャコールグレーのブレザー（銀色の縁取り）、黒と灰色と白をかけ合わせたチェック柄のプリーツスカート、黒のローファー、妖艶な笑み"},
+          {
+            "key": "relationships",
+            "rows": [
+              {"key": "ruin", "target": "琉生（前世のルイン）", "value": "私のご主人様。依存してると同時に憎んでる。"},
+              {"key": "cain", "target": "魁（前世のカイン）", "value": "琉生のお友達。ちょっと琉生と距離が近すぎ。"},
+              {"key": "luluwa", "target": "瑠々羽（前世のルルワ）", "value": "可愛い女の子。大好き。"},
+              {"key": "anise", "target": "膳（前世のアニス）", "value": "味覚分かるようになってよかったわね。"},
+              {"key": "grey", "target": "帝央（前世のグレイ）", "value": "髪質のケアについて教えて欲しい。"}
+            ]
+          }
+        ],
+        "documents": [
+          {"key": "personality", "text": "表面上は妖艶なお姉さん（猫被り）。能力故に自分を雑に扱う傾向にある。天性の人誑し且つ魔性の女。琉生に振り回されている苦労人だが世話焼き気質なので放っておけない。自称常識人だが快楽主義者。素はプライドが高く生意気で、琉生以外に薄情で狡猾。"},
+          {"key": "background", "text": "ルインを失っても、能力の関係上自殺すら出来ず、寿命を迎えるまでルインの呪いに囚われ続けていた。。"},
+          {"key": "other", "text": "前世でルインを失った事がトラウマで稀にパニックを起こす。今世ではどこか壊れていて、前世と変わらず従属欲求と自己破壊欲求が強い。"}
+        ],
+        "images": {
+          "main": "images/military/rachel/next-main.png",
+          "gallery": [
+            {"category": "PORTRAIT", "file": "images/military/rachel/next-main.png"}
+          ]
+        }
+      }
+    }
+  ]
+}
