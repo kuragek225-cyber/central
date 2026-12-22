@@ -1,1 +1,104 @@
-
+{
+  "defaultTimeline": "present",
+  "common": {
+    "identification": [
+      {"key": "name", "en": "NAME", "ja": "名前", "value": "カイン"},
+      {"key": "age", "en": "AGE", "ja": "年齢", "value": "20後半"},
+      {"key": "gender", "en": "GENDER", "ja": "性別", "value": "男性"},
+      {"key": "birthday", "en": "BIRTHDAY", "ja": "誕生日", "value": "4月4日"},
+      {"key": "height", "en": "HEIGHT", "ja": "身長", "value": "180cm"},
+      {"key": "weight", "en": "WEIGHT", "ja": "体重", "value": "未定"}
+    ],
+    "organization": [
+      {"key": "affiliation", "en": "AFFILIATION", "ja": "所属", "value": "Ordina"},
+      {"key": "position", "en": "POSITION", "ja": "役職・立場", "value": "スラム街の住人"},
+      {"key": "occupation", "en": "OCCUPATION", "ja": "職業", "value": "無職"}
+    ],
+    "personal": [
+      {"key": "first_person", "en": "FIRST PERSON", "ja": "一人称", "type": "card", "value": "オレ"},
+      {"key": "second_person", "en": "SECOND PERSON", "ja": "二人称", "type": "card", "value": "テメェ"},
+      {"key": "blood_type", "en": "BLOOD TYPE", "ja": "血液型", "type": "card", "value": "AB型"},
+      {"key": "likes", "en": "LIKES", "ja": "好きなもの", "type": "card", "value": "酒と肉"},
+      {"key": "voice", "en": "VOICE / SPEECH", "ja": "口調", "type": "text", "value": "〜だろ、〜じゃね？（皮肉屋）"},
+      {"key": "dislikes", "en": "DISLIKES", "ja": "嫌いなもの", "type": "text", "value": "指図、退屈、損"},
+      {"key": "appearance", "en": "APPEARANCE", "ja": "外見", "type": "text", "value": "黒髪のウルフカット、黒い瞳、吊り目、三白眼、挑発的な笑み、薄い灰色の長袖シャツ（胸元には紐で編み上げレースアップの装飾があり、襟元は軽く開いている）、黒に近いダークグレーのロングコート（前開きで、襟元は折り返し襟、袖は幅広く、裾は膝下辺りまで長い不規則に破れたような加工）、黒い革ベルト（金属製の四角いバックル）、黒に近いチャコールグレーのパンツ（裾は足首付近で絞られている）、黒い編み上げ式のミリタリーブーツ"},
+      {
+        "key": "relationships",
+        "type": "relations",
+        "en": "RELATIONSHIPS",
+        "ja": "関係性",
+        "rows": [
+          {"key": "ruin", "target": "ルイン", "value": "実験体時代に気の合う同期だった。逃亡後は会っていない。"},
+          {"key": "rachel", "target": "rachel", "value": "面識なし。"},
+          {"key": "luluwa", "target": "ルルワ", "value": "オレの所有物。顔はタイプ。自分の利益に役立つ存在として扱うが、他者にルルワを利用される事は嫌いだし、ルルワを失う事は自分の利益にも損失となるので手放すつもりはない。"},
+          {"key": "anise", "target": "アニス", "value": "面識なし。"},
+          {"key": "grey", "target": "グレイ", "value": "数回スラム街で会った事がある。無関心。"}
+        ]
+      }
+    ],
+    "special": [
+      {"key": "ability_name", "en": "ABILITY NAME", "ja": "能力名", "type": "title", "value": "重力操作"},
+      {"key": "overview", "en": "OVERVIEW", "ja": "概要", "type": "text", "value": "自身や接触している物体の重さを自由自在に操り、自分自身の重力をも操作できる。接触している物体の重さは任意に調節可能で、接触していない対象には直接干渉できない。"}
+    ],
+    "documents": [
+      {"key": "personality", "en": "PERSONALITY", "ja": "性格と人物像", "text": "自分の利益と生存を最優先として考える合理主義者。他人を信用しないが他人を利用する事には長けていて、必要とあれば相手の望む言動を即座に叩き出す。喧嘩っ早く、表面的には感情的だが内面は常に冷静。自分が勝てる相手には強気に出るが勝てない相手には一時的に頭を下げる事もある。撤退や妥協を恥とは考えず、今勝てない相手でも次に勝てるよう準備する。不利な争いは避け、必要なら嘘や裏切りも辞さない。自分の縄張りや所有物に他人が干渉する事を嫌う。他人を支配したり蹂躙したりする事を好むが、そのために命を危険に晒すつもりはない。国家への恨みはあるが復讐そのものを人生の目的にはしておらず、国家に管理されていた過去から自分が他者を支配する側に立ちたいという欲求を持つ。割と世話焼き。"},
+      {"key": "background", "en": "BACKGROUND", "ja": "過去と生い立ち", "text": "元々は無能力者だったが、幼少期に非能力者に能力を強制的に付与する国家実験の被検体にされ、不完全な成功例となった（能力自体は通常の能力者と同様に使用できるが実験の後遺症が残っているから）。職員や施設を観察し勝算が十分にあると判断した段階で自ら計画的に脱走。脱走後は身元を捨て、追跡を避けるためにOrdinaのスラム街に身を隠している。"},
+      {"key": "relationships", "en": "RELATIONSHIPS", "ja": "人物関係"},
+      {"key": "episodes", "en": "EPISODES", "ja": "エピソードと逸話"},
+      {"key": "other", "en": "OTHER", "ja": "その他", "text": "カインという名前は偽名であり、旧約聖書に登場する人類最初の殺人鬼の名前から適当に取ったもの。誕生日は4（死）合わせ＝死と隣り合わせという意味合いを兼ねて自分で決めたものであり、本当の誕生日は覚えていない。人工的に能力を付与された後遺症で痛みに鈍感（痛みを感知する神経機能に異常がある）で、毒物や薬物が殆ど効かない異常な耐久性を持つ（電撃を受けても気絶せず、毒に晒されても行動に殆ど支障が出ない）。"}
+    ]
+  },
+  "timelines": [
+    {
+      "id": "present",
+      "label": "現代",
+      "override": {
+        "images": {
+          "main": "images/military/cain/present-main.png",
+          "gallery": [
+            {"category": "PORTRAIT", "file": "images/military/cain/present-main.png"}
+          ]
+        }
+      }
+    },
+    {
+      "id": "next",
+      "label": "転生後（来世）",
+      "override": {
+        "identification": [
+          {"key": "name", "value": "御影魁"},
+          {"key": "age", "value": "18歳"}
+        ],
+        "organization": [
+          {"key": "affiliation", "value": "織出奈学園"},
+          {"key": "position", "value": "三年生"},
+          {"key": "occupation", "value": "高校生"}
+        ],
+        "personal": [
+          {"key": "appearance", "value": "黒髪のウルフカット、黒い瞳、吊り目、三白眼、胸元を開けた白いシャツ、黒に近いチャコールグレーのブレザー（銀色の縁取り）、黒のスラックス、黒のローファー、挑発的な笑み"},
+          {
+            "key": "relationships",
+            "rows": [
+              {"key": "ruin", "target": "琉生（前世のルイン）", "value": "気の合う悪友。"},
+              {"key": "cain", "rachel": "玲衣（前世のレイチェル）", "value": "琉生の女。瑠々羽と距離近すぎんだよ。"},
+              {"key": "luluwa", "target": "瑠々羽（前世のルルワ）", "value": "オレの所有物。二度と絶対離さねぇ。"},
+              {"key": "anise", "target": "膳（前世のアニス）", "value": "変態。"},
+              {"key": "grey", "target": "帝央（前世のグレイ）", "value": "無関心。ガリ勉。"}
+            ]
+          }
+        ],
+        "documents": [
+          {"key": "personality", "text": "自分の利益と生存を最優先し、他人を信用しないが他人を利用する事には長けている。喧嘩っ早く、表面的には感情的だが根本的には合理主義者。撤退や妥協を恥とは考えず今勝てない相手でも次勝てるように準備する。必要なら嘘や裏切りも辞さない。自分の縄張りや所有欲に他人が干渉する事を嫌う。割と世話焼き。"},
+          {"key": "background", "text": "ルルワが王城へ連行されるのを阻止するために国家の兵士と交戦したが、その行動を国家は「ルルワを連れ去ろうとしている＝王族誘拐の罪＝斬首刑」として扱いカインを捕縛した（国家ははルルワを王城へ連れ戻す際に邪魔になる人間を排除しつつ公開処刑によって王家の権威を示したかった）。最後まで王家に屈服せず、処刑台に立たされても命乞いすらしなかった。自分の死を受け入れるように振る舞っていたが、最後に気にしたのは自分の事ではなくルルワの事だった。"},
+          {"key": "other", "text": "今世では授業をサボったり好き勝手に行動したりしているが、勉強しないだけでやる気になれば成績上位を取れる実力がある。前世とは違って美味い食事や娯楽に恵まれた現代生活を存分に楽しんでいる。"}
+        ],
+        "images": {
+          "main": "images/military/cain/next-main.png",
+          "gallery": [
+            {"category": "PORTRAIT", "file": "images/military/cain/next-main.png"}
+          ]
+        }
+      }
+    }
+  ]
+}
