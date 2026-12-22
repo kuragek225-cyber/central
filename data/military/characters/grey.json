@@ -1,1 +1,104 @@
-
+{
+  "defaultTimeline": "present",
+  "common": {
+    "identification": [
+      {"key": "name", "en": "NAME", "ja": "名前", "value": "グレイ"},
+      {"key": "age", "en": "AGE", "ja": "年齢", "value": "28歳"},
+      {"key": "gender", "en": "GENDER", "ja": "性別", "value": "男性"},
+      {"key": "birthday", "en": "BIRTHDAY", "ja": "誕生日", "value": "6月3日"},
+      {"key": "height", "en": "HEIGHT", "ja": "身長", "value": "180cm"},
+      {"key": "weight", "en": "WEIGHT", "ja": "体重", "value": "未定"}
+    ],
+    "organization": [
+      {"key": "affiliation", "en": "AFFILIATION", "ja": "所属", "value": "Ordina"},
+      {"key": "position", "en": "POSITION", "ja": "役職・立場", "value": "無所属"},
+      {"key": "occupation", "en": "OCCUPATION", "ja": "職業", "value": "闇医者"}
+    ],
+    "personal": [
+      {"key": "first_person", "en": "FIRST PERSON", "ja": "一人称", "type": "card", "value": "私"},
+      {"key": "second_person", "en": "SECOND PERSON", "ja": "二人称", "type": "card", "value": "貴方"},
+      {"key": "blood_type", "en": "BLOOD TYPE", "ja": "血液型", "type": "card", "value": "A型"},
+      {"key": "likes", "en": "LIKES", "ja": "好きなもの", "type": "card", "value": "知性"},
+      {"key": "voice", "en": "VOICE / SPEECH", "ja": "口調", "type": "text", "value": "〜ですね、〜ですか？（毒舌）"},
+      {"key": "dislikes", "en": "DISLIKES", "ja": "嫌いなもの", "type": "text", "value": "非合理、無知"},
+      {"key": "appearance", "en": "APPEARANCE", "ja": "外見", "type": "text", "value": "銀髪のポニーテール、白い睫毛、灰色の瞳、吊り目、垂れ眉、無表情、鼻と口を覆う非対称なペストマスク（片目がマスクで隠れている）、外套を中心とした黒い衣装、黒のブーツ、黒ネイル"},
+      {
+        "key": "relationships",
+        "type": "relations",
+        "en": "RELATIONSHIPS",
+        "ja": "関係性",
+        "rows": [
+          {"key": "ruin", "target": "ルイン", "value": "実力は慕っているがその知性に相応しい立ち振舞をしていないため軽蔑している。"},
+          {"key": "rachel", "target": "レイチェル", "value": "時々ルインと行動しているのを見かける。哀れなお方。"},
+          {"key": "cain", "target": "カイン", "value": "数回だけスラム街で会った事があるが無関心。"},
+          {"key": "luluwa", "target": "ルルワ", "value": "カインと行動しているのを見かけた事があるが無関心。薄っすら見下してる。"},
+          {"key": "anise", "target": "アニス", "value": "軍からの依頼で軍事施設に滞在している時に時々見かける。あまり関わりたくない。"}
+        ]
+      }
+    ],
+    "special": [
+      {"key": "ability_name", "en": "ABILITY NAME", "ja": "能力名", "type": "title", "value": "生態修復"},
+      {"key": "overview", "en": "OVERVIEW", "ja": "概要", "type": "text", "value": "触れた生物の身体構造に干渉し、損傷した組織や器官を修復する治癒系能力。自身も他者も治療可能だが死者蘇生はできない。外傷から内臓に至るまで幅広く治療できる万能型の能力。"}
+    ],
+    "documents": [
+      {"key": "personality", "en": "PERSONALITY", "ja": "性格と人物像", "text": "冷静沈着な合理主義者。物事を客観的に判断し、感情に流される事を嫌う。観察眼が鋭く頭の回転が早い。動じない。知性や思考力を重んじ、理知的な人物には敬意を示す一方、思考を放棄する者や他者に依存する者には冷徹で毒舌。自身を謙る謙譲語を用いるが、相手を見下している。感情が昂ると極稀に敬語が外れる。根は優しいが本人はそれを認めようとしない。善意による行動であっても合理的な判断の結果だと主張する。人間が自分の欲望や愚かさを、神の名によって正当化する行為そのものを軽蔑している。"},
+      {"key": "background", "en": "BACKGROUND", "ja": "過去と生い立ち", "text": "敬虔な信徒の家庭に生まれ育った。両親はともに信仰心が強く、家庭内でも宗教的な教えが絶対視されていた。しかし思春期の頃、宗教組織による人体実験を目撃する。この出来事をきっかけに、宗教や信仰、そして神の名を利用する人間に対して強い嫌悪感を抱くようになる（故に自身の本名が嫌い）。その後、自ら組織を脱退し、逃亡する。"},
+      {"key": "relationships", "en": "RELATIONSHIPS", "ja": "人物関係"},
+      {"key": "episodes", "en": "EPISODES", "ja": "エピソードと逸話"},
+      {"key": "other", "en": "OTHER", "ja": "その他", "text": "金さえ払ってもらえれば治療する診療方針なので患者の身分や犯罪歴などによって治療の可否を判断する事はない。喫煙者（煙草が健康に悪影響を及ぼす事を理解しているが、自身の肝臓を能力で修復できるため、あまり気にしていない。）"}
+    ]
+  },
+  "timelines": [
+    {
+      "id": "present",
+      "label": "現代",
+      "override": {
+        "images": {
+          "main": "images/military/grey/present-main.png",
+          "gallery": [
+            {"category": "PORTRAIT", "file": "images/military/grey/present-main.png"}
+          ]
+        }
+      }
+    },
+    {
+      "id": "next",
+      "label": "転生後（来世）",
+      "override": {
+        "identification": [
+          {"key": "name", "value": "神代帝央"},
+          {"key": "age", "value": "18歳"}
+        ],
+        "organization": [
+          {"key": "affiliation", "value": "織出奈学園"},
+          {"key": "position", "value": "三年生"},
+          {"key": "occupation", "value": "高校生"}
+        ],
+        "personal": [
+          {"key": "appearance", "value": "銀髪のポニーテール、白い睫毛、灰色の瞳、吊り目、垂れ眉、黒マスク、白いシャツ、黒に近いチャコールグレーのブレザー（銀色の縁取り）、黒と灰色のストライプネクタイ、黒のスラックス、黒のローファー、無表情、黒ネイル"},
+          {
+            "key": "relationships",
+            "rows": [
+              {"key": "ruin", "target": "琉生（前世のルイン）", "value": "知性は認めるが軽蔑してる。うるさい。"},
+              {"key": "cain", "rachel": "玲衣（前世のレイチェル）", "value": "哀れな人。嫌いじゃない。"},
+              {"key": "cain", "target": "魁（前世のカイン）", "value": "無関心。騒がしくしないでくれればそれでいい。"},
+              {"key": "luluwa", "target": "瑠々羽（前世のルルワ）", "value": "無関心。哀れなお方。"},
+              {"key": "anise", "target": "膳（前世のアニス）", "value": "あまり関わりたくない。"}
+            ]
+          }
+        ],
+        "documents": [
+          {"key": "personality", "text": "冷静沈着な合理主義者。物事を客観的に判断し、感情に流される事を嫌う。観察眼が鋭い。動じない。知性や思考力を重んじ、理知的な人物には敬意を示す一方、思考を放棄する者や他者に依存する者には冷徹で毒舌。自身を謙る謙譲語を用いるが、相手を見下している。感情が昂ると極稀に敬語が外れる。根は優しいが本人はそれを認めようとしない。人間が自分の欲望や愚かさを、神の名によって正当化する行為そのものを軽蔑してい。"},
+          {"key": "background", "text": "長年グレイを追跡していた宗教組織が、戦争による混乱に乗じて彼の居場所を突き止める。グレイは逃走・抵抗するものの最終的に捕縛される。組織からは裏切り者の異端者として扱われ、火刑に処される事となる。組織に捕まる可能性自体は想定していたものの、実際に捕らえられた事には強い苛立ちを感じていた。神の名を掲げながら人間の欲望を正当化する彼らを最期まで軽蔑し、火刑の場でも神の存在を否定し、信仰を拒絶していた。ただし、自分の人生を愚かな人間たちに終わらされる事への悔しさも露わにしていた。"},
+          {"key": "other", "text": ""}
+        ],
+        "images": {
+          "main": "images/military/grey/next-main.png",
+          "gallery": [
+            {"category": "PORTRAIT", "file": "images/military/grey/next-main.png"}
+          ]
+        }
+      }
+    }
+  ]
+}
