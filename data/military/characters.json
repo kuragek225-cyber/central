@@ -28,7 +28,7 @@
       "position": "スラム街の住人",
       "lead": "修羅を住く者",
       "image": "images/military/cain/present-main.png",
-      "thumbPosition": "center"
+      "thumbPosition": "50% 1%"
     },
     {
       "id": "luluwa",
@@ -38,7 +38,7 @@
       "position": "無職",
       "lead": "蠱惑のファム・ファタール",
       "image": "images/military/luluwa/present-main.png",
-      "thumbPosition": "center"
+      "thumbPosition": "50% 1%"
     },
     {
       "id": "anise",
