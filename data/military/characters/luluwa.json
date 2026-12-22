@@ -3,7 +3,7 @@
   "common": {
     "identification": [
       {"key": "name", "en": "NAME", "ja": "名前", "value": "ルルワ"},
-      {"key": "age", "en": "AGE", "ja": "年齢", "value": "20後半"},
+      {"key": "age", "en": "AGE", "ja": "年齢", "value": "20代後半"},
       {"key": "gender", "en": "GENDER", "ja": "性別", "value": "女性"},
       {"key": "birthday", "en": "BIRTHDAY", "ja": "誕生日", "value": "未定"},
       {"key": "height", "en": "HEIGHT", "ja": "身長", "value": "170cm"},
@@ -83,7 +83,7 @@
               {"key": "cain", "rachel": "玲衣（前世のレイチェル）", "value": "大好きなお友達。可愛い。"},
               {"key": "cain", "target": "魁（前世のカイン）", "value": "私も好きだけど急に触れるのはやめて。"},
               {"key": "anise", "target": "膳（前世のアニス）", "value": "料理のコツ教えてほしい。"},
-              {"key": "grey", "target": "帝央（前世のグレイ）", "value": "あ、ども。。"}
+              {"key": "grey", "target": "帝央（前世のグレイ）", "value": "あ、ども。"}
             ]
           }
         ],
