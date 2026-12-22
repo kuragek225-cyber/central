@@ -48,7 +48,7 @@
       "position": "料理人",
       "lead": "イカれたカニバリスト",
       "image": "images/military/anise/present-main.png",
-      "thumbPosition": "center"
+      "thumbPosition": "50% 1%"
     },
     {
       "id": "grey",
@@ -58,7 +58,7 @@
       "position": "闇医者",
       "lead": "冷徹非情な合理主義者",
       "image": "images/military/grey/present-main.png",
-      "thumbPosition": "center"
+      "thumbPosition": "50% 1%"
     }
   ]
 }
