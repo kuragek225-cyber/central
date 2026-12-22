@@ -5,7 +5,7 @@
       {"key": "name", "en": "NAME", "ja": "名前", "value": "アニス・カルネ"},
       {"key": "age", "en": "AGE", "ja": "年齢", "value": "24歳"},
       {"key": "gender", "en": "GENDER", "ja": "性別", "value": "男性"},
-      {"key": "birthday", "en": "BIRTHDAY", "ja": "誕生日", "value": "未定"},
+      {"key": "birthday", "en": "BIRTHDAY", "ja": "誕生日", "value": "11月20日"},
       {"key": "height", "en": "HEIGHT", "ja": "身長", "value": "174cm"},
       {"key": "weight", "en": "WEIGHT", "ja": "体重", "value": "未定"}
     ],
@@ -80,9 +80,9 @@
             "key": "relationships",
             "rows": [
               {"key": "ruin", "target": "琉生（前世のルイン）", "value": "無邪気なお方。"},
-              {"key": "cain", "rachel": "玲衣（前世のレイチェル）", "value": "時折見せる壊れた表情が美しい。"},
+              {"key": "rachel", "rachel": "玲衣（前世のレイチェル）", "value": "時折見せる壊れた表情が美しい。"},
               {"key": "cain", "target": "魁（前世のカイン）", "value": "自由気ままな猫みたいなお方。"},
-              {"key": "anise", "target": "瑠々羽（前世のルルワ）", "value": "料理ならいくらでも教えて差し上げますよ。"},
+              {"key": "luluwa", "target": "瑠々羽（前世のルルワ）", "value": "料理ならいくらでも教えて差し上げますよ。"},
               {"key": "grey", "target": "帝央（前世のグレイ）", "value": "仲良くなりたい。"}
             ]
           }
