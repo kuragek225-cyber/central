@@ -3,7 +3,7 @@
   "common": {
     "identification": [
       {"key": "name", "en": "NAME", "ja": "名前", "value": "カイン"},
-      {"key": "age", "en": "AGE", "ja": "年齢", "value": "20後半"},
+      {"key": "age", "en": "AGE", "ja": "年齢", "value": "20代後半"},
       {"key": "gender", "en": "GENDER", "ja": "性別", "value": "男性"},
       {"key": "birthday", "en": "BIRTHDAY", "ja": "誕生日", "value": "4月4日"},
       {"key": "height", "en": "HEIGHT", "ja": "身長", "value": "180cm"},
