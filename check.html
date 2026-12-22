@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>SITE CHECK — CENTRAL</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Noto+Sans+JP:wght@400;500;700&family=Playfair+Display:wght@500;600&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<style>
+.ck-run{margin-top:20px;padding:12px 22px;background:var(--panel);border:1px solid var(--accent);color:var(--text);font-family:var(--f-mono);font-size:.8rem;letter-spacing:.1em;cursor:pointer}
+.ck-run:disabled{opacity:.5;cursor:default}
+.ck-sum{margin-top:24px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.ck-sum div{padding:12px 14px;background:var(--panel);border:1px solid var(--line);font-family:var(--f-mono);font-size:.75rem;color:var(--sub)}
+.ck-sum b{display:block;font-size:1.4rem;color:var(--text)}
+.ck-list{list-style:none;margin:16px 0 0;padding:0}
+.ck-item{padding:10px 4px;border-bottom:1px solid var(--line);font-size:.86rem;overflow-wrap:anywhere}
+.ck-item .where{display:block;font-size:.76rem;color:var(--sub)}
+.ck-h{margin:32px 0 0;font-family:var(--f-mono);font-size:.8rem;letter-spacing:.12em}
+.ck-h.e{color:#d98a8a}.ck-h.w{color:var(--warn)}.ck-h.i{color:var(--sub)}
+.ck-ok{margin-top:24px;padding:14px 16px;border:1px solid var(--accent);background:var(--panel);font-size:.9rem}
+.ck-copy{margin-top:24px;padding:8px 16px;background:transparent;border:1px solid var(--line);color:var(--sub);font-family:var(--f-mono);font-size:.72rem;cursor:pointer}
+@media (max-width:520px){.ck-sum{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header class="site-header" id="site-header"></header>
+
+<main>
+  <div class="wrap">
+    <div style="padding-top:32px">
+      <div class="index-head">
+        <h2>SITE CHECK</h2>
+        <p>総点検(作者用)</p>
+      </div>
+      <p style="font-size:.9rem;color:var(--sub);max-width:36em">全作品のデータを読んで、ファイルの抜け・書き間違い・「(仮)」の残り・重い画像を、一覧にします。画面の見た目(スマホ表示など)は、目で確認してください。公開前に、このファイル(check.html)を消してもかまいません。</p>
+      <button class="ck-run" id="run" type="button">チェックを実行</button>
+      <div id="out"></div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer" id="site-footer"></footer>
+
+<script src="js/layout.js"></script>
+<script src="js/check.js"></script>
+<script>
+const run = document.getElementById("run");
+const out = document.getElementById("out");
+function el(tag, cls, text){ const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }
+
+run.addEventListener("click", async function(){
+  run.disabled = true;
+  run.textContent = "確認しています…(数十秒かかることがあります)";
+  out.textContent = "";
+  let result;
+  try { result = await runCheck(); }
+  catch (e) { out.appendChild(el("div", "notice", "点検を実行できませんでした: " + e.message)); run.disabled = false; run.textContent = "チェックを実行"; return; }
+
+  const by = { ERROR: [], WARNING: [], INFO: [] };
+  result.issues.forEach(function(i){ (by[i.level] || by.INFO).push(i); });
+  const mb = (result.stats.imageBytes / 1048576).toFixed(1);
+
+  const sum = el("div", "ck-sum");
+  [["ERROR", by.ERROR.length], ["WARNING", by.WARNING.length], ["INFO", by.INFO.length]].forEach(function(x){
+    const d = el("div"); d.appendChild(el("b", "", String(x[1]))); d.appendChild(document.createTextNode(x[0])); sum.appendChild(d);
+  });
+  out.appendChild(sum);
+  out.appendChild(el("p", "", "読み込んだファイル " + result.stats.files + " 個 / 画像 " + result.stats.images + " 枚(合計 約 " + mb + " MB。公開の目安は、全体で約1GBまで)"));
+  out.lastChild.style.cssText = "margin:14px 0 0;font-size:.8rem;color:var(--sub)";
+
+  if (by.ERROR.length === 0 && by.WARNING.length === 0) out.appendChild(el("div", "ck-ok", "ERROR と WARNING はありません。公開前の確認の、次の段階へ進めます。"));
+
+  const labels = { ERROR: ["e", "ERROR(直さないと困るもの)"], WARNING: ["w", "WARNING(公開前に見直したいもの)"], INFO: ["i", "INFO(参考)"] };
+  ["ERROR", "WARNING", "INFO"].forEach(function(lv){
+    if (!by[lv].length) return;
+    out.appendChild(el("h3", "ck-h " + labels[lv][0], labels[lv][1]));
+    const ul = el("ul", "ck-list");
+    by[lv].forEach(function(i){
+      const li = el("li", "ck-item");
+      li.appendChild(el("span", "where", i.where));
+      li.appendChild(document.createTextNode(i.msg));
+      ul.appendChild(li);
+    });
+    out.appendChild(ul);
+  });
+
+  const copy = el("button", "ck-copy", "結果をコピー(チャットに貼れます)");
+  copy.type = "button";
+  copy.addEventListener("click", function(){
+    const text = ["ERROR " + by.ERROR.length + " / WARNING " + by.WARNING.length + " / INFO " + by.INFO.length].concat(
+      result.issues.map(function(i){ return "[" + i.level + "] " + i.where + ": " + i.msg; })).join("\n");
+    if (navigator.clipboard) navigator.clipboard.writeText(text).then(function(){ copy.textContent = "コピーしました"; });
+  });
+  out.appendChild(copy);
+
+  run.disabled = false;
+  run.textContent = "もう一度チェックを実行";
+});
+</script>
+</body>
+</html>
