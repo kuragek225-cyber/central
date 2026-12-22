@@ -1,1 +1,104 @@
-
+{
+  "defaultTimeline": "present",
+  "common": {
+    "identification": [
+      {"key": "name", "en": "NAME", "ja": "名前", "value": "ルルワ"},
+      {"key": "age", "en": "AGE", "ja": "年齢", "value": "20後半"},
+      {"key": "gender", "en": "GENDER", "ja": "性別", "value": "女性"},
+      {"key": "birthday", "en": "BIRTHDAY", "ja": "誕生日", "value": "未定"},
+      {"key": "height", "en": "HEIGHT", "ja": "身長", "value": "170cm"},
+      {"key": "weight", "en": "WEIGHT", "ja": "体重", "value": "50kg"}
+    ],
+    "organization": [
+      {"key": "affiliation", "en": "AFFILIATION", "ja": "所属", "value": "Ordina"},
+      {"key": "position", "en": "POSITION", "ja": "役職・立場", "value": "スラム街の住人"},
+      {"key": "occupation", "en": "OCCUPATION", "ja": "職業", "value": "無職"}
+    ],
+    "personal": [
+      {"key": "first_person", "en": "FIRST PERSON", "ja": "一人称", "type": "card", "value": "私"},
+      {"key": "second_person", "en": "SECOND PERSON", "ja": "二人称", "type": "card", "value": "あんた"},
+      {"key": "blood_type", "en": "BLOOD TYPE", "ja": "血液型", "type": "card", "value": "A型"},
+      {"key": "likes", "en": "LIKES", "ja": "好きなもの", "type": "card", "value": "酒"},
+      {"key": "voice", "en": "VOICE / SPEECH", "ja": "口調", "type": "text", "value": "〜でしょ、〜じゃないの（砕けてる）"},
+      {"key": "dislikes", "en": "DISLIKES", "ja": "嫌いなもの", "type": "text", "value": "肉"},
+      {"key": "appearance", "en": "APPEARANCE", "ja": "外見", "type": "text", "value": "黒髪のロングヘア、黒い瞳、温厚な笑み、薄い灰色の長袖シャツ（胸元には紐で編み上げレースアップの装飾があり、襟元は軽く開いている）、黒に近いダークグレーのロングコート（前開きで、襟元は折り返し襟、袖は幅広く、裾は膝下辺りまで長い不規則に破れたような加工）、黒い革ベルト（金属製の四角いバックル）、黒に近いチャコールグレーのパンツ（裾は足首付近で絞られている）、黒い編み上げ式のミリタリーブーツ"},
+      {
+        "key": "relationships",
+        "type": "relations",
+        "en": "RELATIONSHIPS",
+        "ja": "関係性",
+        "rows": [
+          {"key": "ruin", "target": "ルイン", "value": "面識なし。"},
+          {"key": "rachel", "target": "レイチェル", "value": "面識なし。"},
+          {"key": "cain", "target": "カイン", "value": "協力者。顔はタイプ。最初はうざいけど嫌いじゃない程度の認識だったのに最近恋心を自覚し自分でも困惑している。"},
+          {"key": "anise", "target": "アニス", "value": "面識なし。"},
+          {"key": "grey", "target": "グレイ", "value": "遠目で見かけた事はある。"}
+        ]
+      }
+    ],
+    "special": [
+      {"key": "ability_name", "en": "ABILITY NAME", "ja": "能力名", "type": "title", "value": "夢幻芳香"},
+      {"key": "overview", "en": "OVERVIEW", "ja": "概要", "type": "text", "value": "自身の肌から放たれる香りによって、吸い込んだ周囲の者に幻覚を見せたりほろ酔い状態にしたりできる。"}
+    ],
+    "documents": [
+      {"key": "personality", "en": "PERSONALITY", "ja": "性格と人物像", "text": "基本的に温厚。思ったことは何でも言うサバサバしているタイプ。所謂おもしれー女。生きるためならば手段を選ばず自分の身も心も道具として利用する。案外チョロい。"},
+      {"key": "background", "en": "BACKGROUND", "ja": "過去と生い立ち", "text": "生活資金を得るために毎日好きでもない男の夜のお相手をする日々を続けていたところ、カインに協力者として共同生活を送る事を提案され承諾した（カインがルルワを守る代わりに、ルルワがカインの仕事に協力し能力を使用する事が条件）。"},
+      {"key": "relationships", "en": "RELATIONSHIPS", "ja": "人物関係"},
+      {"key": "episodes", "en": "EPISODES", "ja": "エピソードと逸話"},
+      {"key": "other", "en": "OTHER", "ja": "その他", "text": "実はOrdinaの国王と愛人（国王の召使い）の間に生まれてしまった子供で、国王が正妻にルルワの存在がバレる事を恐れてスラム街へ捨てた。ただし、この事実はルルワ本人すら知らない。"}
+    ]
+  },
+  "timelines": [
+    {
+      "id": "present",
+      "label": "現代",
+      "override": {
+        "images": {
+          "main": "images/military/luluwa/present-main.png",
+          "gallery": [
+            {"category": "PORTRAIT", "file": "images/military/luluwa/present-main.png"}
+          ]
+        }
+      }
+    },
+    {
+      "id": "next",
+      "label": "転生後（来世）",
+      "override": {
+        "identification": [
+          {"key": "name", "value": "月城瑠々羽"},
+          {"key": "age", "value": "18歳"}
+        ],
+        "organization": [
+          {"key": "affiliation", "value": "織出奈学園"},
+          {"key": "position", "value": "三年生"},
+          {"key": "occupation", "value": "高校生"}
+        ],
+        "personal": [
+          {"key": "appearance", "value": "黒髪のロングヘア、黒い瞳、白いシャツ、黒に近いチャコールグレーのブレザー（銀色の縁取り）、黒と灰色のストライプリボン、黒と灰色と白をかけ合わせたチェック柄のプリーツスカート、白のハイソックス、黒のローファー、温厚な笑み"},
+          {
+            "key": "relationships",
+            "rows": [
+              {"key": "ruin", "target": "琉生（前世のルイン）", "value": "魁の友達。ちょっと魁と距離近すぎ。"},
+              {"key": "cain", "rachel": "玲衣（前世のレイチェル）", "value": "大好きなお友達。可愛い。"},
+              {"key": "cain", "target": "魁（前世のカイン）", "value": "私も好きだけど急に触れるのはやめて。"},
+              {"key": "anise", "target": "膳（前世のアニス）", "value": "料理のコツ教えてほしい。"},
+              {"key": "grey", "target": "帝央（前世のグレイ）", "value": "あ、ども。。"}
+            ]
+          }
+        ],
+        "documents": [
+          {"key": "personality", "text": "基本的に温厚。思ったことは何でも言う無自覚のトラブルメーカー。サバサバしているおもしれー女。見た目とは相反して薄情で狡猾な腹黒女。案外チョロい。"},
+          {"key": "background", "text": "Ordinaの第一王女と第二王女が移動中の馬車で不慮の事故により転落死（実際は暗殺）。それにより王族の血を後世に紡げなくなった国王は、ルルワを城へ連れ戻す事にした。抵抗したものの、カインと共に強制的に王城へと連行され、カインは罪人として斬首刑に、ルルワは子供を産むための道具として城に隔離された。その後、好きでもない男との子供をこさえた後、用済みとして処分された。"},
+          {"key": "other", "text": "魁の父親と若い女性との浮気関係によって生まれた子供なので魁とは異母兄妹（正直気まずい）。前世で種馬として利用された記憶がトラウマで男性不信気味。"}
+        ],
+        "images": {
+          "main": "images/military/luluwa/next-main.png",
+          "gallery": [
+            {"category": "PORTRAIT", "file": "images/military/luluwa/next-main.png"}
+          ]
+        }
+      }
+    }
+  ]
+}
