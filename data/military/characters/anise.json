@@ -1,1 +1,104 @@
-
+{
+  "defaultTimeline": "present",
+  "common": {
+    "identification": [
+      {"key": "name", "en": "NAME", "ja": "名前", "value": "アニス・カルネ"},
+      {"key": "age", "en": "AGE", "ja": "年齢", "value": "24歳"},
+      {"key": "gender", "en": "GENDER", "ja": "性別", "value": "男性"},
+      {"key": "birthday", "en": "BIRTHDAY", "ja": "誕生日", "value": "未定"},
+      {"key": "height", "en": "HEIGHT", "ja": "身長", "value": "174cm"},
+      {"key": "weight", "en": "WEIGHT", "ja": "体重", "value": "未定"}
+    ],
+    "organization": [
+      {"key": "affiliation", "en": "AFFILIATION", "ja": "所属", "value": "Ordina"},
+      {"key": "position", "en": "POSITION", "ja": "役職・立場", "value": "失敗作"},
+      {"key": "occupation", "en": "OCCUPATION", "ja": "職業", "value": "料理人"}
+    ],
+    "personal": [
+      {"key": "first_person", "en": "FIRST PERSON", "ja": "一人称", "type": "card", "value": "私"},
+      {"key": "second_person", "en": "SECOND PERSON", "ja": "二人称", "type": "card", "value": "あなた"},
+      {"key": "blood_type", "en": "BLOOD TYPE", "ja": "血液型", "type": "card", "value": "AB型"},
+      {"key": "likes", "en": "LIKES", "ja": "好きなもの", "type": "card", "value": "料理"},
+      {"key": "voice", "en": "VOICE / SPEECH", "ja": "口調", "type": "text", "value": "〜ですねぇ、〜でしょう？（敬語）"},
+      {"key": "dislikes", "en": "DISLIKES", "ja": "嫌いなもの", "type": "text", "value": "食べ物を粗末にする人"},
+      {"key": "appearance", "en": "APPEARANCE", "ja": "外見", "type": "text", "value": "灰色の髪の低いサイドテール、黒メッシュが一本、片目が髪で隠れている、モノクル、糸目、白い瞳、垂れ眉、柔らかな笑み、白い立ち襟シャツ、黒い腰エプロン、黒い厚底ブーツ"},
+      {
+        "key": "relationships",
+        "type": "relations",
+        "en": "RELATIONSHIPS",
+        "ja": "関係性",
+        "rows": [
+          {"key": "ruin", "target": "ルイン", "value": "いつも私の料理を完食してくださるお方。美味しそう。"},
+          {"key": "rachel", "target": "レイチェル", "value": "いつもルインさんと一緒にいるお方。美味しそう。"},
+          {"key": "cain", "target": "カイン", "value": "面識なし。"},
+          {"key": "luluwa", "target": "ルルワ", "value": "面識なし。"},
+          {"key": "grey", "target": "グレイ", "value": "時々見かけるお方。是非とも私の料理を食べていただきたい。。"}
+        ]
+      }
+    ],
+    "special": [
+      {"key": "ability_name", "en": "ABILITY NAME", "ja": "能力名", "type": "title", "value": "感覚支配"},
+      {"key": "overview", "en": "OVERVIEW", "ja": "概要", "type": "text", "value": "対象の五感に極小さな干渉を行える（距離感を狂わせたり、音を聞き取りにくくしたり、感覚を鈍らせたり、視覚や味覚に違和感を与えたりする等）。対象が自身の視界に入っていれば発動可能。本来の能力は他人の五感のうち任意の一つを選び、完全に遮断したり強化したりできるチート級の能力になる予定だったが、実験が不完全だったため本来の能力よりも大幅に弱い形で発現している。"}
+    ],
+    "documents": [
+      {"key": "personality", "en": "PERSONALITY", "ja": "性格と人物像", "text": "基本的に穏やかで人当たりが良く、初対面の相手にも丁寧に接する。他人の些細な変化によく気づき、人の話を聞くのが好き。冗談をよく口にし、ブラックジョークも好む（物騒な話題でも軽い調子を崩さない）。感受性豊かな一方で人を殺す事に対する罪悪感はない、自分の料理を好んでくれる人には激甘対応。一般的な善悪の判断は知識として把握しているがそれが自身の行動を制限する倫理観にはなっていない(所謂サイコパス)。褒められると素直に喜ぶ。"},
+      {"key": "background", "en": "BACKGROUND", "ja": "過去と生い立ち", "text": "幼少期は非能力者に能力を強制的に付与する国家実験の被験者だった。能力には適合したものの、適性率が基準値を下回った事から失敗作と判断され兵士としてではなく料理人として配置された（本人は失敗作として認識される事を特に気にしていない）。"},
+      {"key": "relationships", "en": "RELATIONSHIPS", "ja": "人物関係"},
+      {"key": "episodes", "en": "EPISODES", "ja": "エピソードと逸話"},
+      {"key": "other", "en": "OTHER", "ja": "その他", "text": "料理人の腕は非常に優秀。人工的に能力を付与された後遺症で味覚を失っているため自分の料理を味見しても味が分からない。もし食堂で騒ぎを起こす兵士がいれば容赦なく笑顔で鉈を振り下ろしその兵士を処分する（自分の食事とする）。"}
+    ]
+  },
+  "timelines": [
+    {
+      "id": "present",
+      "label": "現代",
+      "override": {
+        "images": {
+          "main": "images/military/anise/present-main.png",
+          "gallery": [
+            {"category": "PORTRAIT", "file": "images/military/anise/present-main.png"}
+          ]
+        }
+      }
+    },
+    {
+      "id": "next",
+      "label": "転生後（来世）",
+      "override": {
+        "identification": [
+          {"key": "name", "value": "御厨膳"},
+          {"key": "age", "value": "18歳"}
+        ],
+        "organization": [
+          {"key": "affiliation", "value": "織出奈学園"},
+          {"key": "position", "value": "三年生"},
+          {"key": "occupation", "value": "高校生"}
+        ],
+        "personal": [
+          {"key": "appearance", "value": "灰色の髪、低いサイドテール、黒メッシュが一本、片目が髪で隠れている、糸目（白い瞳）、白いシャツ、黒に近いチャコールグレーのブレザー（銀色の縁取り）、黒と灰色のストライプネクタイ、灰色のVネックベスト、黒のスラックス、黒のローファー、柔らかな笑み"},
+          {
+            "key": "relationships",
+            "rows": [
+              {"key": "ruin", "target": "琉生（前世のルイン）", "value": "無邪気なお方。"},
+              {"key": "cain", "rachel": "玲衣（前世のレイチェル）", "value": "時折見せる壊れた表情が美しい。"},
+              {"key": "cain", "target": "魁（前世のカイン）", "value": "自由気ままな猫みたいなお方。"},
+              {"key": "anise", "target": "瑠々羽（前世のルルワ）", "value": "料理ならいくらでも教えて差し上げますよ。"},
+              {"key": "grey", "target": "帝央（前世のグレイ）", "value": "仲良くなりたい。"}
+            ]
+          }
+        ],
+        "documents": [
+          {"key": "personality", "text": "穏やかで人当たりが良い。他人の些細な変化によく気づき、人の話を聞くのが好き。ブラックジョークをよく口にする。感受性豊かで人間の感情や習性に強い興味を持っている。一般的な善悪の判断は知識として把握しているがそれが自身の行動を制限する倫理観にはなっていない(所謂サイコパス)。キュートアグレッション持ち。料理大好き。"},
+          {"key": "background", "text": "戦争末期、Ordina軍事施設が敵軍の攻撃を受ける。味方の兵士達は戦場へ駆り出されており、食堂にはアニスだけが残っていた。逃げ場がないことを理解していたアニスは、自分の居場所である食堂に残る事を選んだ。最期くらい暴れてやろうと、食堂へ足を運んだ敵兵を鉈で斬り続けたが、多勢に無勢で深手を負ってしまう。もう料理を作れなくなる事への寂しさは感じていたが、死そのものへの恐怖は感じられなかった。ただし、自分の死は仕方のない事だと納得していた一方で、居場所や日常を壊され、大切なものを踏みにじられた事に対しては深い憎悪を抱いていた。「私にも、こんな感情が残っていたのですねぇ…」と、自分の中に生まれた憎悪すら、どこか他人事のように観察しながら命を落とした。"},
+          {"key": "other", "text": "今世では味覚を失う後遺症も異食の症状もないため普通の食事を心から楽しんでいる。食べる事大好き。"}
+        ],
+        "images": {
+          "main": "images/military/anise/next-main.png",
+          "gallery": [
+            {"category": "PORTRAIT", "file": "images/military/anise/next-main.png"}
+          ]
+        }
+      }
+    }
+  ]
+}
