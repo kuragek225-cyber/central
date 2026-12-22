@@ -80,7 +80,7 @@
             "key": "relationships",
             "rows": [
               {"key": "ruin", "target": "琉生（前世のルイン）", "value": "知性は認めるが軽蔑してる。うるさい。"},
-              {"key": "cain", "rachel": "玲衣（前世のレイチェル）", "value": "哀れな人。嫌いじゃない。"},
+              {"key": "rachel", "rachel": "玲衣（前世のレイチェル）", "value": "哀れな人。嫌いじゃない。"},
               {"key": "cain", "target": "魁（前世のカイン）", "value": "無関心。騒がしくしないでくれればそれでいい。"},
               {"key": "luluwa", "target": "瑠々羽（前世のルルワ）", "value": "無関心。哀れなお方。"},
               {"key": "anise", "target": "膳（前世のアニス）", "value": "あまり関わりたくない。"}
