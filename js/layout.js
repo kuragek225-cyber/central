@@ -56,7 +56,7 @@
      ・「ON」の状態は、このタブを閉じるまで覚えています
      曲のファイルは BGM_SRC の場所に置きます。ファイルがなければ、ボタンは出ません。 */
   var BGM_SRC = "audio/bgm.mp3";
-  var BGM_VOLUME = 1.0;         /* 音量(0〜1)。音源本来の音量 */
+  var BGM_VOLUME = 1;         /* 音量(0〜1)。1 = 曲のファイルの音量そのまま */
   var BGM_KEY = "centralBgm";
 
   function bgmLoad(){ try { return JSON.parse(sessionStorage.getItem(BGM_KEY)) || {}; } catch (e) { return {}; } }
@@ -81,31 +81,40 @@
     var waiting = false;
     var lastSave = 0;
 
+    var blocked = false;   /* 自動の再開をブラウザにブロックされた状態 */
+
     function render(){
       var on = !!state.on;
       btn.setAttribute("aria-pressed", on ? "true" : "false");
       btn.setAttribute("aria-label", on ? "BGMを停止する" : "BGMを再生する");
-      stText.textContent = on ? "ON" : "OFF";
-      var waitingTap = on && audio.paused;
+      var waitingTap = on && blocked;
+      stText.textContent = on ? (waitingTap ? "TAP" : "ON") : "OFF";
       btn.classList.toggle("pending", waitingTap);
       btn.title = waitingTap ? "画面を一度タップすると、BGMが再開します" : "";
     }
 
+    /* スマホでは、指を「離した」ときに初めて、ブラウザが「ユーザーの操作」と認めます。
+       そのため、押した瞬間(pointerdown/touchstart)ではなく、離した瞬間(pointerup/touchend/click)に再生します */
     function waitForGesture(){
       if (waiting) return;
       waiting = true;
-      var events = ["pointerdown", "keydown", "touchstart"];
-      function go(){
+      var events = ["pointerup", "touchend", "click", "keydown"];
+      function cleanup(){
         events.forEach(function(ev){ document.removeEventListener(ev, go, true); });
         waiting = false;
-        if (state.on && audio.paused) play();
+      }
+      function go(){
+        if (!(state.on && audio.paused)) { cleanup(); return; }
+        var p = audio.play();
+        if (p && p.then) p.then(cleanup, function(){ /* まだ許可されない。次の操作を待つ */ });
+        else cleanup();
       }
       events.forEach(function(ev){ document.addEventListener(ev, go, true); });
     }
 
     function play(){
       var p = audio.play();
-      if (p && p.catch) p.catch(function(){ render(); waitForGesture(); });   /* 自動再生がブロックされたとき */
+      if (p && p.catch) p.catch(function(){ blocked = true; render(); waitForGesture(); });   /* 自動再生がブロックされたとき */
     }
 
     audio.addEventListener("loadedmetadata", function(){
@@ -114,7 +123,7 @@
         pendingSeek = null;
       }
     });
-    audio.addEventListener("playing", render);
+    audio.addEventListener("playing", function(){ blocked = false; render(); });
     audio.addEventListener("pause", render);
     audio.addEventListener("timeupdate", function(){
       var now = Date.now();
@@ -128,6 +137,7 @@
     btn.addEventListener("click", function(){
       if (state.on) {
         state.on = false;
+        blocked = false;
         audio.pause();
         bgmSave(state);
       } else {
