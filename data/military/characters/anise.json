@@ -80,7 +80,7 @@
             "key": "relationships",
             "rows": [
               {"key": "ruin", "target": "琉生（前世のルイン）", "value": "無邪気なお方。"},
-              {"key": "rachel", "rachel": "玲衣（前世のレイチェル）", "value": "時折見せる壊れた表情が美しい。"},
+              {"key": "rachel", "target": "玲衣（前世のレイチェル）", "value": "時折見せる壊れた表情が美しい。"},
               {"key": "cain", "target": "魁（前世のカイン）", "value": "自由気ままな猫みたいなお方。"},
               {"key": "luluwa", "target": "瑠々羽（前世のルルワ）", "value": "料理ならいくらでも教えて差し上げますよ。"},
               {"key": "grey", "target": "帝央（前世のグレイ）", "value": "仲良くなりたい。"}
