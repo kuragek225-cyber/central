@@ -80,7 +80,7 @@
             "key": "relationships",
             "rows": [
               {"key": "ruin", "target": "琉生（前世のルイン）", "value": "気の合う悪友。"},
-              {"key": "rachel", "rachel": "玲衣（前世のレイチェル）", "value": "琉生の女。瑠々羽と距離近すぎんだよ。"},
+              {"key": "rachel", "target": "玲衣（前世のレイチェル）", "value": "琉生の女。瑠々羽と距離近すぎんだよ。"},
               {"key": "luluwa", "target": "瑠々羽（前世のルルワ）", "value": "オレの所有物。二度と絶対離さねぇ。"},
               {"key": "anise", "target": "膳（前世のアニス）", "value": "変態。"},
               {"key": "grey", "target": "帝央（前世のグレイ）", "value": "無関心。ガリ勉。"}
