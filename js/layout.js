@@ -82,13 +82,14 @@
     var lastSave = 0;
 
     var blocked = false;   /* 自動の再開をブラウザにブロックされた状態 */
+    var resumedAt = 0;     /* 画面のタップで再開しようとした時刻 */
 
     function render(){
       var on = !!state.on;
       btn.setAttribute("aria-pressed", on ? "true" : "false");
       btn.setAttribute("aria-label", on ? "BGMを停止する" : "BGMを再生する");
       var waitingTap = on && blocked;
-      stText.textContent = on ? (waitingTap ? "TAP" : "ON") : "OFF";
+      stText.textContent = on ? "ON" : "OFF";   /* 表示は ON / OFF だけ(再開待ちのときは、枠が点線になる) */
       btn.classList.toggle("pending", waitingTap);
       btn.title = waitingTap ? "画面を一度タップすると、BGMが再開します" : "";
     }
@@ -105,6 +106,7 @@
       }
       function go(){
         if (!(state.on && audio.paused)) { cleanup(); return; }
+        resumedAt = Date.now();
         var p = audio.play();
         if (p && p.then) p.then(cleanup, function(){ /* まだ許可されない。次の操作を待つ */ });
         else cleanup();
@@ -135,6 +137,12 @@
     });
 
     btn.addEventListener("click", function(){
+      /* 再開待ちのときや、いまのタップで再開したばかりのときに、ボタンを押しても、OFFにはしない */
+      if (state.on && (blocked || Date.now() - resumedAt < 800)) {
+        if (audio.paused) play();
+        render();
+        return;
+      }
       if (state.on) {
         state.on = false;
         blocked = false;
