@@ -69,7 +69,7 @@
         "personal": [
           {"key": "first_person", "value": "僕"},
           {"key": "second_person", "value": "お前"},
-          {"key": "voice", "value": "〜だろ、〜でしょ？、〜じゃないか（軽蔑的・攻撃的）"},
+          {"key": "voice", "value": "〜だろ、〜でしょ（軽蔑）"},
           {"key": "likes", "value": "無し"},
           {"key": "dislikes", "value": "ジェネシス"},
           {"key": "appearance", "value": "深い紫色の無造作なロングヘア、藤色の瞳、怯えた表情、病衣、手錠と首輪"},
