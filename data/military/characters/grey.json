@@ -37,7 +37,7 @@
       }
     ],
     "special": [
-      {"key": "ability_name", "en": "ABILITY NAME", "ja": "能力名", "type": "title", "value": "生態修復"},
+      {"key": "ability_name", "en": "ABILITY NAME", "ja": "能力名", "type": "title", "value": "生体修復"},
       {"key": "overview", "en": "OVERVIEW", "ja": "概要", "type": "text", "value": "触れた生物の身体構造に干渉し、損傷した組織や器官を修復する治癒系能力。自身も他者も治療可能だが死者蘇生はできない。外傷から内臓に至るまで幅広く治療できる万能型の能力。"}
     ],
     "documents": [
