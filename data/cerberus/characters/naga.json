@@ -19,7 +19,7 @@
       {"key": "second_person", "en": "SECOND PERSON", "ja": "二人称", "type": "card", "value": "貴方"},
       {"key": "blood_type", "en": "BLOOD TYPE", "ja": "血液型", "type": "card", "value": "A型"},
       {"key": "likes", "en": "LIKES", "ja": "好きなもの", "type": "card", "value": "知性"},
-      {"key": "voice", "en": "VOICE / SPEECH", "ja": "口調", "type": "text", "value": "〜ですね、〜ですか？（毒舌））"},
+      {"key": "voice", "en": "VOICE / SPEECH", "ja": "口調", "type": "text", "value": "〜ですね、〜ですか？（毒舌）"},
       {"key": "dislikes", "en": "DISLIKES", "ja": "嫌いなもの", "type": "text", "value": "非合理"},
       {"key": "appearance", "en": "APPEARANCE", "ja": "容姿", "type": "text", "value": "銀髪のロングストレートヘア、片目が髪で隠れている、白い睫毛、白い瞳、無表情、黒ネイル、白い軍服、軍帽、黒い軍靴"}
     ],
@@ -46,7 +46,7 @@
           {"key": "position", "value": "A級"},
           {"key": "occupation", "value": "囚人"},
           {"key": "prisoner_no", "en": "PRISONER NO.", "ja": "囚人番号", "value": "0603"},
-          {"key": "charge", "en": "CHARGE", "ja": "罪状", "value": "特異能力を悪用した連続監禁渉外。倫理を完全に逸脱した違法人体実験の現行犯。"}
+          {"key": "charge", "en": "CHARGE", "ja": "罪状", "value": "特異能力を悪用した連続監禁傷害。倫理を完全に逸脱した違法人体実験の現行犯。"}
         ],
         "personal": [
           {"key": "appearance", "value": "銀髪のロングストレートヘア、片目が髪で隠れている、白い睫毛、白い瞳、無表情、黒ネイル、囚人服、首輪と手錠"}
