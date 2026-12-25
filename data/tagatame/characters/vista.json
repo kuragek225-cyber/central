@@ -29,7 +29,7 @@
         "ja": "関係性",
         "rows": [
           {"key": "fenia", "target": "フェニア", "value": "融通が利かない奴。"},
-          {"key": "loki", "target": "ロキ", "value": "何を考えているのか分からない奴。。"},
+          {"key": "loki", "target": "ロキ", "value": "何を考えているのか分からない奴。"},
           {"key": "sera", "target": "セラ", "value": "頭の悪い美人。"},
           {"key": "regulus", "target": "レグルス", "value": "自分の才能を認めてくれる理解者。"}
         ]
